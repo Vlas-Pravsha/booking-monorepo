@@ -1,15 +1,8 @@
-import {
-  CalendarDays,
-  Facebook,
-  Instagram,
-  Mail,
-  MapPin,
-  MessageCircle,
-  Phone,
-} from "lucide-react";
+import { CalendarDays, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import * as React from "react";
 
 import type { Restaurant } from "@/entities/restaurant";
+import { FacebookIcon, InstagramIcon } from "@/shared/ui/social-icons";
 
 import { RestaurantSectionHeading } from "./restaurant-section-heading";
 
@@ -64,7 +57,7 @@ export function RestaurantContacts({ restaurant }: RestaurantContactsProps) {
           />
         </div>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-4">
           {contactItems.map((item) => (
             <div
               key={item.label}
@@ -73,7 +66,7 @@ export function RestaurantContacts({ restaurant }: RestaurantContactsProps) {
               <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f4e3cb]/12 transition-colors group-hover:bg-[#f4e3cb]/18">
                 <item.icon className="h-5 w-5 text-[#f4e3cb]" />
               </div>
-              <p className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#f4e3cb]/72">
+              <p className="mb-2 text-[0.72rem] font-semibold tracking-[0.22em] text-[#f4e3cb]/72 uppercase">
                 {item.label}
               </p>
               {item.href ? (
@@ -98,7 +91,7 @@ export function RestaurantContacts({ restaurant }: RestaurantContactsProps) {
               rel="noopener noreferrer"
               className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/8 bg-white/[0.04] transition-colors hover:bg-white/[0.08]"
             >
-              <Instagram className="h-5 w-5 text-white/60" />
+              <InstagramIcon className="h-5 w-5 text-white/60" />
             </a>
           )}
           {restaurant.socialLinks?.facebook && (
@@ -108,7 +101,7 @@ export function RestaurantContacts({ restaurant }: RestaurantContactsProps) {
               rel="noopener noreferrer"
               className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/8 bg-white/[0.04] transition-colors hover:bg-white/[0.08]"
             >
-              <Facebook className="h-5 w-5 text-white/60" />
+              <FacebookIcon className="h-5 w-5 text-white/60" />
             </a>
           )}
           {restaurant.socialLinks?.telegram && (

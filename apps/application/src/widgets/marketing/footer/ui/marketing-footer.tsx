@@ -1,8 +1,12 @@
 import { getYear } from "date-fns";
-import { Facebook, Instagram, Twitter } from "lucide-react";
 import Link from "next/link";
 
 import { Separator } from "@/shared/ui/separator";
+import {
+  FacebookIcon,
+  InstagramIcon,
+  TwitterIcon,
+} from "@/shared/ui/social-icons";
 
 const FOOTER_LINKS = [
   {
@@ -17,16 +21,16 @@ const FOOTER_LINKS = [
 ] as const;
 
 const SOCIAL_LINKS = [
-  { href: "https://facebook.com", icon: Facebook, label: "Facebook" },
-  { href: "https://instagram.com", icon: Instagram, label: "Instagram" },
-  { href: "https://twitter.com", icon: Twitter, label: "Twitter" },
+  { href: "https://facebook.com", icon: FacebookIcon, label: "Facebook" },
+  { href: "https://instagram.com", icon: InstagramIcon, label: "Instagram" },
+  { href: "https://twitter.com", icon: TwitterIcon, label: "Twitter" },
 ] as const;
 
-export function MarketingFooter() {
-  const year = getYear(new Date());
+const CURRENT_YEAR = getYear(new Date());
 
+export function MarketingFooter() {
   return (
-    <footer className="border-t bg-muted/30 py-16 lg:py-24">
+    <footer className="bg-muted/30 border-t py-16 lg:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-3">
           <div className="space-y-6 lg:col-span-2">
@@ -36,7 +40,7 @@ export function MarketingFooter() {
                 <span className="text-primary">.com</span>
               </span>
             </Link>
-            <p className="max-w-sm text-base leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground max-w-sm text-base leading-relaxed">
               Розумна система бронювання столів для вашого ресторану. Збільшуйте
               прибуток та керуйте закладом ефективно.
             </p>
@@ -45,7 +49,7 @@ export function MarketingFooter() {
                 <Link
                   key={social.label}
                   href={social.href}
-                  className="flex h-10 w-10 items-center justify-center rounded-full border bg-background transition-all hover:bg-primary hover:text-primary-foreground"
+                  className="bg-background hover:bg-primary hover:text-primary-foreground flex h-10 w-10 items-center justify-center rounded-full border transition-all"
                 >
                   <social.icon className="h-5 w-5" />
                   <span className="sr-only">{social.label}</span>
@@ -56,7 +60,7 @@ export function MarketingFooter() {
 
           {FOOTER_LINKS.map((group) => (
             <div key={group.title} className="space-y-6">
-              <h4 className="text-sm font-bold uppercase tracking-widest text-foreground">
+              <h4 className="text-foreground text-sm font-bold tracking-widest uppercase">
                 {group.title}
               </h4>
               <ul className="space-y-4">
@@ -64,7 +68,7 @@ export function MarketingFooter() {
                   <li key={link.name}>
                     <Link
                       href={link.href}
-                      className="text-base text-muted-foreground transition-colors hover:text-primary"
+                      className="text-muted-foreground hover:text-primary text-base transition-colors"
                     >
                       {link.name}
                     </Link>
@@ -78,10 +82,10 @@ export function MarketingFooter() {
         <Separator className="my-16" />
 
         <div className="flex flex-col items-center justify-between gap-8 sm:flex-row">
-          <p className="text-sm text-muted-foreground">
-            © {year} TableReserve.com. Усі права захищені.
+          <p className="text-muted-foreground text-sm">
+            © {CURRENT_YEAR} TableReserve.com. Усі права захищені.
           </p>
-          <p className="flex items-center gap-1 text-sm text-muted-foreground">
+          <p className="text-muted-foreground flex items-center gap-1 text-sm">
             Зроблено в Україні
           </p>
         </div>
