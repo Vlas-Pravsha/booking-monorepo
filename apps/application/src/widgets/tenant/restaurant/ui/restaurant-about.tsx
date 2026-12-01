@@ -38,8 +38,8 @@ export function RestaurantAbout({ restaurant }: RestaurantAboutProps) {
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.04)_0%,rgba(8,8,10,0.18)_42%,rgba(8,8,10,0.9)_100%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_22%_18%,rgba(244,227,203,0.18),transparent_24%)]" />
-            <div className="absolute bottom-6 left-6 right-6 rounded-[1.8rem] border border-white/10 bg-black/20 p-5 backdrop-blur-md">
-              <p className="mb-2 text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/78">
+            <div className="absolute right-6 bottom-6 left-6 rounded-[1.8rem] border border-white/10 bg-black/20 p-5 backdrop-blur-md">
+              <p className="mb-2 text-[0.72rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/78 uppercase">
                 Signature mood
               </p>
               <p className="font-display text-2xl font-semibold tracking-[-0.04em] lg:text-3xl">
@@ -54,7 +54,7 @@ export function RestaurantAbout({ restaurant }: RestaurantAboutProps) {
 
           <div className="flex flex-col gap-4 lg:col-span-5 lg:gap-6">
             <div className="rounded-[2.2rem] border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] p-6 backdrop-blur-xl">
-              <span className="mb-4 inline-flex rounded-full border border-white/8 bg-white/[0.04] px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/78">
+              <span className="mb-4 inline-flex rounded-full border border-white/8 bg-white/[0.04] px-4 py-1.5 text-[0.68rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/78 uppercase">
                 Про нас
               </span>
               <p className="text-sm leading-relaxed text-[color:var(--tenant-muted)] lg:text-base">
@@ -65,7 +65,7 @@ export function RestaurantAbout({ restaurant }: RestaurantAboutProps) {
             <div className="rounded-[2.2rem] border border-[color:var(--tenant-border)] bg-[linear-gradient(155deg,rgba(244,227,203,0.12),rgba(255,255,255,0.04))] p-6 backdrop-blur-xl">
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <span className="mb-4 inline-flex rounded-full border border-white/8 bg-black/10 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/78">
+                  <span className="mb-4 inline-flex rounded-full border border-white/8 bg-black/10 px-4 py-1.5 text-[0.68rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/78 uppercase">
                     Особливості
                   </span>
                   <p className="max-w-sm text-sm leading-relaxed text-white/68">

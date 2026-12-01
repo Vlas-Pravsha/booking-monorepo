@@ -58,12 +58,12 @@ export function RestaurantGallery({ restaurant }: RestaurantGalleryProps) {
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.02),rgba(8,8,10,0.54)_100%)] transition-colors group-hover:bg-[linear-gradient(180deg,rgba(8,8,10,0.02),rgba(8,8,10,0.68)_100%)]" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+              <div className="absolute right-4 bottom-4 left-4 flex items-end justify-between gap-3">
                 <div>
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#f4e3cb]/78">
+                  <p className="text-[0.68rem] font-semibold tracking-[0.22em] text-[#f4e3cb]/78 uppercase">
                     {getLabel(i)}
                   </p>
-                  <p className="mt-2 font-display text-xl font-semibold tracking-[-0.04em] text-white">
+                  <p className="font-display mt-2 text-xl font-semibold tracking-[-0.04em] text-white">
                     {restaurant.name}
                   </p>
                 </div>

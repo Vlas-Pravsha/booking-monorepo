@@ -29,8 +29,8 @@ const REGISTER_STEPS = [
 export function HowItWorks() {
   return (
     <div className="w-full max-w-lg">
-      <div className="text-center mb-8">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-3">Всього 4 кроки</h2>
+      <div className="mb-8 text-center">
+        <h2 className="mb-3 text-2xl font-bold sm:text-3xl">Всього 4 кроки</h2>
         <p className="text-muted-foreground">
           Почніть приймати бронювання за 15 хвилин
         </p>
@@ -40,17 +40,17 @@ export function HowItWorks() {
         {REGISTER_STEPS.map((step) => (
           <div
             key={step.title}
-            className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-5 hover:shadow-lg hover:shadow-primary/5 transition-all"
+            className="bg-card/60 border-border/50 hover:shadow-primary/5 rounded-2xl border p-5 backdrop-blur-sm transition-all hover:shadow-lg"
           >
             <div className="flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                <span className="text-lg font-bold text-primary">
+              <div className="bg-primary/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl">
+                <span className="text-primary text-lg font-bold">
                   {step.num}
                 </span>
               </div>
               <div>
-                <h3 className="font-semibold mb-1">{step.title}</h3>
-                <p className="text-sm text-muted-foreground">
+                <h3 className="mb-1 font-semibold">{step.title}</h3>
+                <p className="text-muted-foreground text-sm">
                   {step.description}
                 </p>
               </div>
@@ -59,21 +59,21 @@ export function HowItWorks() {
         ))}
       </div>
 
-      <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-primary/10 via-primary/5 to-primary/10 border border-primary/20">
-        <div className="flex items-center gap-3 mb-3">
-          <Sparkles className="h-5 w-5 text-primary" />
+      <div className="from-primary/10 via-primary/5 to-primary/10 border-primary/20 mt-8 rounded-2xl border bg-gradient-to-br p-6">
+        <div className="mb-3 flex items-center gap-3">
+          <Sparkles className="text-primary h-5 w-5" />
           <span className="font-semibold">
             Безкоштовний тариф &quot;Старт&quot;
           </span>
         </div>
-        <p className="text-sm text-muted-foreground mb-4">
+        <p className="text-muted-foreground mb-4 text-sm">
           Повний функціонал для малого бізнесу без жодних витрат
         </p>
         <ul className="space-y-2">
           {["До 50 бронювань/міс", "Базова аналітика", "Підтримка"].map(
             (item) => (
               <li key={item} className="flex items-center gap-2 text-sm">
-                <Check className="h-4 w-4 text-primary" />
+                <Check className="text-primary h-4 w-4" />
                 {item}
               </li>
             )

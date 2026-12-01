@@ -88,10 +88,10 @@ export function AdminCustomersPage() {
       <SurfaceCard>
         <CardHeader className="pb-4">
           <div className="mb-4 space-y-1">
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-foreground text-sm font-semibold">
               Пошук і сегментація
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               Знаходьте гостей за контактами та відбирайте потрібні теги для
               швидких дій.
             </p>
@@ -99,7 +99,7 @@ export function AdminCustomersPage() {
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="Пошук за іменем, телефоном або email..."
                 value={pageData.searchQuery}

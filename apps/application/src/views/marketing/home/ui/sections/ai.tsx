@@ -20,27 +20,27 @@ const chartData = [65, 80, 45, 30, 25, 20, 55, 75, 90, 85, 70, 95];
 
 export function LandingAI() {
   return (
-    <section className="relative overflow-hidden bg-linear-to-br from-primary/5 via-background to-primary/10 py-32">
+    <section className="from-primary/5 via-background to-primary/10 relative overflow-hidden bg-linear-to-br py-32">
       <Container>
         <div className="flex flex-col items-center gap-16">
           <div className="mx-auto max-w-3xl flex-1 space-y-8 text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2">
-              <Sparkles className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium text-primary">
+            <div className="border-primary/20 bg-primary/10 inline-flex items-center gap-2 rounded-full border px-4 py-2">
+              <Sparkles className="text-primary h-4 w-4" />
+              <span className="text-primary text-sm font-medium">
                 AI Powered
               </span>
             </div>
 
-            <h2 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
               Штучний інтелект,
               <br />
               <span className="text-primary"> який заробляє</span>
             </h2>
 
-            <p className="mx-auto max-w-xl text-lg leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground mx-auto max-w-xl text-lg leading-relaxed">
               Наші алгоритми машинного навчання аналізують вашу історію
               бронювань та поведінку гостей, щоб запропонувати
-              <span className="font-semibold text-primary">
+              <span className="text-primary font-semibold">
                 {" "}
                 оптимальні знижки{" "}
               </span>
@@ -51,17 +51,17 @@ export function LandingAI() {
               {aiFeatures.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-3 rounded-xl border bg-background/50 p-3"
+                  className="bg-background/50 flex items-center gap-3 rounded-xl border p-3"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                    <Check className="h-4 w-4 text-primary" />
+                  <div className="bg-primary/10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                    <Check className="text-primary h-4 w-4" />
                   </div>
                   <span className="font-medium">{item}</span>
                 </div>
               ))}
             </div>
 
-            <Button size="lg" className="shadow-lg shadow-primary/20" asChild>
+            <Button size="lg" className="shadow-primary/20 shadow-lg" asChild>
               <Link href="/register">
                 Спробувати AI
                 <Sparkles className="ml-2 h-4 w-4" />
@@ -71,16 +71,16 @@ export function LandingAI() {
 
           <div className="w-full max-w-xl flex-1">
             <div className="relative">
-              <div className="absolute -inset-4 rounded-3xl bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 blur-2xl" />
-              <div className="relative rounded-2xl border bg-card p-8 shadow-2xl">
+              <div className="from-primary/20 via-primary/10 to-primary/20 absolute -inset-4 rounded-3xl bg-gradient-to-r blur-2xl" />
+              <div className="bg-card relative rounded-2xl border p-8 shadow-2xl">
                 <div className="mb-6 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-full">
                       <Sparkles className="h-5 w-5" />
                     </div>
                     <div>
                       <div className="font-semibold">AI Асистент</div>
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-muted-foreground text-xs">
                         Активно
                       </div>
                     </div>
@@ -94,8 +94,8 @@ export function LandingAI() {
                 </div>
 
                 <div className="space-y-4">
-                  <div className="rounded-2xl bg-muted/50 p-4">
-                    <div className="mb-2 text-sm text-muted-foreground">
+                  <div className="bg-muted/50 rounded-2xl p-4">
+                    <div className="text-muted-foreground mb-2 text-sm">
                       Аналіз завантаженості
                     </div>
                     <div className="flex h-20 items-end gap-1">
@@ -111,13 +111,13 @@ export function LandingAI() {
                         />
                       ))}
                     </div>
-                    <div className="mt-2 flex justify-between text-xs text-muted-foreground">
+                    <div className="text-muted-foreground mt-2 flex justify-between text-xs">
                       <span>Пн</span>
                       <span>Нд</span>
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-primary/10 bg-primary/5 p-4">
+                  <div className="border-primary/10 bg-primary/5 rounded-2xl border p-4">
                     <div className="flex items-start gap-3">
                       <div
                         className={cn(
@@ -131,12 +131,12 @@ export function LandingAI() {
                         <div className="text-sm font-semibold">
                           Рекомендація
                         </div>
-                        <div className="text-sm text-muted-foreground">
+                        <div className="text-muted-foreground text-sm">
                           Пропонуємо знижку
-                          <span className="font-bold text-primary"> -15% </span>
+                          <span className="text-primary font-bold"> -15% </span>
                           у вівторок з 14:00 до 17:00
                         </div>
-                        <div className="text-xs text-primary">
+                        <div className="text-primary text-xs">
                           Очікуваний приріст: +12 бронювань
                         </div>
                       </div>

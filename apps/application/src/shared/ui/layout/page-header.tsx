@@ -21,30 +21,32 @@ export interface PageHeaderProps {
   className?: string;
 }
 
+const EMPTY_INSIGHTS: readonly HeaderInsight[] = [];
+
 export function PageHeader({
   title,
   subtitle,
   action,
   eyebrow,
-  insights = [],
+  insights = EMPTY_INSIGHTS,
   className,
 }: PageHeaderProps) {
   return (
     <div className={cn("mb-8 space-y-8", className)}>
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-4 max-w-3xl">
+        <div className="max-w-3xl space-y-4">
           {eyebrow && (
-            <span className="inline-flex items-center gap-1.5 rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground ring-1 ring-inset ring-border/20">
+            <span className="bg-muted text-muted-foreground ring-border/20 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset">
               {eyebrow}
             </span>
           )}
 
           <div className="space-y-2">
-            <h1 className="text-2xl font-bold tracking-tight sm:text-4xl text-foreground">
+            <h1 className="text-foreground text-2xl font-bold tracking-tight sm:text-4xl">
               {title}
             </h1>
             {subtitle && (
-              <p className="text-base text-muted-foreground/80 max-w-2xl">
+              <p className="text-muted-foreground/80 max-w-2xl text-base">
                 {subtitle}
               </p>
             )}
@@ -60,14 +62,14 @@ export function PageHeader({
             <div
               key={`${insight.label}-${insight.value}`}
               className={cn(
-                "rounded-xl border bg-card p-5 shadow-sm",
+                "bg-card rounded-xl border p-5 shadow-sm",
                 semanticToneStyles[insight.tone ?? "neutral"].card
               )}
             >
-              <p className="text-xs font-medium text-muted-foreground">
+              <p className="text-muted-foreground text-xs font-medium">
                 {insight.label}
               </p>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-foreground">
+              <p className="text-foreground mt-2 text-2xl font-bold tracking-tight">
                 {insight.value}
               </p>
             </div>

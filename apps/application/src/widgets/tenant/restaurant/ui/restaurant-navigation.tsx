@@ -39,10 +39,10 @@ export function RestaurantNavigation({
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 lg:px-6">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-[1.9rem] border border-[color:var(--tenant-border)] bg-[color:var(--tenant-panel-strong)] px-4 py-3 shadow-[0_28px_80px_-44px_rgba(0,0,0,0.95)] backdrop-blur-2xl lg:px-5">
         <div className="min-w-0">
-          <p className="truncate text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-[#f4e3cb]/72">
+          <p className="truncate text-[0.68rem] font-semibold tracking-[0.32em] text-[#f4e3cb]/72 uppercase">
             {restaurant.cuisine}
           </p>
-          <p className="truncate font-display text-base font-semibold tracking-[-0.03em] text-white">
+          <p className="font-display truncate text-base font-semibold tracking-[-0.03em] text-white">
             {restaurant.name}
           </p>
         </div>

@@ -25,13 +25,13 @@ export function TableListItem({ table }: TableListItemProps) {
       )}
     >
       <div className="flex items-center gap-4">
-        <div className="rounded-[18px] border border-primary/15 bg-primary/10 p-3 text-primary">
+        <div className="border-primary/15 bg-primary/10 text-primary rounded-[18px] border p-3">
           <Armchair className="h-5 w-5" />
         </div>
 
         <div>
           <p className="font-medium">{table.name}</p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             {table.seats} місць • {getTableShapeLabel(table.shape)}
           </p>
         </div>

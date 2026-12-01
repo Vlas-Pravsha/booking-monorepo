@@ -40,10 +40,10 @@ export function StatCard({ item, className }: StatCardProps) {
     <SurfaceCard interactive className={className}>
       <CardHeader className="flex flex-row items-start justify-between pb-2">
         <div className="space-y-1">
-          <CardTitle className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <CardTitle className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
             {item.title}
           </CardTitle>
-          <p className="text-xs text-muted-foreground">{item.description}</p>
+          <p className="text-muted-foreground text-xs">{item.description}</p>
         </div>
         <div
           className={cn(
@@ -56,7 +56,7 @@ export function StatCard({ item, className }: StatCardProps) {
       </CardHeader>
 
       <CardContent>
-        <div className="text-2xl font-bold text-foreground">{item.value}</div>
+        <div className="text-foreground text-2xl font-bold">{item.value}</div>
         {item.trend && item.trendValue && (
           <div
             className={cn(

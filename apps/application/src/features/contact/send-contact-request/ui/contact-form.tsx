@@ -38,7 +38,7 @@ export function ContactForm() {
 
   if (isSuccess) {
     return (
-      <div className="rounded-3xl border border-border/50 bg-card/80 p-8 text-center backdrop-blur-sm">
+      <div className="border-border/50 bg-card/80 rounded-3xl border p-8 text-center backdrop-blur-sm">
         <div
           className={cn(
             "mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full",
@@ -48,7 +48,7 @@ export function ContactForm() {
           <Check className="h-8 w-8" />
         </div>
         <h3 className="mb-3 text-2xl font-bold">Дякуємо!</h3>
-        <p className="mb-6 text-muted-foreground">
+        <p className="text-muted-foreground mb-6">
           Ми отримали ваше повідомлення і відповімо найближчим часом.
         </p>
         <Button variant="outline" onClick={() => reset()}>
@@ -59,7 +59,7 @@ export function ContactForm() {
   }
 
   return (
-    <div className="rounded-3xl border border-border/50 bg-card/80 p-8 shadow-xl backdrop-blur-sm">
+    <div className="border-border/50 bg-card/80 rounded-3xl border p-8 shadow-xl backdrop-blur-sm">
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="grid grid-cols-2 gap-4">
           <div className="space-y-2">
@@ -100,7 +100,7 @@ export function ContactForm() {
             id="contact-message"
             name="message"
             placeholder="Опишіть ваше питання..."
-            className="border-input flex min-h-[120px] w-full rounded-xl border bg-transparent px-4 py-3 text-base shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-input placeholder:text-muted-foreground focus-visible:ring-ring flex min-h-[120px] w-full rounded-xl border bg-transparent px-4 py-3 text-base shadow-sm transition-colors focus-visible:ring-1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
             required
           />
         </div>
@@ -112,7 +112,7 @@ export function ContactForm() {
         >
           {isPending ? (
             <span className="flex items-center gap-2">
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground" />
+              <span className="border-primary-foreground/30 border-t-primary-foreground h-4 w-4 animate-spin rounded-full border-2" />
               Відправляємо...
             </span>
           ) : (
@@ -124,12 +124,12 @@ export function ContactForm() {
         </Button>
 
         {submitError ? (
-          <div className="rounded-2xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
+          <div className="border-danger/20 bg-danger/5 text-danger rounded-2xl border px-4 py-3 text-sm">
             {submitError}
           </div>
         ) : null}
 
-        <p className="text-center text-xs text-muted-foreground">
+        <p className="text-muted-foreground text-center text-xs">
           Натискаючи &quot;Надіслати&quot;, ви погоджуєтесь з обробкою
           персональних даних
         </p>

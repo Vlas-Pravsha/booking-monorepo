@@ -39,10 +39,10 @@ export function RestaurantMenu({ restaurant }: RestaurantMenuProps) {
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0)_10%,rgba(8,8,10,0.72)_100%)]" />
-                <div className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-[#f4e3cb]/78 backdrop-blur-md">
+                <div className="absolute top-4 left-4 rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[0.68rem] font-semibold tracking-[0.22em] text-[#f4e3cb]/78 uppercase backdrop-blur-md">
                   {index === 0 ? "Вибір шефа" : "Хіт гостей"}
                 </div>
-                <div className="absolute right-3 top-3 rounded-full bg-black/60 px-3 py-1 text-sm font-medium backdrop-blur-md">
+                <div className="absolute top-3 right-3 rounded-full bg-black/60 px-3 py-1 text-sm font-medium backdrop-blur-md">
                   {item.price} ₴
                 </div>
               </div>
@@ -54,7 +54,7 @@ export function RestaurantMenu({ restaurant }: RestaurantMenuProps) {
                   {item.description}
                 </p>
                 <div className="mt-5 border-t border-white/6 pt-4">
-                  <p className="text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-white/42">
+                  <p className="text-[0.72rem] font-semibold tracking-[0.22em] text-white/42 uppercase">
                     Найчастіше замовляють для першого візиту
                   </p>
                 </div>

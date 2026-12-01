@@ -82,7 +82,7 @@ export function AdminDashboardPage() {
               <CardTitle className="text-xl font-semibold">
                 Останні бронювання
               </CardTitle>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Стрічка побудована з реальних записів бази даних
               </p>
             </div>
@@ -104,7 +104,7 @@ export function AdminDashboardPage() {
               <CardTitle className="text-xl font-semibold">
                 Завантаженість столиків
               </CardTitle>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Заповнення слотів обчислюється з поточного календаря бронювань
               </p>
             </div>

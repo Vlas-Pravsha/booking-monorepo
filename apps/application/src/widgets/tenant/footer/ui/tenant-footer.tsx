@@ -6,19 +6,19 @@ interface TenantFooterProps {
   restaurantName: string;
 }
 
-export function TenantFooter({ restaurantName }: TenantFooterProps) {
-  const year = getYear(new Date());
+const CURRENT_YEAR = getYear(new Date());
 
+export function TenantFooter({ restaurantName }: TenantFooterProps) {
   return (
-    <footer className="px-4 pb-8 pt-4 lg:px-6">
+    <footer className="px-4 pt-4 pb-8 lg:px-6">
       <div className="mx-auto max-w-7xl rounded-[2rem] border border-white/8 bg-white/[0.03] px-6 py-6 backdrop-blur-xl">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/74">
+            <p className="text-[0.72rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/74 uppercase">
               {restaurantName}
             </p>
             <span className="mt-2 block text-sm text-white/42">
-              © {year} {restaurantName}
+              © {CURRENT_YEAR} {restaurantName}
             </span>
           </div>
           <div className="flex items-center gap-2 text-sm text-white/40">

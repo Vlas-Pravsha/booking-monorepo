@@ -26,13 +26,13 @@ const navigationItems: NavigationItem[] = [
 
 export function TenantHeader({ name }: TenantHeaderProps) {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="border-border/60 bg-background/80 sticky top-0 z-50 w-full border-b backdrop-blur-md">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-2">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/20">
+          <div className="bg-primary text-primary-foreground shadow-primary/20 flex h-10 w-10 items-center justify-center rounded-xl shadow-lg">
             <Utensils className="h-6 w-6" />
           </div>
-          <span className="text-xl font-black tracking-tight text-foreground">
+          <span className="text-foreground text-xl font-black tracking-tight">
             {name}
           </span>
         </div>

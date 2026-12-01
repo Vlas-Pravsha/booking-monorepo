@@ -16,7 +16,7 @@ export function TableViewModeToggle({
   onSetList,
 }: TableViewModeToggleProps) {
   return (
-    <div className="flex gap-2 rounded-full border border-border/70 bg-background/72 p-1">
+    <div className="border-border/70 bg-background/72 flex gap-2 rounded-full border p-1">
       <Button
         variant={viewMode === "grid" ? "default" : "outline"}
         size="sm"

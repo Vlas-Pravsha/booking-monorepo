@@ -77,17 +77,17 @@ export function AdminBookingsPage() {
       <SurfaceCard>
         <CardHeader className="pb-4">
           <div className="mb-4 space-y-1">
-            <p className="text-sm font-semibold text-foreground">
+            <p className="text-foreground text-sm font-semibold">
               Пошук і статуси
             </p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               Фільтруйте бронювання за гостем, телефоном, столом або статусом.
             </p>
           </div>
 
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="Пошук за іменем, телефоном або столом..."
                 value={pageData.searchQuery}
@@ -111,22 +111,22 @@ export function AdminBookingsPage() {
             <table className="w-full min-w-[920px] border-separate border-spacing-y-2">
               <thead>
                 <tr className="text-left">
-                  <th className="px-4 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <th className="text-muted-foreground px-4 pb-1 text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
                     Гість
                   </th>
-                  <th className="px-4 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <th className="text-muted-foreground px-4 pb-1 text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
                     Стіл
                   </th>
-                  <th className="px-4 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <th className="text-muted-foreground px-4 pb-1 text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
                     Дата та час
                   </th>
-                  <th className="px-4 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <th className="text-muted-foreground px-4 pb-1 text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
                     Гостей
                   </th>
-                  <th className="px-4 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <th className="text-muted-foreground px-4 pb-1 text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
                     Статус
                   </th>
-                  <th className="px-4 pb-1 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <th className="text-muted-foreground px-4 pb-1 text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
                     Дії
                   </th>
                 </tr>
@@ -147,7 +147,7 @@ export function AdminBookingsPage() {
           </div>
 
           <div className="mt-4 flex items-center justify-between">
-            <p className="text-sm text-muted-foreground">
+            <p className="text-muted-foreground text-sm">
               Показано {pageData.filteredBookings.length} з{" "}
               {pageData.bookings.length} бронювань
             </p>

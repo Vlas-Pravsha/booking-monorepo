@@ -39,7 +39,7 @@ export function RestaurantHero({ restaurant }: RestaurantHeroProps) {
 
               <div className="relative flex h-full min-h-[40rem] flex-col justify-between p-6 lg:p-10">
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="rounded-full border border-white/10 bg-white/10 px-4 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-white/88 backdrop-blur-md">
+                  <span className="rounded-full border border-white/10 bg-white/10 px-4 py-1.5 text-[0.72rem] font-semibold tracking-[0.24em] text-white/88 uppercase backdrop-blur-md">
                     {restaurant.cuisine}
                   </span>
                   <RestaurantHeroRatingBadge
@@ -49,12 +49,12 @@ export function RestaurantHero({ restaurant }: RestaurantHeroProps) {
                 </div>
 
                 <div className="max-w-3xl">
-                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-4 py-2 text-[0.72rem] font-semibold uppercase tracking-[0.32em] text-[#f4e3cb]/78">
+                  <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/8 px-4 py-2 text-[0.72rem] font-semibold tracking-[0.32em] text-[#f4e3cb]/78 uppercase">
                     <Sparkles className="h-4 w-4" />
                     Сторінка ресторану
                   </div>
 
-                  <h1 className="font-display text-4xl font-semibold leading-[0.94] tracking-[-0.06em] lg:text-7xl">
+                  <h1 className="font-display text-4xl leading-[0.94] font-semibold tracking-[-0.06em] lg:text-7xl">
                     {restaurant.name}
                   </h1>
                   <p className="mt-5 max-w-2xl text-lg text-white/82 lg:text-2xl">

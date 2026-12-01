@@ -53,7 +53,7 @@ export function MarketingHeader() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <header className="bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
       <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2">
           <Link href="/" className="flex items-center space-x-2">
@@ -69,7 +69,7 @@ export function MarketingHeader() {
             <Link
               key={item.name}
               href={item.href}
-              className="text-sm font-medium transition-colors hover:text-primary"
+              className="hover:text-primary text-sm font-medium transition-colors"
               onClick={(e) => handleNavClick(e, item.href)}
             >
               {item.name}
@@ -97,7 +97,7 @@ export function MarketingHeader() {
                     <Link
                       key={item.name}
                       href={item.href}
-                      className="text-lg font-medium transition-colors hover:text-primary"
+                      className="hover:text-primary text-lg font-medium transition-colors"
                       onClick={(e) => {
                         handleNavClick(e, item.href);
                         closeMobileMenu();

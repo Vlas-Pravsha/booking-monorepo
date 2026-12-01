@@ -141,3 +141,12 @@ export const buildOccupancySlots = (
     };
   });
 };
+
+export const buildRecentBookings = (bookings: Booking[]): Booking[] => {
+  const todayKey = getLocalDateKey(new Date());
+  const todayBookings = bookings.filter((booking) =>
+    isTodayBooking(booking, todayKey)
+  );
+
+  return (todayBookings.length > 0 ? todayBookings : bookings).slice(0, 5);
+};

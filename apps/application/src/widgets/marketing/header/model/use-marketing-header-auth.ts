@@ -35,7 +35,7 @@ export function useMarketingHeaderAuth() {
         router.replace("/");
       },
     });
-  }, [dispatch, logoutMutation, router, session?.refreshToken]);
+  }, [dispatch, logoutMutation, router, session]);
 
   return {
     currentUser: currentUser ?? null,

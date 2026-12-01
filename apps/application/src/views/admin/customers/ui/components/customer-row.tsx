@@ -30,14 +30,14 @@ export function CustomerRow({ customer }: CustomerRowProps) {
 
         <div>
           <div className="flex items-center gap-2">
-            <p className="font-semibold text-foreground">{customer.name}</p>
+            <p className="text-foreground font-semibold">{customer.name}</p>
             {customer.vip && (
-              <Star className="h-4 w-4 fill-warning text-warning" />
+              <Star className="fill-warning text-warning h-4 w-4" />
             )}
             {customer.isSample ? (
               <Badge
                 variant="secondary"
-                className="border-warning/20 bg-warning/10 text-xs text-warning"
+                className="border-warning/20 bg-warning/10 text-warning text-xs"
               >
                 Пробні дані
               </Badge>
@@ -45,11 +45,11 @@ export function CustomerRow({ customer }: CustomerRowProps) {
           </div>
 
           <div className="mt-1 flex items-center gap-3">
-            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+            <p className="text-muted-foreground flex items-center gap-1 text-xs">
               <Phone className="h-3 w-3" />
               {customer.phone}
             </p>
-            <p className="flex items-center gap-1 text-xs text-muted-foreground">
+            <p className="text-muted-foreground flex items-center gap-1 text-xs">
               <Mail className="h-3 w-3" />
               {customer.email}
             </p>
@@ -57,11 +57,11 @@ export function CustomerRow({ customer }: CustomerRowProps) {
 
           {customer.tags.length > 0 && (
             <div className="mt-2 flex flex-wrap gap-1">
-              {customer.tags.map((tag) => (
+              {customer.tags.map((tag: string) => (
                 <Badge
                   key={tag}
                   variant="secondary"
-                  className="border-primary/10 bg-primary/5 text-xs text-primary"
+                  className="border-primary/10 bg-primary/5 text-primary text-xs"
                 >
                   {tag}
                 </Badge>
@@ -69,7 +69,7 @@ export function CustomerRow({ customer }: CustomerRowProps) {
             </div>
           )}
           {customer.notes ? (
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="text-muted-foreground mt-2 text-xs">
               {customer.notes}
             </p>
           ) : null}
@@ -80,17 +80,17 @@ export function CustomerRow({ customer }: CustomerRowProps) {
         <div className="hidden items-center gap-6 text-sm md:flex">
           <div className="text-center">
             <p className="font-semibold">{customer.visits}</p>
-            <p className="text-xs text-muted-foreground">Візитів</p>
+            <p className="text-muted-foreground text-xs">Візитів</p>
           </div>
           <div className="text-center">
             <p className="font-semibold">
               {formatCurrency(customer.totalSpent)}
             </p>
-            <p className="text-xs text-muted-foreground">Витрачено</p>
+            <p className="text-muted-foreground text-xs">Витрачено</p>
           </div>
           <div className="text-center">
             <p className="font-semibold">{customer.lastVisit}</p>
-            <p className="text-xs text-muted-foreground">Останній візит</p>
+            <p className="text-muted-foreground text-xs">Останній візит</p>
           </div>
         </div>
         <CustomerActionsMenu customer={customer} />

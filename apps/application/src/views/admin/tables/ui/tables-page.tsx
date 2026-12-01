@@ -76,7 +76,7 @@ export function AdminTablesPage() {
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <CardTitle className="text-xl font-semibold">План зали</CardTitle>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="text-muted-foreground mt-1 text-sm">
                 Перемикайтеся між grid і list view для швидкого контролю
                 простору.
               </p>

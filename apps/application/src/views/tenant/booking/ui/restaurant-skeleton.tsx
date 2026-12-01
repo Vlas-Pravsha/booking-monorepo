@@ -15,7 +15,7 @@ export function RestaurantSkeleton() {
           {[0, 150, 300].map((delay) => (
             <div
               key={delay}
-              className="h-2.5 w-2.5 rounded-full bg-white/60 animate-pulse"
+              className="h-2.5 w-2.5 animate-pulse rounded-full bg-white/60"
               style={{ animationDelay: `${delay}ms` }}
             />
           ))}

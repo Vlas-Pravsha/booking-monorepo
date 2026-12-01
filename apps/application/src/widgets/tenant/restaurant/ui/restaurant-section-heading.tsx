@@ -31,12 +31,12 @@ export function RestaurantSectionHeading({
       )}
     >
       <div className={cn("max-w-3xl", align === "center" && "mx-auto")}>
-        <span className="inline-flex rounded-full border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-[#f4e3cb]/80 backdrop-blur-md">
+        <span className="inline-flex rounded-full border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] px-4 py-1.5 text-[0.68rem] font-semibold tracking-[0.32em] text-[#f4e3cb]/80 uppercase backdrop-blur-md">
           {eyebrow}
         </span>
         <h2
           className={cn(
-            "mt-4 font-display text-3xl font-semibold tracking-[-0.04em] text-white lg:text-5xl",
+            "font-display mt-4 text-3xl font-semibold tracking-[-0.04em] text-white lg:text-5xl",
             titleClassName
           )}
         >

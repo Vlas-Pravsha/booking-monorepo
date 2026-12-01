@@ -37,11 +37,11 @@ export function AuthenticatedUserMenu({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="hidden rounded-full transition-transform hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex"
+          className="focus-visible:ring-ring hidden rounded-full transition-transform hover:scale-[1.02] focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:inline-flex"
           aria-label="Меню користувача"
         >
-          <Avatar className="h-8 w-8 border border-border/60 shadow-sm">
-            <AvatarFallback className="bg-primary/10 text-xs font-semibold text-primary">
+          <Avatar className="border-border/60 h-8 w-8 border shadow-sm">
+            <AvatarFallback className="bg-primary/10 text-primary text-xs font-semibold">
               {initials}
             </AvatarFallback>
           </Avatar>
@@ -49,8 +49,8 @@ export function AuthenticatedUserMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64">
         <DropdownMenuLabel className="space-y-1">
-          <div className="font-semibold text-foreground">{displayName}</div>
-          <div className="text-xs font-normal text-muted-foreground">
+          <div className="text-foreground font-semibold">{displayName}</div>
+          <div className="text-muted-foreground text-xs font-normal">
             {email}
           </div>
         </DropdownMenuLabel>

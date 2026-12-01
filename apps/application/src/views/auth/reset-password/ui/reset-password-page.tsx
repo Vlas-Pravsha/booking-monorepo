@@ -23,7 +23,7 @@ function ResetPasswordPageContent() {
 export function ResetPasswordPage() {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2">
             <span className="text-xl font-bold tracking-tight">
@@ -40,7 +40,7 @@ export function ResetPasswordPage() {
         </div>
       </header>
 
-      <main className="relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-b from-background via-muted/20 to-background py-20">
+      <main className="from-background via-muted/20 to-background relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-b py-20">
         <AnimatedBackground />
         <DefaultFloatingElements />
 

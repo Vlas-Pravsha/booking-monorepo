@@ -126,19 +126,19 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
   return (
     <aside
       className={cn(
-        "flex h-full w-full flex-col border-r border-border/60 bg-card/60 px-4 py-6 shadow-[1px_0_0_0_rgba(0,0,0,0.05)] backdrop-blur-xl",
+        "border-border/60 bg-card/60 flex h-full w-full flex-col border-r px-4 py-6 shadow-[1px_0_0_0_rgba(0,0,0,0.05)] backdrop-blur-xl",
         className
       )}
     >
-      <div className="flex items-center gap-3 px-3 pb-8 pt-2">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+      <div className="flex items-center gap-3 px-3 pt-2 pb-8">
+        <div className="bg-primary text-primary-foreground flex h-10 w-10 items-center justify-center rounded-xl shadow-sm">
           <UtensilsCrossed className="h-5 w-5" />
         </div>
         <div className="flex flex-col">
-          <span className="text-base font-bold tracking-tight text-foreground">
+          <span className="text-foreground text-base font-bold tracking-tight">
             TableReserve
           </span>
-          <span className="text-[0.65rem] font-semibold uppercase tracking-wider text-muted-foreground">
+          <span className="text-muted-foreground text-[0.65rem] font-semibold tracking-wider uppercase">
             Restaurant OS
           </span>
         </div>
@@ -154,11 +154,11 @@ export function AdminSidebar({ className }: AdminSidebarProps) {
         ))}
       </nav>
 
-      <div className="mt-auto px-1 pb-4 pt-4">
+      <div className="mt-auto px-1 pt-4 pb-4">
         <button
           type="button"
           onClick={handleLogout}
-          className="group flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm font-semibold text-muted-foreground transition-colors hover:bg-danger/10 hover:text-danger"
+          className="group text-muted-foreground hover:bg-danger/10 hover:text-danger flex w-full items-center gap-4 rounded-xl px-4 py-3 text-sm font-semibold transition-colors"
         >
           <LogOut className="h-5 w-5" />
           Вийти

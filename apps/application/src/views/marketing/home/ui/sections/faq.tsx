@@ -61,16 +61,16 @@ export function LandingFAQ() {
       className="from-background via-muted/10 to-background bg-linear-to-b"
     >
       <FloatingElement className="top-32 left-[5%] h-12 w-12" delay={0}>
-        <div className="h-12 w-12 rotate-12 rounded-2xl border border-primary/10 bg-primary/20 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/20 h-12 w-12 rotate-12 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="top-48 right-[8%] h-16 w-16" delay={600}>
-        <div className="h-16 w-16 -rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/15 h-16 w-16 -rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="bottom-40 left-[10%] h-10 w-10" delay={1200}>
-        <div className="h-10 w-10 rotate-45 rounded-2xl border border-primary/10 bg-primary/10 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/10 h-10 w-10 rotate-45 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-20 right-[12%] h-14 w-14" delay={1800}>
-        <div className="h-14 w-14 rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+      <FloatingElement className="right-[12%] bottom-20 h-14 w-14" delay={1800}>
+        <div className="border-primary/10 bg-primary/15 h-14 w-14 rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
 
       <Accordion type="single" collapsible className="space-y-4">
@@ -78,7 +78,7 @@ export function LandingFAQ() {
           <AccordionItem
             key={faq.q}
             value={faq.q}
-            className="bg-card/80 border-border/50 group relative overflow-hidden rounded-2xl border backdrop-blur-sm transition-all duration-300 hover:border-primary/30 hover:shadow-primary/5 hover:shadow-lg"
+            className="bg-card/80 border-border/50 group hover:border-primary/30 hover:shadow-primary/5 relative overflow-hidden rounded-2xl border backdrop-blur-sm transition-all duration-300 hover:shadow-lg"
           >
             <AccordionTrigger className="group-hover:bg-muted/30 px-6 py-5 transition-colors hover:no-underline">
               <div className="flex items-center gap-4 text-left">

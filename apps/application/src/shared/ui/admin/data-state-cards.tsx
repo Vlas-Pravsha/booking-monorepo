@@ -11,7 +11,7 @@ export function SampleDataNotice() {
       <CardHeader className="pb-3">
         <CardTitle className="text-base">Пробні дані в базі</CardTitle>
       </CardHeader>
-      <CardContent className="text-sm text-muted-foreground">
+      <CardContent className="text-muted-foreground text-sm">
         Частина записів у цій адмінці створена як пробна база для демонстрації
         реального сценарію роботи. Вони позначені в списках і їх можна поступово
         замінити живими бронюваннями та клієнтами.
@@ -26,7 +26,7 @@ export function MissingRestaurantState() {
       <CardHeader className="pb-3">
         <CardTitle className="text-base">Спочатку налаштуйте заклад</CardTitle>
       </CardHeader>
-      <CardContent className="flex flex-col gap-4 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <CardContent className="text-muted-foreground flex flex-col gap-4 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>
           У вашому акаунті ще немає ресторану, тому адмінка поки не має з чим
           працювати.

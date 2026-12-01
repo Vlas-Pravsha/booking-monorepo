@@ -41,7 +41,7 @@ export function RestaurantHeroSummaryCard({
 }: RestaurantHeroSummaryCardProps) {
   return (
     <div className="rounded-[1.75rem] border border-white/10 bg-black/20 p-4 backdrop-blur-md">
-      <p className="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-[#f4e3cb]/72">
+      <p className="mb-1 text-[0.68rem] font-semibold tracking-[0.24em] text-[#f4e3cb]/72 uppercase">
         {label}
       </p>
       <p className="text-sm text-white/82">{value}</p>
@@ -70,7 +70,7 @@ export function RestaurantHeroSideCard({
         <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/7">
           <Icon className="h-5 w-5 text-[#f4e3cb]/78" />
         </div>
-        <span className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-[#f4e3cb]/72">
+        <span className="text-[0.72rem] font-semibold tracking-[0.3em] text-[#f4e3cb]/72 uppercase">
           {title}
         </span>
       </div>
@@ -98,13 +98,13 @@ export function RestaurantHeroLocationCard({
 }: RestaurantHeroLocationCardProps) {
   return (
     <div className="relative flex-1 overflow-hidden rounded-[2.2rem] border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] p-6 backdrop-blur-xl">
-      <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-[#f4e3cb]/10 blur-3xl" />
+      <div className="absolute top-0 right-0 h-32 w-32 rounded-full bg-[#f4e3cb]/10 blur-3xl" />
       <div className="relative">
         <div className="mb-4 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/7">
             <MapPin className="h-5 w-5 text-[#f4e3cb]/78" />
           </div>
-          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-[#f4e3cb]/72">
+          <span className="text-[0.72rem] font-semibold tracking-[0.3em] text-[#f4e3cb]/72 uppercase">
             Локація
           </span>
         </div>
@@ -138,7 +138,7 @@ function RestaurantHeroMetricCard({
       <p className="font-display text-3xl font-semibold tracking-[-0.05em]">
         {value}
       </p>
-      <p className="text-[0.72rem] uppercase tracking-[0.2em] text-white/42">
+      <p className="text-[0.72rem] tracking-[0.2em] text-white/42 uppercase">
         {label}
       </p>
     </div>
@@ -155,7 +155,7 @@ function RestaurantHeroFeaturedPanel({
   if (featuredDish) {
     return (
       <div className="mt-4 rounded-[1.75rem] border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] p-5 backdrop-blur-md">
-        <p className="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/78">
+        <p className="mb-1 text-[0.68rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/78 uppercase">
           Рекомендуємо
         </p>
         <p className="font-display text-xl font-semibold tracking-[-0.03em] text-white">
@@ -171,7 +171,7 @@ function RestaurantHeroFeaturedPanel({
   if (featuredReview) {
     return (
       <div className="mt-4 rounded-[1.75rem] border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] p-5 backdrop-blur-md">
-        <p className="mb-1 text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/78">
+        <p className="mb-1 text-[0.68rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/78 uppercase">
           Відгук гостей
         </p>
         <p className="text-sm leading-relaxed text-[color:var(--tenant-muted)]">
@@ -193,7 +193,7 @@ export function RestaurantHeroSelectionCard({
   return (
     <div className="rounded-[2.2rem] border border-[color:var(--tenant-border)] bg-[var(--tenant-panel)] p-6 backdrop-blur-xl">
       <div className="mb-5 flex items-center justify-between">
-        <p className="text-[0.72rem] font-semibold uppercase tracking-[0.28em] text-[#f4e3cb]/72">
+        <p className="text-[0.72rem] font-semibold tracking-[0.28em] text-[#f4e3cb]/72 uppercase">
           Вибір гостей
         </p>
         <Star className="h-4 w-4 text-[#f4e3cb]/72" />

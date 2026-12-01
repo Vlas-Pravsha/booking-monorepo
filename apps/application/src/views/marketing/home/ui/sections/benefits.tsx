@@ -60,31 +60,31 @@ export function LandingBenefits() {
       description="Ми знаємо, як важливо ефективно керувати бронюваннями. Тому створили інструмент, який реально працює."
     >
       <FloatingElement className="top-32 left-[5%] h-12 w-12" delay={0}>
-        <div className="h-12 w-12 rotate-12 rounded-2xl border border-primary/10 bg-primary/20 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/20 h-12 w-12 rotate-12 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="top-60 right-[8%] h-16 w-16" delay={600}>
-        <div className="h-16 w-16 -rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/15 h-16 w-16 -rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="bottom-40 left-[15%] h-10 w-10" delay={1200}>
-        <div className="h-10 w-10 rotate-45 rounded-2xl border border-primary/10 bg-primary/10 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/10 h-10 w-10 rotate-45 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-20 right-[20%] h-14 w-14" delay={1800}>
-        <div className="h-14 w-14 rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+      <FloatingElement className="right-[20%] bottom-20 h-14 w-14" delay={1800}>
+        <div className="border-primary/10 bg-primary/15 h-14 w-14 rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
 
       <div className="mb-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
         {benefits.map((benefit) => (
           <div key={benefit.title} className="group relative">
-            <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/20 to-primary/5 opacity-0 transition-opacity group-hover:opacity-100" />
-            <div className="relative rounded-3xl border bg-card/80 p-6 shadow-primary/10 backdrop-blur-sm transition-all hover:-translate-y-1 hover:shadow-xl sm:p-8">
-              <div className="mb-2 text-5xl font-black text-primary sm:text-6xl">
+            <div className="from-primary/20 to-primary/5 absolute inset-0 rounded-3xl bg-gradient-to-br opacity-0 transition-opacity group-hover:opacity-100" />
+            <div className="bg-card/80 shadow-primary/10 relative rounded-3xl border p-6 backdrop-blur-sm transition-all hover:-translate-y-1 hover:shadow-xl sm:p-8">
+              <div className="text-primary mb-2 text-5xl font-black sm:text-6xl">
                 {benefit.number}
-                <span className="text-2xl text-muted-foreground sm:text-3xl">
+                <span className="text-muted-foreground text-2xl sm:text-3xl">
                   {benefit.unit}
                 </span>
               </div>
               <h3 className="mb-2 text-lg font-bold">{benefit.title}</h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 {benefit.description}
               </p>
             </div>
@@ -93,14 +93,14 @@ export function LandingBenefits() {
       </div>
 
       <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2">
-        <div className="rounded-3xl border bg-card p-8 shadow-xl">
+        <div className="bg-card rounded-3xl border p-8 shadow-xl">
           <div className="mb-6 flex items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-              <Sparkles className="h-7 w-7 text-primary" />
+            <div className="bg-primary/10 flex h-14 w-14 items-center justify-center rounded-2xl">
+              <Sparkles className="text-primary h-7 w-7" />
             </div>
             <div>
               <h3 className="text-xl font-bold">Що ви отримуєте</h3>
-              <p className="text-sm text-muted-foreground">
+              <p className="text-muted-foreground text-sm">
                 Повний набір інструментів
               </p>
             </div>
@@ -109,21 +109,21 @@ export function LandingBenefits() {
             {featureChecklist.map((feature) => (
               <div
                 key={feature}
-                className="flex items-start gap-4 rounded-2xl bg-muted/30 p-4"
+                className="bg-muted/30 flex items-start gap-4 rounded-2xl p-4"
               >
-                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10">
-                  <Check className="h-4 w-4 text-primary" />
+                <div className="bg-primary/10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                  <Check className="text-primary h-4 w-4" />
                 </div>
-                <p className="text-sm font-medium leading-6">{feature}</p>
+                <p className="text-sm leading-6 font-medium">{feature}</p>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-primary/80 p-8 text-primary-foreground">
+        <div className="from-primary to-primary/80 text-primary-foreground relative overflow-hidden rounded-3xl bg-gradient-to-br p-8">
           <div className="relative">
             <h3 className="mb-4 text-2xl font-bold">Почніть безкоштовно</h3>
-            <p className="mb-6 text-primary-foreground/80">
+            <p className="text-primary-foreground/80 mb-6">
               Тариф &quot;Старт&quot; повністю безкоштовний для невеликих
               закладів. Без обмежень за часом.
             </p>

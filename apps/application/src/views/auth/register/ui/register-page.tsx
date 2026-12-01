@@ -26,8 +26,8 @@ export function RegisterPage() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div className="flex min-h-screen flex-col">
+      <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 w-full border-b backdrop-blur">
         <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-2">
             <span className="text-xl font-bold tracking-tight">
@@ -44,13 +44,13 @@ export function RegisterPage() {
         </div>
       </header>
 
-      <main className="flex-1 flex items-center justify-center py-20 relative overflow-hidden bg-gradient-to-b from-background via-muted/20 to-background">
+      <main className="from-background via-muted/20 to-background relative flex flex-1 items-center justify-center overflow-hidden bg-gradient-to-b py-20">
         <AnimatedBackground />
 
         <DefaultFloatingElements />
 
         <Container className="relative">
-          <div className="flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-20">
+          <div className="flex flex-col items-center justify-center gap-12 lg:flex-row lg:gap-20">
             <RegisterForm onAuthenticated={handleAuthenticated} />
             <HowItWorks />
           </div>

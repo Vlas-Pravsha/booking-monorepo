@@ -89,23 +89,23 @@ export function LandingFeatures() {
       description="Потужний інструментарій, який допомагає ресторанам працювати ефективніше та заробляти більше."
     >
       <FloatingElement className="top-20 left-[5%] h-14 w-14" delay={0}>
-        <div className="h-14 w-14 -rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/15 h-14 w-14 -rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="top-40 right-[10%] h-10 w-10" delay={400}>
-        <div className="h-10 w-10 rotate-45 rounded-2xl border border-primary/10 bg-primary/20 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/20 h-10 w-10 rotate-45 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="bottom-40 left-[8%] h-16 w-16" delay={800}>
-        <div className="h-16 w-16 rotate-12 rounded-2xl border border-primary/10 bg-primary/10 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/10 h-16 w-16 rotate-12 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-20 right-[15%] h-12 w-12" delay={1400}>
-        <div className="h-12 w-12 -rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+      <FloatingElement className="right-[15%] bottom-20 h-12 w-12" delay={1400}>
+        <div className="border-primary/10 bg-primary/15 h-12 w-12 -rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {features.map((feature) => (
           <Card
             key={feature.title}
-            className="group h-full border-none bg-muted/30 transition-all duration-500 hover:-translate-y-2 hover:bg-primary/5 hover:shadow-xl hover:shadow-primary/5"
+            className="group bg-muted/30 hover:bg-primary/5 hover:shadow-primary/5 h-full border-none transition-all duration-500 hover:-translate-y-2 hover:shadow-xl"
           >
             <CardHeader>
               <div className="bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl transition-all duration-500 group-hover:scale-110">

@@ -21,21 +21,21 @@ export function RecentBookingItem({ booking }: RecentBookingItemProps) {
       )}
     >
       <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-sm font-semibold text-primary">
+        <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-lg text-sm font-semibold">
           {getInitials(booking.customerName)}
         </div>
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <p className="text-sm font-medium text-foreground">
+            <p className="text-foreground text-sm font-medium">
               {booking.customerName}
             </p>
             {booking.isSample ? (
-              <Badge className="rounded-full border-warning/20 bg-warning/10 px-2 py-0.5 text-[0.65rem] font-semibold text-warning">
+              <Badge className="border-warning/20 bg-warning/10 text-warning rounded-full px-2 py-0.5 text-[0.65rem] font-semibold">
                 Пробні дані
               </Badge>
             ) : null}
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-muted-foreground text-xs">
             {`${booking.table} • ${booking.date} о ${booking.time}`}
           </p>
         </div>

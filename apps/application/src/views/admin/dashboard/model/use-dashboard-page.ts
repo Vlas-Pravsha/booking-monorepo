@@ -6,11 +6,11 @@ import { useBookingsQuery } from "@/entities/booking";
 import { useCustomersQuery } from "@/entities/customer";
 import { useTablesQuery } from "@/entities/table";
 import { useAuthAccessToken } from "@/features/auth/session";
-import { getLocalDateKey } from "@/shared/lib/formatters";
 
 import {
   buildDashboardStatItems,
   buildOccupancySlots,
+  buildRecentBookings,
 } from "../lib/get-dashboard-data";
 
 const EMPTY_BOOKINGS: never[] = [];
@@ -46,14 +46,10 @@ export function useDashboardPage() {
     () => buildOccupancySlots(bookings, tables),
     [bookings, tables]
   );
-  const recentBookings = React.useMemo(() => {
-    const todayKey = getLocalDateKey(new Date());
-    const todayBookings = bookings.filter(
-      (booking) => getLocalDateKey(booking.startAt) === todayKey
-    );
-
-    return (todayBookings.length > 0 ? todayBookings : bookings).slice(0, 5);
-  }, [bookings]);
+  const recentBookings = React.useMemo(
+    () => buildRecentBookings(bookings),
+    [bookings]
+  );
   const refreshDashboard = React.useCallback(async () => {
     await Promise.all([
       bookingsQuery.refetch(),

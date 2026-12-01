@@ -67,10 +67,10 @@ export function RestaurantExperience({
                   0{index + 1}
                 </span>
               </div>
-              <p className="mb-3 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-[#f4e3cb]/74">
+              <p className="mb-3 text-[0.72rem] font-semibold tracking-[0.24em] text-[#f4e3cb]/74 uppercase">
                 {card.title}
               </p>
-              <p className="mb-4 font-display text-2xl font-semibold tracking-[-0.04em] text-white">
+              <p className="font-display mb-4 text-2xl font-semibold tracking-[-0.04em] text-white">
                 {card.value}
               </p>
               <p className="text-sm leading-relaxed text-[color:var(--tenant-muted)]">

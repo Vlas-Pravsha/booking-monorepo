@@ -18,17 +18,17 @@ interface AuthGuardProps {
 
 function AuthLoadingState() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-md rounded-3xl border border-border/60 bg-card/90 p-8 text-center shadow-xl backdrop-blur-sm">
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10">
-          <ShieldCheck className="h-7 w-7 text-primary" />
+    <div className="bg-background flex min-h-screen items-center justify-center px-4">
+      <div className="border-border/60 bg-card/90 w-full max-w-md rounded-3xl border p-8 text-center shadow-xl backdrop-blur-sm">
+        <div className="bg-primary/10 mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl">
+          <ShieldCheck className="text-primary h-7 w-7" />
         </div>
         <h2 className="mb-2 text-xl font-semibold">Перевіряємо сесію</h2>
-        <p className="mb-6 text-sm text-muted-foreground">
+        <p className="text-muted-foreground mb-6 text-sm">
           Підключаємо ваш обліковий запис і готуємо робочий простір.
         </p>
-        <div className="h-2 overflow-hidden rounded-full bg-muted">
-          <div className="h-full w-1/2 animate-pulse rounded-full bg-primary" />
+        <div className="bg-muted h-2 overflow-hidden rounded-full">
+          <div className="bg-primary h-full w-1/2 animate-pulse rounded-full" />
         </div>
       </div>
     </div>

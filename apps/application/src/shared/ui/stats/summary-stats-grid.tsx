@@ -39,10 +39,10 @@ export function SummaryStatsGrid({
               />
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-4">
-                  <span className="inline-flex rounded-full border border-border/70 bg-background/72 px-3 py-1 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                  <span className="border-border/70 bg-background/72 text-muted-foreground inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold tracking-[0.2em] uppercase">
                     {item.label}
                   </span>
-                  <p className="admin-display text-3xl font-semibold leading-none text-foreground">
+                  <p className="admin-display text-foreground text-3xl leading-none font-semibold">
                     {item.value}
                   </p>
                   <div
