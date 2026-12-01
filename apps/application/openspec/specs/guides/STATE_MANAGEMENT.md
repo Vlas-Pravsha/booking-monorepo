@@ -28,6 +28,7 @@ Encapsulate all queries/mutations in custom hooks within `entities` or `features
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+
 import { api } from "@/shared/api";
 
 export function useUser(userId: string) {

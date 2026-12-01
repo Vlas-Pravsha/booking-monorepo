@@ -76,16 +76,16 @@ export function LandingPricing() {
       className="bg-muted/20"
     >
       <FloatingElement className="top-32 left-[5%] h-14 w-14" delay={0}>
-        <div className="h-14 w-14 -rotate-12 rounded-full border border-primary/10 bg-primary/20 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/20 h-14 w-14 -rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="top-48 right-[8%] h-10 w-10" delay={500}>
-        <div className="h-10 w-10 rotate-45 rounded-2xl border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/15 h-10 w-10 rotate-45 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
       <FloatingElement className="bottom-40 left-[10%] h-16 w-16" delay={1000}>
-        <div className="h-16 w-16 rotate-12 rounded-2xl border border-primary/10 bg-primary/10 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/10 h-16 w-16 rotate-12 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-20 right-[12%] h-12 w-12" delay={1500}>
-        <div className="h-12 w-12 -rotate-45 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+      <FloatingElement className="right-[12%] bottom-20 h-12 w-12" delay={1500}>
+        <div className="border-primary/10 bg-primary/15 h-12 w-12 -rotate-45 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
 
       <div className="mx-auto grid max-w-6xl items-stretch gap-6 lg:grid-cols-3">

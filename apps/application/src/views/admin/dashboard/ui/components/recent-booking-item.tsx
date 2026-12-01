@@ -3,6 +3,8 @@ import {
   getBookingStatusBadgeClass,
   getBookingStatusLabel,
 } from "@/entities/booking";
+import { surfaceClassNames } from "@/shared/config";
+import { getInitials } from "@/shared/lib/formatters";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 
@@ -12,19 +14,36 @@ interface RecentBookingItemProps {
 
 export function RecentBookingItem({ booking }: RecentBookingItemProps) {
   return (
-    <div className="flex items-center justify-between rounded-xl border border-border/50 bg-white/50 p-4 transition-all duration-300 hover:border-primary/20 hover:bg-white/80 hover:shadow-sm">
-      <div className="space-y-1">
-        <p className="text-sm font-semibold text-foreground">
-          {booking.customerName}
-        </p>
-        <p className="text-xs text-muted-foreground">
-          {booking.table} •{booking.date} о{booking.time}
-        </p>
+    <div
+      className={cn(
+        surfaceClassNames.frostedRow,
+        "flex items-center justify-between gap-4"
+      )}
+    >
+      <div className="flex items-center gap-3">
+        <div className="bg-primary/10 text-primary flex h-10 w-10 items-center justify-center rounded-lg text-sm font-semibold">
+          {getInitials(booking.customerName)}
+        </div>
+        <div className="space-y-1">
+          <div className="flex items-center gap-2">
+            <p className="text-foreground text-sm font-medium">
+              {booking.customerName}
+            </p>
+            {booking.isSample ? (
+              <Badge className="border-warning/20 bg-warning/10 text-warning rounded-full px-2 py-0.5 text-[0.65rem] font-semibold">
+                Пробні дані
+              </Badge>
+            ) : null}
+          </div>
+          <p className="text-muted-foreground text-xs">
+            {`${booking.table} • ${booking.date} о ${booking.time}`}
+          </p>
+        </div>
       </div>
+
       <Badge
-        variant="secondary"
         className={cn(
-          "font-medium",
+          "rounded-md px-2 py-0.5 text-xs font-medium",
           getBookingStatusBadgeClass(booking.status)
         )}
       >

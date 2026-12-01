@@ -32,6 +32,7 @@ We encapsulate API calls in custom hooks within FSD slices (`entities` or `featu
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
+
 import { api } from "@/shared/api";
 
 export function useBooking(id: string) {
@@ -49,6 +50,7 @@ export function useBooking(id: string) {
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { api } from "@/shared/api";
 
 export function useCreateBooking() {

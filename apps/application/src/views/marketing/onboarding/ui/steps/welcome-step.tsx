@@ -8,20 +8,20 @@ import { Card, CardContent } from "@/shared/ui/card";
 export function WelcomeStep() {
   return (
     <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-      <div className="text-center mb-12">
-        <div className="inline-flex items-center justify-center w-24 h-24 rounded-full bg-primary/20 mb-6">
-          <PartyPopper className="w-12 h-12 text-primary" />
+      <div className="mb-12 text-center">
+        <div className="bg-primary/20 mb-6 inline-flex h-24 w-24 items-center justify-center rounded-full">
+          <PartyPopper className="text-primary h-12 w-12" />
         </div>
-        <h1 className="text-4xl sm:text-5xl font-bold mb-4">
+        <h1 className="mb-4 text-4xl font-bold sm:text-5xl">
           Ласкаво просимо!
         </h1>
-        <p className="text-xl text-muted-foreground max-w-xl mx-auto">
+        <p className="text-muted-foreground mx-auto max-w-xl text-xl">
           Дякуємо, що обрали TableReserve. Разом ми створимо найкращу систему
           бронювання для вашого ресторану.
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+      <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
         {[
           { description: "Швидке налаштування", title: "5 хвилин" },
           { description: "14 днів пробного періоду", title: "Безкоштовно" },
@@ -29,11 +29,11 @@ export function WelcomeStep() {
         ].map((item) => (
           <Card
             key={item.title}
-            className="border-none bg-muted/30 hover:bg-primary/5 transition-colors"
+            className="bg-muted/30 hover:bg-primary/5 border-none transition-colors"
           >
             <CardContent className="pt-6 text-center">
-              <h3 className="font-semibold mb-1">{item.title}</h3>
-              <p className="text-sm text-muted-foreground">
+              <h3 className="mb-1 font-semibold">{item.title}</h3>
+              <p className="text-muted-foreground text-sm">
                 {item.description}
               </p>
             </CardContent>

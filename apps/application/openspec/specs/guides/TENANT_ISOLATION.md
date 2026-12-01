@@ -55,6 +55,7 @@ The external API must filter all queries by the `tenantId` or `domain`. The clie
 
 import { useQuery } from "@tanstack/react-query";
 import { useParams } from "next/navigation";
+
 import { api } from "@/shared/api";
 
 export function useTenantBookings() {

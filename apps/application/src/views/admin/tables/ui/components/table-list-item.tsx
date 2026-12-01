@@ -6,6 +6,7 @@ import {
   getTableStatusBadgeClass,
   getTableStatusLabel,
 } from "@/entities/table";
+import { surfaceClassNames } from "@/shared/config";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 
@@ -17,15 +18,20 @@ interface TableListItemProps {
 
 export function TableListItem({ table }: TableListItemProps) {
   return (
-    <div className="flex items-center justify-between p-4 rounded-xl border border-border/50 bg-white/50 hover:bg-white/80 transition-colors">
+    <div
+      className={cn(
+        surfaceClassNames.frostedRow,
+        "flex items-center justify-between gap-4"
+      )}
+    >
       <div className="flex items-center gap-4">
-        <div className="bg-primary/10 text-primary p-2 rounded-lg">
+        <div className="border-primary/15 bg-primary/10 text-primary rounded-[18px] border p-3">
           <Armchair className="h-5 w-5" />
         </div>
 
         <div>
           <p className="font-medium">{table.name}</p>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-muted-foreground text-sm">
             {table.seats} місць • {getTableShapeLabel(table.shape)}
           </p>
         </div>
@@ -34,11 +40,14 @@ export function TableListItem({ table }: TableListItemProps) {
       <div className="flex items-center gap-4">
         <Badge
           variant="secondary"
-          className={cn("font-medium", getTableStatusBadgeClass(table.status))}
+          className={cn(
+            "rounded-full px-3 py-1 font-medium",
+            getTableStatusBadgeClass(table.status)
+          )}
         >
           {getTableStatusLabel(table.status)}
         </Badge>
-        <TableActionsMenu />
+        <TableActionsMenu table={table} />
       </div>
     </div>
   );

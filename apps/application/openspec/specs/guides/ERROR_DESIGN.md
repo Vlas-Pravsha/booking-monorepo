@@ -45,6 +45,7 @@ When using mutations, handle errors either in `onError` or by wrapping the `muta
 "use client";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+
 import { api } from "@/shared/api";
 import { toast } from "@/shared/ui/toast"; // example
 
