@@ -6,49 +6,81 @@ import { toast } from "sonner";
 import {
   applyRestaurantDraftPatch,
   createRestaurantDraft,
+  getRestaurantSaveErrorMessage,
   normalizeRestaurantUpsertPayload,
   toRestaurantUpsertPayload,
   useMyRestaurantQuery,
   useUpsertMyRestaurantMutation,
+  validateFullRestaurantDraft,
 } from "@/entities/restaurant";
-import type { RestaurantUpsertPayload } from "@/entities/restaurant";
+import type {
+  RestaurantFieldErrors,
+  RestaurantUpsertPayload,
+  RestaurantValidationSection,
+} from "@/entities/restaurant";
 import { useAuthAccessToken } from "@/features/auth/session";
 import {
   countEnabledSiteSections,
   countSiteContentItems,
 } from "@/features/restaurant";
-import { isApiError } from "@/shared/api";
+
+const ORDERED_SECTIONS: readonly RestaurantValidationSection[] = [
+  "identity",
+  "content",
+  "operations",
+];
+
+function filterVisibleSectionErrors(
+  sectionErrors: RestaurantFieldErrors,
+  touchedFields: ReadonlySet<string>,
+  hasAttemptedSave: boolean
+): RestaurantFieldErrors {
+  if (hasAttemptedSave) {
+    return sectionErrors;
+  }
+
+  const visibleErrors: RestaurantFieldErrors = {};
+
+  for (const [key, message] of Object.entries(sectionErrors)) {
+    if (touchedFields.has(key)) {
+      visibleErrors[key] = message;
+    }
+  }
+
+  return visibleErrors;
+}
 
 function useRestaurantDraftState(accessToken: string | null) {
-  const [draft, replaceDraft] = React.useState<RestaurantUpsertPayload>(
-    createRestaurantDraft()
-  );
-  const [isReady, setIsReady] = React.useState(false);
+  const [draftOverride, setDraftOverride] =
+    React.useState<RestaurantUpsertPayload | null>(null);
   const { data: restaurant, isLoading } = useMyRestaurantQuery(
     accessToken,
     Boolean(accessToken)
   );
-
-  React.useEffect(() => {
-    if (isLoading || isReady) {
-      return;
-    }
-
-    replaceDraft(
+  const isReady = !isLoading;
+  const baseDraft = React.useMemo(
+    () =>
       restaurant
         ? toRestaurantUpsertPayload(restaurant)
-        : createRestaurantDraft()
-    );
-    setIsReady(true);
-  }, [isLoading, isReady, restaurant]);
+        : createRestaurantDraft(),
+    [restaurant]
+  );
+  const draft = draftOverride ?? baseDraft;
+
+  const replaceDraft = React.useCallback(
+    (nextDraft: RestaurantUpsertPayload) => {
+      setDraftOverride(nextDraft);
+    },
+    []
+  );
 
   const patchDraft = React.useCallback(
     (patch: Partial<RestaurantUpsertPayload>) => {
-      replaceDraft((currentDraft) =>
-        applyRestaurantDraftPatch(currentDraft, patch)
+      setDraftOverride((currentDraft) =>
+        applyRestaurantDraftPatch(currentDraft ?? baseDraft, patch)
       );
     },
-    []
+    [baseDraft]
   );
 
   return {
@@ -61,15 +93,97 @@ function useRestaurantDraftState(accessToken: string | null) {
 
 export function useAdminSettingsPage() {
   const accessToken = useAuthAccessToken();
+  const [activeTab, setActiveTab] =
+    React.useState<RestaurantValidationSection>("identity");
+  const [touchedFields, setTouchedFields] = React.useState<Set<string>>(
+    () => new Set()
+  );
+  const [hasAttemptedSave, setHasAttemptedSave] = React.useState(false);
+
   const restaurantDraftState = useRestaurantDraftState(accessToken);
   const saveDraftMutation = useUpsertMyRestaurantMutation(accessToken);
+
+  const fullValidation = React.useMemo(
+    () => validateFullRestaurantDraft(restaurantDraftState.draft),
+    [restaurantDraftState.draft]
+  );
+
+  const sectionIssueCounts = React.useMemo(
+    () => ({
+      content: hasAttemptedSave
+        ? fullValidation.bySection.content.issueCount
+        : 0,
+      identity: hasAttemptedSave
+        ? fullValidation.bySection.identity.issueCount
+        : 0,
+      operations: hasAttemptedSave
+        ? fullValidation.bySection.operations.issueCount
+        : 0,
+    }),
+    [fullValidation.bySection, hasAttemptedSave]
+  );
+
+  const visibleErrorsBySection = React.useMemo(
+    () => ({
+      content: filterVisibleSectionErrors(
+        fullValidation.bySection.content.errors,
+        touchedFields,
+        hasAttemptedSave
+      ),
+      identity: filterVisibleSectionErrors(
+        fullValidation.bySection.identity.errors,
+        touchedFields,
+        hasAttemptedSave
+      ),
+      operations: filterVisibleSectionErrors(
+        fullValidation.bySection.operations.errors,
+        touchedFields,
+        hasAttemptedSave
+      ),
+    }),
+    [fullValidation.bySection, hasAttemptedSave, touchedFields]
+  );
+
+  const markFieldTouched = React.useCallback((fieldKey: string) => {
+    setTouchedFields((previous) => {
+      if (previous.has(fieldKey)) {
+        return previous;
+      }
+
+      return new Set([...previous, fieldKey]);
+    });
+  }, []);
+
   const enabledSiteSectionCount = countEnabledSiteSections(
     restaurantDraftState.draft
   );
   const siteContentItemCount = countSiteContentItems(
     restaurantDraftState.draft
   );
+
   const saveDraft = React.useCallback(() => {
+    setHasAttemptedSave(true);
+
+    const validationBeforeSave = validateFullRestaurantDraft(
+      restaurantDraftState.draft
+    );
+
+    if (!validationBeforeSave.all.isValid) {
+      const firstInvalidTab = ORDERED_SECTIONS.find(
+        (section) => !validationBeforeSave.bySection[section].isValid
+      );
+
+      if (firstInvalidTab) {
+        setActiveTab(firstInvalidTab);
+      }
+
+      toast.error(
+        validationBeforeSave.all.firstMessage ??
+          "Виправте помилки у налаштуваннях перед збереженням."
+      );
+      return;
+    }
+
     const normalizedPayload = normalizeRestaurantUpsertPayload(
       restaurantDraftState.draft
     );
@@ -79,12 +193,15 @@ export function useAdminSettingsPage() {
     saveDraftMutation.mutate(normalizedPayload, {
       onError: (error) => {
         toast.error(
-          isApiError(error)
-            ? error.message
-            : "Не вдалося зберегти налаштування. Спробуйте ще раз."
+          getRestaurantSaveErrorMessage(
+            error,
+            "Не вдалося зберегти налаштування. Спробуйте ще раз."
+          )
         );
       },
       onSuccess: (savedRestaurant) => {
+        setHasAttemptedSave(false);
+        setTouchedFields(new Set());
         restaurantDraftState.replaceDraft(
           toRestaurantUpsertPayload(savedRestaurant)
         );
@@ -94,12 +211,18 @@ export function useAdminSettingsPage() {
   }, [restaurantDraftState, saveDraftMutation]);
 
   return {
+    activeTab,
     draft: restaurantDraftState.draft,
     enabledSiteSectionCount,
+    errorsBySection: visibleErrorsBySection,
+    hasAttemptedSave,
     isReady: restaurantDraftState.isReady,
     isSaving: saveDraftMutation.isPending,
+    onFieldTouch: markFieldTouched,
     patchDraft: restaurantDraftState.patchDraft,
     saveDraft,
+    sectionIssueCounts,
+    setActiveTab,
     siteContentItemCount,
   };
 }

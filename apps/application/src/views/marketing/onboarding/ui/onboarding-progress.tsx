@@ -1,6 +1,14 @@
 "use client";
 
-import { Check, CheckCircle2, Clock, Sparkles, Utensils } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  AlertCircle,
+  Check,
+  CheckCircle2,
+  Clock,
+  Sparkles,
+  Utensils,
+} from "lucide-react";
 
 import { cn } from "@/shared/lib/utils";
 
@@ -18,50 +26,105 @@ function getProgressWidth(currentStep: number) {
   return `${(currentStep / (ONBOARDING_STEPS.length - 1)) * 100}%`;
 }
 
-export function OnboardingProgress({ currentStep }: { currentStep: number }) {
+function StepStatusIcon({
+  hasErrors,
+  icon: Icon,
+  isCompleted,
+}: {
+  hasErrors: boolean;
+  icon: LucideIcon;
+  isCompleted: boolean;
+}) {
+  if (hasErrors) {
+    return <AlertCircle className="h-5 w-5" />;
+  }
+
+  if (isCompleted) {
+    return <Check className="h-5 w-5" />;
+  }
+
+  return <Icon className="h-5 w-5" />;
+}
+
+interface OnboardingProgressProps {
+  currentStep: number;
+  onSelectStep?: (step: number) => void;
+  stepIssueCounts?: Record<number, number>;
+}
+
+export function OnboardingProgress({
+  currentStep,
+  onSelectStep,
+  stepIssueCounts,
+}: OnboardingProgressProps) {
   return (
     <div className="mb-12">
       <div className="mb-4 flex items-center justify-between">
         {ONBOARDING_PROGRESS_ITEMS.map((step, index) => {
-          const Icon = step.icon;
           const isActive = index === currentStep;
           const isCompleted = index < currentStep;
+          const issueCount = stepIssueCounts?.[index] ?? 0;
+          const hasErrors = issueCount > 0;
+          const isSelectable =
+            Boolean(onSelectStep) && index < ONBOARDING_STEPS.length - 1;
 
           return (
-            <div key={step.id} className="flex flex-col items-center">
+            <button
+              key={step.id}
+              type="button"
+              disabled={!isSelectable}
+              onClick={() => onSelectStep?.(index)}
+              className={cn(
+                "group relative flex flex-col items-center focus-visible:outline-none",
+                isSelectable ? "cursor-pointer" : "cursor-default"
+              )}
+            >
               <div
                 className={cn(
-                  "flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300",
-                  isCompleted &&
+                  "relative flex h-10 w-10 items-center justify-center rounded-full border-2 transition-all duration-300",
+                  hasErrors && "border-danger bg-danger/10 text-danger",
+                  !hasErrors &&
+                    isCompleted &&
                     "border-primary bg-primary text-primary-foreground",
-                  isActive && "border-primary bg-primary/10 text-primary",
-                  !isActive &&
+                  !hasErrors &&
+                    isActive &&
+                    "border-primary bg-primary/10 text-primary",
+                  !hasErrors &&
+                    !isActive &&
                     !isCompleted &&
-                    "border-muted bg-muted text-muted-foreground"
+                    "border-muted bg-muted text-muted-foreground group-hover:border-primary/40"
                 )}
               >
-                {isCompleted ? (
-                  <Check className="h-5 w-5" />
-                ) : (
-                  <Icon className="h-5 w-5" />
-                )}
+                <StepStatusIcon
+                  hasErrors={hasErrors}
+                  icon={step.icon}
+                  isCompleted={isCompleted}
+                />
+
+                {hasErrors ? (
+                  <span className="bg-danger text-danger-foreground absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-bold">
+                    {issueCount}
+                  </span>
+                ) : null}
               </div>
               <span
                 className={cn(
                   "mt-2 hidden text-xs font-medium sm:block",
-                  isActive ? "text-primary" : "text-muted-foreground"
+                  hasErrors && "text-danger",
+                  !hasErrors &&
+                    (isActive ? "text-primary" : "text-muted-foreground")
                 )}
               >
                 {step.title}
               </span>
-            </div>
+            </button>
           );
         })}
       </div>
 
-      <div className="relative h-1.5 overflow-hidden rounded-full bg-muted">
+      <div className="bg-muted relative h-1.5 overflow-hidden rounded-full">
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-primary transition-all duration-500"
+          className="bg-primary absolute inset-y-0 left-0 rounded-full transition-all duration-500"
           style={{ width: getProgressWidth(currentStep) }}
         />
       </div>

@@ -50,7 +50,13 @@ const SITE_CONTENT_PRESETS = [
   patch: Partial<OnboardingRestaurantDraft>;
 }[];
 
-export function SiteContentStep({ draft, onPatch }: OnboardingStepDraftProps) {
+export function SiteContentStep({
+  draft,
+  errors,
+  onFieldTouch,
+  onPatch,
+  showValidationSummary,
+}: OnboardingStepDraftProps) {
   return (
     <OnboardingStepShell
       icon={ImagePlus}
@@ -77,7 +83,13 @@ export function SiteContentStep({ draft, onPatch }: OnboardingStepDraftProps) {
           })}
         </div>
 
-        <RestaurantSiteContentSection draft={draft} onPatch={onPatch} />
+        <RestaurantSiteContentSection
+          draft={draft}
+          errors={errors}
+          onFieldTouch={onFieldTouch}
+          onPatch={onPatch}
+          showValidationSummary={showValidationSummary}
+        />
       </div>
     </OnboardingStepShell>
   );

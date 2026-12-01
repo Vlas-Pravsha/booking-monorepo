@@ -1,10 +1,17 @@
 import { createRestaurantDraft } from "@/entities/restaurant";
-import type { RestaurantUpsertPayload } from "@/entities/restaurant";
+import type {
+  RestaurantFieldErrors,
+  RestaurantUpsertPayload,
+} from "@/entities/restaurant";
 
 export type OnboardingRestaurantDraft = RestaurantUpsertPayload;
+
 export interface OnboardingStepDraftProps {
   draft: OnboardingRestaurantDraft;
+  errors: RestaurantFieldErrors;
+  onFieldTouch: (fieldKey: string) => void;
   onPatch: (patch: Partial<OnboardingRestaurantDraft>) => void;
+  showValidationSummary: boolean;
 }
 
 export const INITIAL_ONBOARDING_DRAFT: OnboardingRestaurantDraft =

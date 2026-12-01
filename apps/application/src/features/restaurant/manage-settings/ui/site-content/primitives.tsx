@@ -23,12 +23,12 @@ export function SiteContentStatisticCard({
   value,
 }: SiteContentStatisticCardProps) {
   return (
-    <div className="rounded-[1.5rem] border border-border/60 bg-muted/20 p-4">
-      <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-2xl bg-background">
+    <div className="border-border/60 bg-muted/20 rounded-[1.5rem] border p-4">
+      <div className="bg-background mb-3 flex h-11 w-11 items-center justify-center rounded-2xl">
         <Icon className="h-5 w-5" />
       </div>
       <p className="text-xl font-semibold">{value}</p>
-      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="text-muted-foreground text-sm">{label}</p>
       <Badge
         variant={status === "active" ? "default" : "secondary"}
         className="mt-3"
@@ -63,10 +63,10 @@ export function SiteContentEditorPanel({
   title,
 }: SiteContentEditorPanelProps) {
   return (
-    <div className="overflow-hidden rounded-[1.75rem] border border-border/60 bg-card/70">
+    <div className="border-border/60 bg-card/70 overflow-hidden rounded-[1.75rem] border">
       <div className="flex flex-col gap-4 p-5 lg:flex-row lg:items-start lg:justify-between">
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+          <div className="bg-primary/10 text-primary flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl">
             <Icon className="h-5 w-5" />
           </div>
           <div className="space-y-2">
@@ -76,18 +76,18 @@ export function SiteContentEditorPanel({
                 {isEnabled ? `${itemCount} ${countLabel}` : "Вимкнено"}
               </Badge>
             </div>
-            <p className="max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            <p className="text-muted-foreground max-w-2xl text-sm leading-relaxed">
               {description}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-background/80 px-4 py-3">
+        <div className="border-border/60 bg-background/80 flex items-center gap-3 rounded-2xl border px-4 py-3">
           <div className="text-right">
             <p className="text-sm font-medium">
               {isEnabled ? "Показувати на сайті" : "Не показувати"}
             </p>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-muted-foreground text-xs">
               Перемикається незалежно від інших блоків
             </p>
           </div>
@@ -100,7 +100,7 @@ export function SiteContentEditorPanel({
       {isEnabled ? (
         <div className="space-y-6 p-5">{children}</div>
       ) : (
-        <div className="p-5 text-sm text-muted-foreground">
+        <div className="text-muted-foreground p-5 text-sm">
           {emptyStateDescription}
         </div>
       )}
@@ -116,9 +116,9 @@ export function SiteContentEmptyState({
   title: string;
 }) {
   return (
-    <div className="rounded-[1.5rem] border border-dashed border-border/60 bg-muted/20 p-5">
+    <div className="border-border/60 bg-muted/20 rounded-[1.5rem] border border-dashed p-5">
       <p className="font-medium">{title}</p>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <p className="text-muted-foreground mt-2 text-sm leading-relaxed">
         {description}
       </p>
     </div>

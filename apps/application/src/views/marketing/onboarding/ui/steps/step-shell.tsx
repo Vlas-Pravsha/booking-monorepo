@@ -19,8 +19,8 @@ export function OnboardingStepShell({
   return (
     <div className="animate-in fade-in slide-in-from-right-4 duration-500">
       <div className="mb-8 text-center">
-        <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-primary/20">
-          <Icon className="h-8 w-8 text-primary" />
+        <div className="bg-primary/20 mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full">
+          <Icon className="text-primary h-8 w-8" />
         </div>
         <h2 className="mb-2 text-3xl font-bold">{title}</h2>
         <p className="text-muted-foreground">{description}</p>

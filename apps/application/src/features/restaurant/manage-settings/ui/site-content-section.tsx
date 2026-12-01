@@ -16,10 +16,14 @@ import {
   MenuHighlightsEditor,
 } from "./site-content";
 import { SiteContentStatisticCard } from "./site-content/primitives";
+import { SectionValidationAlert } from "./validation-feedback";
 
 export function RestaurantSiteContentSection({
   draft,
+  errors,
+  onFieldTouch,
   onPatch,
+  showValidationSummary = false,
 }: RestaurantDraftSectionProps) {
   const enabledSectionCount = countEnabledSiteSections(draft);
 
@@ -28,6 +32,12 @@ export function RestaurantSiteContentSection({
       title="Контент доменного сайту"
       description="Меню, галерея та відгуки тепер редагуються як окремі блоки з прев'ю, щоб ви відразу бачили, що саме потрапить на сторінку ресторану."
     >
+      <SectionValidationAlert
+        errors={errors}
+        show={showValidationSummary}
+        title="Перевірте контент увімкнених секцій вітрини:"
+      />
+
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <SiteContentStatisticCard
           icon={ImagePlus}
@@ -57,21 +67,27 @@ export function RestaurantSiteContentSection({
 
       <div className="space-y-5">
         <GalleryContentEditor
+          errors={errors}
           galleryImageUrls={draft.gallery}
           isEnabled={draft.showGallery}
+          onFieldTouch={onFieldTouch}
           onEnabledChange={(showGallery) => onPatch({ showGallery })}
           onGalleryImageUrlsChange={(gallery) => onPatch({ gallery })}
         />
         <MenuHighlightsEditor
+          errors={errors}
           isEnabled={draft.showMenu}
           menuHighlights={draft.menuHighlights}
+          onFieldTouch={onFieldTouch}
           onEnabledChange={(showMenu) => onPatch({ showMenu })}
           onMenuHighlightsChange={(menuHighlights) =>
             onPatch({ menuHighlights })
           }
         />
         <GuestReviewsEditor
+          errors={errors}
           isEnabled={draft.showReviews}
+          onFieldTouch={onFieldTouch}
           onEnabledChange={(showReviews) => onPatch({ showReviews })}
           onReviewsChange={(reviews) => onPatch({ reviews })}
           reviews={draft.reviews}

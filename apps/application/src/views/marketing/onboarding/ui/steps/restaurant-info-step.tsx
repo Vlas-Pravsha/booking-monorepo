@@ -9,7 +9,10 @@ import { OnboardingStepShell } from "./step-shell";
 
 export function RestaurantInfoStep({
   draft,
+  errors,
+  onFieldTouch,
   onPatch,
+  showValidationSummary,
 }: OnboardingStepDraftProps) {
   return (
     <OnboardingStepShell
@@ -18,7 +21,13 @@ export function RestaurantInfoStep({
       description="Заповніть основу бренду та контакти, які побачать гості на домені."
     >
       <div className="mx-auto max-w-4xl">
-        <RestaurantIdentitySection draft={draft} onPatch={onPatch} />
+        <RestaurantIdentitySection
+          draft={draft}
+          errors={errors}
+          onFieldTouch={onFieldTouch}
+          onPatch={onPatch}
+          showValidationSummary={showValidationSummary}
+        />
       </div>
     </OnboardingStepShell>
   );

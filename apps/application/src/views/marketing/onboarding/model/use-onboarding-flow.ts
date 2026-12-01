@@ -6,50 +6,116 @@ import { toast } from "sonner";
 import {
   applyRestaurantDraftPatch,
   createRestaurantDraft,
+  getRestaurantSaveErrorMessage,
   normalizeRestaurantUpsertPayload,
   toRestaurantUpsertPayload,
   useMyRestaurantQuery,
   useUpsertMyRestaurantMutation,
+  validateFullRestaurantDraft,
+  validateRestaurantDraftSection,
 } from "@/entities/restaurant";
-import { isApiError } from "@/shared/api";
+import type {
+  RestaurantFieldErrors,
+  RestaurantValidationSection,
+} from "@/entities/restaurant";
 
 import { INITIAL_ONBOARDING_DRAFT, ONBOARDING_STEPS } from "./types";
 import type { OnboardingRestaurantDraft } from "./types";
 
+function mapStepToValidationSection(
+  step: number
+): RestaurantValidationSection | null {
+  if (step === 1) {
+    return "identity";
+  }
+
+  if (step === 2) {
+    return "content";
+  }
+
+  if (step === 3) {
+    return "operations";
+  }
+
+  return null;
+}
+
+function mapValidationSectionToStep(
+  section: RestaurantValidationSection
+): number {
+  if (section === "identity") {
+    return 1;
+  }
+
+  if (section === "content") {
+    return 2;
+  }
+
+  return 3;
+}
+
+function filterVisibleErrors(
+  allErrors: RestaurantFieldErrors,
+  touchedFields: ReadonlySet<string>,
+  isStepSubmitted: boolean
+): RestaurantFieldErrors {
+  if (isStepSubmitted) {
+    return allErrors;
+  }
+
+  const visibleErrors: RestaurantFieldErrors = {};
+
+  for (const [key, message] of Object.entries(allErrors)) {
+    if (touchedFields.has(key)) {
+      visibleErrors[key] = message;
+    }
+  }
+
+  return visibleErrors;
+}
+
 function useOnboardingDraftState(accessToken: string | null) {
-  const [draft, replaceDraft] = React.useState<OnboardingRestaurantDraft>(
-    INITIAL_ONBOARDING_DRAFT
-  );
-  const [isReady, setIsReady] = React.useState(false);
-  const [savedRestaurantDomain, setSavedRestaurantDomain] = React.useState("");
+  const [draftOverride, setDraftOverride] =
+    React.useState<OnboardingRestaurantDraft | null>(null);
+  const [savedDomainOverride, setSavedDomainOverride] = React.useState<
+    string | null
+  >(null);
   const { data: existingRestaurant, isLoading } = useMyRestaurantQuery(
     accessToken,
     Boolean(accessToken)
   );
+  const isReady = !isLoading;
+  const baseDraft = React.useMemo(
+    () =>
+      existingRestaurant
+        ? toRestaurantUpsertPayload(existingRestaurant)
+        : createRestaurantDraft(),
+    [existingRestaurant]
+  );
+  const draft =
+    draftOverride ?? (isReady ? baseDraft : INITIAL_ONBOARDING_DRAFT);
+  const savedRestaurantDomain =
+    savedDomainOverride ?? existingRestaurant?.domain ?? "";
 
-  React.useEffect(() => {
-    if (isLoading || isReady) {
-      return;
-    }
-
-    if (existingRestaurant) {
-      replaceDraft(toRestaurantUpsertPayload(existingRestaurant));
-      setSavedRestaurantDomain(existingRestaurant.domain);
-    } else {
-      replaceDraft(createRestaurantDraft());
-    }
-
-    setIsReady(true);
-  }, [existingRestaurant, isLoading, isReady]);
-
-  const patchDraft = React.useCallback(
-    (patch: Partial<OnboardingRestaurantDraft>) => {
-      replaceDraft((currentDraft) =>
-        applyRestaurantDraftPatch(currentDraft, patch)
-      );
+  const replaceDraft = React.useCallback(
+    (nextDraft: OnboardingRestaurantDraft) => {
+      setDraftOverride(nextDraft);
     },
     []
   );
+
+  const patchDraft = React.useCallback(
+    (patch: Partial<OnboardingRestaurantDraft>) => {
+      setDraftOverride((currentDraft: OnboardingRestaurantDraft | null) =>
+        applyRestaurantDraftPatch(currentDraft ?? baseDraft, patch)
+      );
+    },
+    [baseDraft]
+  );
+
+  const setSavedRestaurantDomain = React.useCallback((domain: string) => {
+    setSavedDomainOverride(domain);
+  }, []);
 
   return {
     draft,
@@ -59,26 +125,6 @@ function useOnboardingDraftState(accessToken: string | null) {
     savedRestaurantDomain,
     setSavedRestaurantDomain,
   };
-}
-
-function canContinueFromStep(
-  currentStep: number,
-  draft: OnboardingRestaurantDraft
-): boolean {
-  if (currentStep === 1) {
-    return (
-      draft.name.trim().length > 0 &&
-      draft.domain.trim().length > 1 &&
-      draft.shortDescription.trim().length > 0 &&
-      draft.address.trim().length > 0
-    );
-  }
-
-  if (currentStep === 3) {
-    return draft.tables.length > 0;
-  }
-
-  return true;
 }
 
 function getNextActionLabel(currentStep: number, isSaving: boolean): string {
@@ -93,85 +139,227 @@ function getNextActionLabel(currentStep: number, isSaving: boolean): string {
   return "Далі";
 }
 
-async function advanceOnboardingStep(options: {
-  currentStep: number;
-  draft: OnboardingRestaurantDraft;
-  mutateAsync: ReturnType<typeof useUpsertMyRestaurantMutation>["mutateAsync"];
-  replaceDraft: React.Dispatch<React.SetStateAction<OnboardingRestaurantDraft>>;
-  setCurrentStep: React.Dispatch<React.SetStateAction<number>>;
-  setSavedRestaurantDomain: (domain: string) => void;
-}) {
-  const {
-    currentStep,
-    draft,
-    mutateAsync,
-    replaceDraft,
-    setCurrentStep,
-    setSavedRestaurantDomain,
-  } = options;
+function findFirstInvalidSection(draft: OnboardingRestaurantDraft): {
+  firstMessage?: string;
+  section: RestaurantValidationSection;
+} | null {
+  const validation = validateFullRestaurantDraft(draft);
+  const orderedSections: readonly RestaurantValidationSection[] = [
+    "identity",
+    "content",
+    "operations",
+  ];
 
-  if (currentStep !== ONBOARDING_STEPS.length - 2) {
-    setCurrentStep((step) => step + 1);
-    return;
+  for (const section of orderedSections) {
+    const sectionResult = validation.bySection[section];
+
+    if (!sectionResult.isValid) {
+      return {
+        firstMessage: sectionResult.firstMessage,
+        section,
+      };
+    }
   }
 
-  try {
-    const normalizedDraft = normalizeRestaurantUpsertPayload(draft);
-
-    replaceDraft(normalizedDraft);
-
-    const savedRestaurant = await mutateAsync(normalizedDraft);
-    setSavedRestaurantDomain(savedRestaurant.domain);
-    toast.success("Онбординг збережено");
-    setCurrentStep((step) => step + 1);
-  } catch (error) {
-    toast.error(
-      isApiError(error)
-        ? error.message
-        : "Не вдалося зберегти ресторан. Спробуйте ще раз."
-    );
-  }
+  return null;
 }
 
 export function useOnboardingFlowController(accessToken: string | null) {
   const [currentStep, setCurrentStep] = React.useState(0);
+  const [touchedFields, setTouchedFields] = React.useState<Set<string>>(
+    () => new Set()
+  );
+  const [submittedSteps, setSubmittedSteps] = React.useState<Set<number>>(
+    () => new Set()
+  );
+
   const onboardingDraftState = useOnboardingDraftState(accessToken);
   const saveDraftMutation = useUpsertMyRestaurantMutation(accessToken);
   const isCompletionStep = currentStep === ONBOARDING_STEPS.length - 1;
 
-  const goToPreviousStep = React.useCallback(() => {
-    setCurrentStep((step) => step - 1);
+  const fullValidation = React.useMemo(
+    () => validateFullRestaurantDraft(onboardingDraftState.draft),
+    [onboardingDraftState.draft]
+  );
+
+  const stepIssueCounts = React.useMemo(
+    () => ({
+      0: 0,
+      1: submittedSteps.has(1)
+        ? fullValidation.bySection.identity.issueCount
+        : 0,
+      2: submittedSteps.has(2)
+        ? fullValidation.bySection.content.issueCount
+        : 0,
+      3: submittedSteps.has(3)
+        ? fullValidation.bySection.operations.issueCount
+        : 0,
+      4: 0,
+    }),
+    [fullValidation.bySection, submittedSteps]
+  );
+
+  const activeSection = mapStepToValidationSection(currentStep);
+  const isCurrentStepSubmitted = submittedSteps.has(currentStep);
+
+  const visibleStepErrors = React.useMemo(() => {
+    if (!activeSection) {
+      return {};
+    }
+
+    return filterVisibleErrors(
+      fullValidation.bySection[activeSection].errors,
+      touchedFields,
+      isCurrentStepSubmitted
+    );
+  }, [
+    activeSection,
+    fullValidation.bySection,
+    isCurrentStepSubmitted,
+    touchedFields,
+  ]);
+
+  const markFieldTouched = React.useCallback((fieldKey: string) => {
+    setTouchedFields((previous) => {
+      if (previous.has(fieldKey)) {
+        return previous;
+      }
+
+      return new Set([...previous, fieldKey]);
+    });
   }, []);
+
+  const markStepSubmitted = React.useCallback((step: number) => {
+    setSubmittedSteps((previous) => {
+      if (previous.has(step)) {
+        return previous;
+      }
+
+      return new Set([...previous, step]);
+    });
+  }, []);
+
+  const goToPreviousStep = React.useCallback(() => {
+    setCurrentStep((step) => Math.max(0, step - 1));
+  }, []);
+
+  const goToStep = React.useCallback(
+    (targetStep: number) => {
+      if (targetStep < 0 || targetStep >= ONBOARDING_STEPS.length - 1) {
+        return;
+      }
+
+      if (targetStep <= currentStep) {
+        setCurrentStep(targetStep);
+        return;
+      }
+
+      for (let step = 1; step < targetStep; step += 1) {
+        const section = mapStepToValidationSection(step);
+
+        if (section) {
+          const result = validateRestaurantDraftSection(
+            section,
+            onboardingDraftState.draft
+          );
+
+          if (!result.isValid) {
+            markStepSubmitted(step);
+            setCurrentStep(step);
+            toast.error(
+              result.firstMessage ??
+                "Заповніть обов'язкові поля поточного кроку"
+            );
+            return;
+          }
+        }
+      }
+
+      setCurrentStep(targetStep);
+    },
+    [currentStep, markStepSubmitted, onboardingDraftState.draft]
+  );
 
   const goToNextStep = React.useCallback(async () => {
     if (currentStep >= ONBOARDING_STEPS.length - 1) {
       return;
     }
 
-    await advanceOnboardingStep({
-      currentStep,
-      draft: onboardingDraftState.draft,
-      mutateAsync: saveDraftMutation.mutateAsync,
-      replaceDraft: onboardingDraftState.replaceDraft,
-      setCurrentStep,
-      setSavedRestaurantDomain: onboardingDraftState.setSavedRestaurantDomain,
-    });
-  }, [currentStep, onboardingDraftState, saveDraftMutation.mutateAsync]);
+    const section = mapStepToValidationSection(currentStep);
+
+    if (section) {
+      const stepValidation = validateRestaurantDraftSection(
+        section,
+        onboardingDraftState.draft
+      );
+
+      if (!stepValidation.isValid) {
+        markStepSubmitted(currentStep);
+        toast.error(
+          stepValidation.firstMessage ??
+            "Виправте помилки у формі перед переходом далі"
+        );
+        return;
+      }
+    }
+
+    if (currentStep !== ONBOARDING_STEPS.length - 2) {
+      setCurrentStep((step) => step + 1);
+      return;
+    }
+
+    const normalizedDraft = normalizeRestaurantUpsertPayload(
+      onboardingDraftState.draft
+    );
+    const invalidSection = findFirstInvalidSection(normalizedDraft);
+
+    if (invalidSection) {
+      const targetStep = mapValidationSectionToStep(invalidSection.section);
+      setSubmittedSteps(new Set([1, 2, 3]));
+      setCurrentStep(targetStep);
+      toast.error(
+        invalidSection.firstMessage ??
+          "Перевірте правильність заповнення всіх кроків онбордингу"
+      );
+      return;
+    }
+
+    try {
+      onboardingDraftState.replaceDraft(normalizedDraft);
+
+      const savedRestaurant =
+        await saveDraftMutation.mutateAsync(normalizedDraft);
+      onboardingDraftState.setSavedRestaurantDomain(savedRestaurant.domain);
+      toast.success("Онбординг успішно збережено!");
+      setCurrentStep((step) => step + 1);
+    } catch (error) {
+      toast.error(
+        getRestaurantSaveErrorMessage(
+          error,
+          "Не вдалося зберегти ресторан. Спробуйте ще раз."
+        )
+      );
+    }
+  }, [currentStep, markStepSubmitted, onboardingDraftState, saveDraftMutation]);
 
   return {
-    canContinue: canContinueFromStep(currentStep, onboardingDraftState.draft),
     currentStep,
     draft: onboardingDraftState.draft,
+    errors: visibleStepErrors,
     goToNextStep,
     goToPreviousStep,
+    goToStep,
     isCompletionStep,
     isReady: onboardingDraftState.isReady,
     isSaving: saveDraftMutation.isPending,
+    onFieldTouch: markFieldTouched,
     patchDraft: onboardingDraftState.patchDraft,
     primaryActionLabel: getNextActionLabel(
       currentStep,
       saveDraftMutation.isPending
     ),
     savedRestaurantDomain: onboardingDraftState.savedRestaurantDomain,
+    showValidationSummary: isCurrentStepSubmitted,
+    stepIssueCounts,
   };
 }

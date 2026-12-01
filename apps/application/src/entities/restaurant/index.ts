@@ -17,6 +17,21 @@ export {
   normalizeRestaurantUpsertPayload,
   toRestaurantUpsertPayload,
 } from "./model/defaults";
+export {
+  restaurantValidationSectionSchema,
+  validateFullRestaurantDraft,
+  validateIdentitySection,
+  validateOperationsSection,
+  validateRestaurantDraftSection,
+  validateSiteContentSection,
+} from "./model/draft-validation";
+export type {
+  FullRestaurantValidationResult,
+  RestaurantFieldErrors,
+  RestaurantValidationResult,
+  RestaurantValidationSection,
+} from "./model/draft-validation";
+export { getRestaurantSaveErrorMessage } from "./model/validation-errors";
 export type {
   MenuItem,
   Restaurant,

@@ -61,9 +61,8 @@ export const buildDomainSlug = (value: string): string =>
   value
     .trim()
     .toLowerCase()
-    .replaceAll(/[^a-z0-9а-яіїєґ]/giu, "-")
-    .replaceAll(/-+/g, "-")
-    .replaceAll(/^-|-$/g, "");
+    .replaceAll(/[^a-z0-9]+/gu, "-")
+    .replaceAll(/^-|-$/gu, "");
 
 export const buildWorkHoursLabel = (
   openingTime: string,
@@ -229,15 +228,45 @@ export const applyRestaurantDraftPatch = (
   return nextDraft;
 };
 
+function normalizeTable(table: RestaurantTable): RestaurantTable {
+  return {
+    ...table,
+    name: table.name.trim(),
+  };
+}
+
+function hasTableContent(table: RestaurantTable): boolean {
+  return table.name.length > 0;
+}
+
 export const normalizeRestaurantUpsertPayload = (
   payload: RestaurantUpsertPayload
 ): RestaurantUpsertPayload => ({
   ...payload,
+  address: payload.address.trim(),
+  cuisine: payload.cuisine.trim(),
+  description: payload.description.trim(),
+  domain: payload.domain.trim().toLowerCase(),
+  email: (payload.email ?? "").trim(),
+  features: payload.features.map((item) => item.trim()).filter(Boolean),
   gallery: payload.gallery.map((item) => item.trim()).filter(Boolean),
+  heroImage: (payload.heroImage ?? "").trim(),
+  logo: (payload.logo ?? "").trim(),
   menuHighlights: payload.menuHighlights
     .map(normalizeMenuHighlight)
     .filter(hasMenuHighlightContent),
+  name: payload.name.trim(),
+  phone: payload.phone.trim(),
+  priceRange: payload.priceRange.trim(),
   reviews: payload.reviews.map(normalizeReview).filter(hasReviewContent),
+  shortDescription: payload.shortDescription.trim(),
+  socialLinks: {
+    facebook: (payload.socialLinks.facebook ?? "").trim(),
+    instagram: (payload.socialLinks.instagram ?? "").trim(),
+    telegram: (payload.socialLinks.telegram ?? "").trim(),
+  },
+  tables: payload.tables.map(normalizeTable).filter(hasTableContent),
+  workHours: payload.workHours.trim(),
 });
 
 export const toRestaurantUpsertPayload = (

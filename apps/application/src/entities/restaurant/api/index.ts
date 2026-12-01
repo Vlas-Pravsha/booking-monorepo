@@ -4,10 +4,11 @@ import {
 } from "@booking/contracts/restaurant";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
-import { apiRequest, getAuthHeaders } from "@/shared/api";
+import { ApiError, apiRequest, getAuthHeaders } from "@/shared/api";
 import type { ApiResult } from "@/shared/api";
 
 import type { Restaurant, RestaurantUpsertPayload } from "../model/types";
+import { getRestaurantSaveErrorMessage } from "../model/validation-errors";
 
 export const restaurantQueryKeys = {
   all: ["restaurant"] as const,
@@ -57,10 +58,25 @@ export const restaurantApi = {
     accessToken: string,
     payload: RestaurantUpsertPayload
   ): Promise<Restaurant> => {
+    const parsedPayload = restaurantUpsertInputSchema.safeParse(payload);
+
+    if (!parsedPayload.success) {
+      const message = getRestaurantSaveErrorMessage(
+        parsedPayload.error,
+        "Перевірте правильність заповнення полів ресторану"
+      );
+
+      throw new ApiError(message, {
+        code: "VALIDATION_ERROR",
+        details: parsedPayload.error.issues,
+        status: 400,
+      });
+    }
+
     const response = await apiRequest<ApiResult<Restaurant>>(
       "/api/restaurants/me",
       {
-        body: restaurantUpsertInputSchema.parse(payload),
+        body: parsedPayload.data,
         headers: getAuthHeaders({ accessToken }),
         method: "PUT",
       }

@@ -7,7 +7,13 @@ import { RestaurantOperationsSection } from "@/features/restaurant";
 import type { OnboardingStepDraftProps } from "../../model/types";
 import { OnboardingStepShell } from "./step-shell";
 
-export function ScheduleStep({ draft, onPatch }: OnboardingStepDraftProps) {
+export function ScheduleStep({
+  draft,
+  errors,
+  onFieldTouch,
+  onPatch,
+  showValidationSummary,
+}: OnboardingStepDraftProps) {
   return (
     <OnboardingStepShell
       icon={Clock}
@@ -15,7 +21,13 @@ export function ScheduleStep({ draft, onPatch }: OnboardingStepDraftProps) {
       description="Визначте час роботи та конфігурацію столів."
     >
       <div className="mx-auto max-w-4xl">
-        <RestaurantOperationsSection draft={draft} onPatch={onPatch} />
+        <RestaurantOperationsSection
+          draft={draft}
+          errors={errors}
+          onFieldTouch={onFieldTouch}
+          onPatch={onPatch}
+          showValidationSummary={showValidationSummary}
+        />
       </div>
     </OnboardingStepShell>
   );

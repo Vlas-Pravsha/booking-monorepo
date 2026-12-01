@@ -44,7 +44,7 @@ export function GalleryPreviewGrid({
       {galleryImageUrls.slice(0, 4).map((imageUrl, index) => (
         <div
           key={`${imageUrl}-${String(index)}`}
-          className="group relative min-h-40 overflow-hidden rounded-[1.5rem] border border-border/60 bg-muted"
+          className="group border-border/60 bg-muted relative min-h-40 overflow-hidden rounded-[1.5rem] border"
         >
           <div
             className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
@@ -53,7 +53,7 @@ export function GalleryPreviewGrid({
           <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
           <div className="relative flex h-full items-end p-4">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white/72">
+              <p className="text-xs font-semibold tracking-[0.22em] text-white/72 uppercase">
                 Кадр {index + 1}
               </p>
               <p className="mt-1 text-sm text-white/90">
@@ -86,22 +86,22 @@ export function MenuHighlightPreviewCards({
       {menuHighlights.slice(0, 3).map((menuHighlight, index) => (
         <div
           key={`${menuHighlight.name}-${String(index)}`}
-          className="rounded-[1.5rem] border border-border/60 bg-background/80 p-4"
+          className="border-border/60 bg-background/80 rounded-[1.5rem] border p-4"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+              <p className="text-muted-foreground text-xs font-semibold tracking-[0.22em] uppercase">
                 Позиція {index + 1}
               </p>
               <p className="mt-2 font-medium">
                 {menuHighlight.name || "Нова позиція меню"}
               </p>
             </div>
-            <div className="inline-flex items-center rounded-md border border-transparent bg-secondary px-2.5 py-0.5 text-xs font-semibold text-secondary-foreground">
+            <div className="bg-secondary text-secondary-foreground inline-flex items-center rounded-md border border-transparent px-2.5 py-0.5 text-xs font-semibold">
               {formatPriceLabel(menuHighlight.price)}
             </div>
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+          <p className="text-muted-foreground mt-3 text-sm leading-relaxed">
             {menuHighlight.description || "Короткий опис страви з'явиться тут."}
           </p>
         </div>
@@ -129,7 +129,7 @@ export function GuestReviewPreviewCards({
       {reviews.slice(0, 2).map((review, index) => (
         <div
           key={`${review.author}-${String(index)}`}
-          className="rounded-[1.5rem] border border-border/60 bg-background/80 p-5"
+          className="border-border/60 bg-background/80 rounded-[1.5rem] border p-5"
         >
           <div className="mb-4 flex items-center gap-1">
             {Array.from({ length: 5 }).map((_, ratingIndex) => (
@@ -143,7 +143,7 @@ export function GuestReviewPreviewCards({
               />
             ))}
           </div>
-          <p className="text-sm leading-relaxed text-foreground/90">
+          <p className="text-foreground/90 text-sm leading-relaxed">
             &quot;{review.text || "Тут з'явиться короткий відгук гостя."}&quot;
           </p>
           <p className="mt-4 text-sm font-medium">
