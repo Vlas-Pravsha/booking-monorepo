@@ -2,7 +2,7 @@ import type { AppPrismaClient } from "../../core/types";
 import { restaurantSelect } from "./queries";
 import type { RestaurantRecord } from "./queries";
 
-export type { RestaurantRecord };
+export type { RestaurantRecord } from "./queries";
 
 export const findRestaurantByDomain = (
   prisma: AppPrismaClient,

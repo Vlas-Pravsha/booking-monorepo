@@ -37,9 +37,9 @@ export const publicRestaurantDomainParamsSchema = z.object({
 });
 
 export const reservationAvailabilityQuerySchema = z.object({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   guests: z.coerce.number().int().min(1).max(20),
-  time: z.string().regex(/^\d{2}:\d{2}$/),
+  time: z.string().regex(/^\d{2}:\d{2}$/u),
 });
 
 export const reservationAvailableTableSchema = z.object({
@@ -54,11 +54,11 @@ export const reservationAvailabilityResponseSchema = z.object({
 
 export const reservationCreateInputSchema = reservationContactSchema.extend({
   comment: z.string().trim().max(1000).optional().or(z.literal("")),
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   guests: z.number().int().min(1).max(20),
   name: z.string().trim().min(2).max(128),
   tableId: z.string().trim().min(1),
-  time: z.string().regex(/^\d{2}:\d{2}$/),
+  time: z.string().regex(/^\d{2}:\d{2}$/u),
 });
 
 export const reservationCreateResultSchema = successResponseSchema.extend({

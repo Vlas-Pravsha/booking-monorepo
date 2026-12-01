@@ -1,4 +1,3 @@
-import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 
 import {
@@ -9,6 +8,7 @@ import {
   resetPasswordInputSchema,
 } from "../contracts/zod/auth";
 import { authenticate } from "../core/middlewares/auth";
+import { validateRequest } from "../core/middlewares/validate";
 import type { RequestContextVariables } from "../core/types";
 import {
   getCurrentUser,
@@ -27,7 +27,7 @@ export const authRoutes = new Hono<{
 
 authRoutes.post(
   "/register",
-  zValidator("json", registerInputSchema),
+  validateRequest("json", registerInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const payload = c.req.valid("json");
@@ -38,20 +38,24 @@ authRoutes.post(
   }
 );
 
-authRoutes.post("/login", zValidator("json", loginInputSchema), async (c) => {
-  const prisma = c.get("prisma");
-  const payload = c.req.valid("json");
-  const meta = readRequestMeta(c);
-  const result = await loginUser(prisma, payload, meta);
+authRoutes.post(
+  "/login",
+  validateRequest("json", loginInputSchema),
+  async (c) => {
+    const prisma = c.get("prisma");
+    const payload = c.req.valid("json");
+    const meta = readRequestMeta(c);
+    const result = await loginUser(prisma, payload, meta);
 
-  return c.json({
-    data: result,
-  });
-});
+    return c.json({
+      data: result,
+    });
+  }
+);
 
 authRoutes.post(
   "/refresh",
-  zValidator("json", refreshTokenInputSchema),
+  validateRequest("json", refreshTokenInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const payload = c.req.valid("json");
@@ -64,7 +68,7 @@ authRoutes.post(
 
 authRoutes.post(
   "/forgot-password",
-  zValidator("json", forgotPasswordInputSchema),
+  validateRequest("json", forgotPasswordInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const payload = c.req.valid("json");
@@ -76,7 +80,7 @@ authRoutes.post(
 
 authRoutes.post(
   "/reset-password",
-  zValidator("json", resetPasswordInputSchema),
+  validateRequest("json", resetPasswordInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const payload = c.req.valid("json");
@@ -88,7 +92,7 @@ authRoutes.post(
 
 authRoutes.post(
   "/logout",
-  zValidator("json", refreshTokenInputSchema),
+  validateRequest("json", refreshTokenInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const payload = c.req.valid("json");

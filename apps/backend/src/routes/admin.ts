@@ -1,4 +1,3 @@
-import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 
 import {
@@ -8,6 +7,7 @@ import {
   tableStatusOverrideUpdateInputSchema,
 } from "../contracts";
 import { authenticate } from "../core/middlewares/auth";
+import { validateRequest } from "../core/middlewares/validate";
 import type { RequestContextVariables } from "../core/types";
 import {
   getAdminBookings,
@@ -36,8 +36,8 @@ adminRoutes.get("/bookings", async (c) => {
 
 adminRoutes.patch(
   "/bookings/:id/status",
-  zValidator("param", entityIdParamsSchema),
-  zValidator("json", bookingStatusUpdateInputSchema),
+  validateRequest("param", entityIdParamsSchema),
+  validateRequest("json", bookingStatusUpdateInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const auth = c.get("auth");
@@ -68,8 +68,8 @@ adminRoutes.get("/customers", async (c) => {
 
 adminRoutes.patch(
   "/customers/:id",
-  zValidator("param", entityIdParamsSchema),
-  zValidator("json", customerUpdateInputSchema),
+  validateRequest("param", entityIdParamsSchema),
+  validateRequest("json", customerUpdateInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const auth = c.get("auth");
@@ -95,8 +95,8 @@ adminRoutes.get("/tables", async (c) => {
 
 adminRoutes.patch(
   "/tables/:id/status",
-  zValidator("param", entityIdParamsSchema),
-  zValidator("json", tableStatusOverrideUpdateInputSchema),
+  validateRequest("param", entityIdParamsSchema),
+  validateRequest("json", tableStatusOverrideUpdateInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const auth = c.get("auth");

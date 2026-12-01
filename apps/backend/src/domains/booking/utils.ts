@@ -1,6 +1,5 @@
 import { TZDate } from "@date-fns/tz";
 import {
-  addMinutes,
   getDate,
   getHours,
   getMinutes,
@@ -34,4 +33,4 @@ export const buildReservationDateTime = (date: string, time: string): Date => {
   );
 };
 
-export { addMinutes };
+export { addMinutes } from "date-fns";

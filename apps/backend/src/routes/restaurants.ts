@@ -1,4 +1,3 @@
-import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 
 import {
@@ -6,6 +5,7 @@ import {
   restaurantUpsertInputSchema,
 } from "../contracts/zod/restaurant";
 import { authenticate } from "../core/middlewares/auth";
+import { validateRequest } from "../core/middlewares/validate";
 import type { RequestContextVariables } from "../core/types";
 import {
   getRestaurantByDomain,
@@ -19,7 +19,7 @@ export const restaurantRoutes = new Hono<{
 
 restaurantRoutes.get(
   "/domain/:domain",
-  zValidator("param", restaurantDomainParamsSchema),
+  validateRequest("param", restaurantDomainParamsSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const { domain } = c.req.valid("param");
@@ -44,7 +44,7 @@ restaurantRoutes.get("/me", authenticate, async (c) => {
 restaurantRoutes.put(
   "/me",
   authenticate,
-  zValidator("json", restaurantUpsertInputSchema),
+  validateRequest("json", restaurantUpsertInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const auth = c.get("auth");

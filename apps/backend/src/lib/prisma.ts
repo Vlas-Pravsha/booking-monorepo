@@ -1,5 +1,4 @@
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
-import "dotenv/config";
 import type { MiddlewareHandler } from "hono";
 
 import type { RequestContextVariables } from "../core/types";

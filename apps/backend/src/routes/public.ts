@@ -1,4 +1,3 @@
-import { zValidator } from "@hono/zod-validator";
 import { Hono } from "hono";
 
 import {
@@ -7,6 +6,7 @@ import {
   reservationAvailabilityQuerySchema,
   reservationCreateInputSchema,
 } from "../contracts/zod/public";
+import { validateRequest } from "../core/middlewares/validate";
 import type { RequestContextVariables } from "../core/types";
 import {
   createPublicReservation,
@@ -21,7 +21,7 @@ export const publicRoutes = new Hono<{
 
 publicRoutes.post(
   "/contact-requests",
-  zValidator("json", contactRequestInputSchema),
+  validateRequest("json", contactRequestInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const payload = c.req.valid("json");
@@ -34,8 +34,8 @@ publicRoutes.post(
 
 publicRoutes.get(
   "/restaurants/:domain/reservations/availability",
-  zValidator("param", publicRestaurantDomainParamsSchema),
-  zValidator("query", reservationAvailabilityQuerySchema),
+  validateRequest("param", publicRestaurantDomainParamsSchema),
+  validateRequest("query", reservationAvailabilityQuerySchema),
   async (c) => {
     const prisma = c.get("prisma");
     const { domain } = c.req.valid("param");
@@ -52,8 +52,8 @@ publicRoutes.get(
 
 publicRoutes.post(
   "/restaurants/:domain/reservations",
-  zValidator("param", publicRestaurantDomainParamsSchema),
-  zValidator("json", reservationCreateInputSchema),
+  validateRequest("param", publicRestaurantDomainParamsSchema),
+  validateRequest("json", reservationCreateInputSchema),
   async (c) => {
     const prisma = c.get("prisma");
     const { domain } = c.req.valid("param");

@@ -29,8 +29,8 @@ export const tableShape = (seats: number): "rectangle" | "round" | "square" => {
 };
 
 export const tableNumber = (name: string, fallback: number): number => {
-  const match = name.match(/\d+/);
-  return match ? Number.parseInt(match[0], 10) : fallback;
+  const match = name.match(/\d+/u);
+  return match ? Math.trunc(Number(match[0])) : fallback;
 };
 
 export const tableStatus = (

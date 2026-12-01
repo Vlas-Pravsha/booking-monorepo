@@ -1,3 +1,4 @@
+import { restaurantDomainInputSchema } from "@booking/contracts/restaurant";
 import { format } from "date-fns";
 import { uk } from "date-fns/locale";
 
@@ -8,7 +9,6 @@ import type { Prisma } from "../../generated/prisma/client.js";
 import { restaurantSelect } from "./queries";
 import type { RestaurantRecord } from "./queries";
 import { findRestaurantByDomainForOwnerCheck } from "./read";
-import { normalizeDomain } from "./utils";
 
 const toNullableString = (value: string | undefined): string | null => {
   const trimmed = value?.trim();
@@ -140,16 +140,22 @@ export const upsertRestaurant = async (
   ownerId: string,
   input: RestaurantUpsertInput
 ): Promise<RestaurantRecord> => {
-  const domain = normalizeDomain(input.domain);
+  const parsedDomain = restaurantDomainInputSchema.safeParse(input.domain);
 
-  if (domain.length < 2) {
-    throw ApiError.badRequest("Domain must contain at least 2 characters");
+  if (!parsedDomain.success) {
+    const [firstIssue] = parsedDomain.error.issues;
+
+    throw ApiError.badRequest(
+      firstIssue?.message ?? "Вкажіть коректний субдомен закладу"
+    );
   }
+
+  const domain = parsedDomain.data;
 
   const conflict = await findRestaurantByDomainForOwnerCheck(prisma, domain);
 
   if (conflict && conflict.ownerId !== ownerId) {
-    throw ApiError.conflict("This domain is already in use");
+    throw ApiError.conflict("Цей субдомен уже зайнятий іншим закладом");
   }
 
   const restaurant = await prisma.$transaction(async (tx) => {
