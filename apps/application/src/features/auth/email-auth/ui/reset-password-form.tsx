@@ -18,18 +18,24 @@ import {
   AuthSuccessState,
 } from "./auth-form-parts";
 
-const resetPasswordSchema = z
-  .object({
-    confirmPassword: z.string().min(8, "Підтвердіть пароль"),
-    password: z
-      .string()
-      .min(8, "Пароль має містити щонайменше 8 символів")
-      .max(128, "Пароль надто довгий"),
-  })
-  .refine((values) => values.password === values.confirmPassword, {
+const resetPasswordBaseSchema = z.object({
+  confirmPassword: z.string().min(8, "Підтвердіть пароль"),
+  password: z
+    .string()
+    .min(8, "Пароль має містити щонайменше 8 символів")
+    .max(128, "Пароль надто довгий"),
+});
+
+type ResetPasswordBaseValues = z.infer<typeof resetPasswordBaseSchema>;
+
+const resetPasswordSchema = resetPasswordBaseSchema.refine(
+  (values: ResetPasswordBaseValues) =>
+    values.password === values.confirmPassword,
+  {
     message: "Паролі не співпадають",
     path: ["confirmPassword"],
-  });
+  }
+);
 
 type ResetPasswordFormValues = z.infer<typeof resetPasswordSchema>;
 
@@ -125,7 +131,7 @@ export function ResetPasswordForm({ token }: ResetPasswordFormProps) {
           >
             {isPending ? (
               <span className="flex items-center gap-2">
-                <span className="h-4 w-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground" />
+                <span className="border-primary-foreground/30 border-t-primary-foreground h-4 w-4 animate-spin rounded-full border-2" />
                 Оновлюємо...
               </span>
             ) : (

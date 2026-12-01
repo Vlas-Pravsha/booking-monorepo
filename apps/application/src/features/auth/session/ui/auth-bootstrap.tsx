@@ -51,16 +51,12 @@ const useAuthSessionSync = (
 ) => {
   const dispatch = useAppDispatch();
   const queryClient = useQueryClient();
-  const hasTriedRefreshRef = useRef(false);
+  const lastRefreshedAccessTokenRef = useRef<string | null>(null);
   const currentUserQuery = useCurrentUserQuery(
     session?.accessToken ?? null,
     isHydrated && Boolean(session?.accessToken)
   );
   const refreshMutation = useRefreshSessionMutation();
-
-  useEffect(() => {
-    hasTriedRefreshRef.current = false;
-  }, [session?.accessToken]);
 
   useEffect(() => {
     if (!currentUserQuery.data?.user) {
@@ -82,13 +78,23 @@ const useAuthSessionSync = (
       return;
     }
 
-    if (hasTriedRefreshRef.current || refreshMutation.isPending) {
+    const currentAccessToken = session.accessToken;
+
+    if (
+      lastRefreshedAccessTokenRef.current === currentAccessToken ||
+      refreshMutation.isPending
+    ) {
       return;
     }
 
-    hasTriedRefreshRef.current = true;
+    lastRefreshedAccessTokenRef.current = currentAccessToken;
     refreshMutation.mutate(session.refreshToken);
-  }, [currentUserQuery.error, refreshMutation, session?.refreshToken]);
+  }, [
+    currentUserQuery.error,
+    refreshMutation,
+    session?.accessToken,
+    session?.refreshToken,
+  ]);
 
   useEffect(() => {
     if (!refreshMutation.data) {

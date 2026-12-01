@@ -87,4 +87,8 @@ export const useRegister = () =>
     mutationFn: (payload: RegisterPayload) => authApi.register(payload),
   });
 
-export type { AuthSession, LoginPayload, RegisterPayload };
+export type {
+  AuthSession,
+  LoginPayload,
+  RegisterPayload,
+} from "@booking/contracts/auth";
