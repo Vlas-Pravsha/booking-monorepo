@@ -185,16 +185,16 @@ src/views/tenant/booking/
 Добре:
 
 ```ts
-import { RestaurantBookingPage } from "@/views/tenant/booking";
-import { BookingForm } from "@/features/booking/make-reservation";
 import { restaurantApi } from "@/entities/restaurant";
+import { BookingForm } from "@/features/booking/make-reservation";
+import { RestaurantBookingPage } from "@/views/tenant/booking";
 ```
 
 Погано:
 
 ```ts
-import { RestaurantBookingPage } from "@/views/tenant/booking/ui/restaurant-booking-page";
 import { BookingSchema } from "@/features/booking/make-reservation/model/schema";
+import { RestaurantBookingPage } from "@/views/tenant/booking/ui/restaurant-booking-page";
 ```
 
 ## Як трактувати `app` у Next.js

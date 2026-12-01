@@ -89,8 +89,9 @@ All communication with the backend must happen through the shared API client usi
 
   ```tsx
   "use client";
-  import type { ComponentProps } from "./types";
   import { cn } from "@/shared/lib/utils";
+
+  import type { ComponentProps } from "./types";
 
   export function MyComponent({ className }: ComponentProps) {
     return <div className={cn("base-class", className)}>...</div>;

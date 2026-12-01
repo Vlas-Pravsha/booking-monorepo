@@ -29,8 +29,9 @@ Use `function` declarations instead of arrow functions for components:
 ```tsx
 "use client";
 
-import type { ComponentProps } from "./types";
 import { cn } from "@/shared/lib/utils";
+
+import type { ComponentProps } from "./types";
 
 export function MyComponent({ className, children }: ComponentProps) {
   return <div className={cn("base-class", className)}>{children}</div>;
