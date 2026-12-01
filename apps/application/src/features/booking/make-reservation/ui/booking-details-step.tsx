@@ -54,10 +54,13 @@ export function BookingDetailsStep({
     <div className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-2">
-          <Label className={bookingLabelClass}>Дата</Label>
+          <Label htmlFor="booking-date-trigger" className={bookingLabelClass}>
+            Дата
+          </Label>
           <Popover open={isCalendarOpen} onOpenChange={onCalendarOpenChange}>
             <PopoverTrigger asChild>
               <button
+                id="booking-date-trigger"
                 type="button"
                 className={cn(
                   bookingControlClass,
@@ -100,8 +103,8 @@ export function BookingDetailsStep({
           <BookingFieldError message={errors.date?.message} />
         </div>
 
-        <div className="space-y-2">
-          <Label className={bookingLabelClass}>Гостей</Label>
+        <fieldset className="space-y-2">
+          <legend className={bookingLabelClass}>Гостей</legend>
           <div
             className={cn(
               bookingControlClass,
@@ -112,6 +115,7 @@ export function BookingDetailsStep({
               type="button"
               variant="ghost"
               size="icon"
+              aria-label="Зменшити кількість гостей"
               className="h-11 w-11 rounded-[1rem] text-white/70 hover:bg-white/[0.08] hover:text-white"
               onClick={() =>
                 setBookingFormValue(
@@ -127,7 +131,7 @@ export function BookingDetailsStep({
               <span className="text-lg font-semibold text-white">
                 {guestsCount}
               </span>
-              <span className="mt-1 text-[0.7rem] uppercase tracking-[0.18em] text-white/35">
+              <span className="mt-1 text-[0.7rem] tracking-[0.18em] text-white/35 uppercase">
                 гостей
               </span>
             </div>
@@ -135,6 +139,7 @@ export function BookingDetailsStep({
               type="button"
               variant="ghost"
               size="icon"
+              aria-label="Збільшити кількість гостей"
               className="h-11 w-11 rounded-[1rem] text-white/70 hover:bg-white/[0.08] hover:text-white"
               onClick={() =>
                 setBookingFormValue(
@@ -147,11 +152,11 @@ export function BookingDetailsStep({
               <Plus className="h-4 w-4" />
             </Button>
           </div>
-        </div>
+        </fieldset>
       </div>
 
-      <div className="space-y-3">
-        <Label className={bookingLabelClass}>Час</Label>
+      <fieldset className="space-y-3">
+        <legend className={bookingLabelClass}>Час</legend>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
           {BOOKING_TIME_SLOTS.map((timeSlot) => {
             const isSelected = selectedTime === timeSlot;
@@ -174,10 +179,10 @@ export function BookingDetailsStep({
           })}
         </div>
         <BookingFieldError message={errors.time?.message} />
-      </div>
+      </fieldset>
 
-      <div className="space-y-3">
-        <Label className={bookingLabelClass}>Столик</Label>
+      <fieldset className="space-y-3">
+        <legend className={bookingLabelClass}>Столик</legend>
         {shouldShowTables ? (
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {isLoadingTables ? (
@@ -232,7 +237,7 @@ export function BookingDetailsStep({
           </div>
         )}
         <BookingFieldError message={errors.tableId?.message} />
-      </div>
+      </fieldset>
 
       <Button
         type="button"

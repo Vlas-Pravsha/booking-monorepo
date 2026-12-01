@@ -40,7 +40,7 @@ export function BookingContactsStep({
   return (
     <div className="space-y-6">
       <div className="rounded-[1.35rem] border border-white/10 bg-white/[0.04] p-4 backdrop-blur-sm">
-        <p className="mb-2 text-[0.72rem] uppercase tracking-[0.22em] text-white/40">
+        <p className="mb-2 text-[0.72rem] tracking-[0.22em] text-white/40 uppercase">
           Ваше бронювання
         </p>
         <p className="text-base font-semibold text-white">

@@ -2,7 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 
 import { isApiError } from "@/shared/api";
@@ -37,36 +37,28 @@ export function BookingForm({ restaurantDomain }: BookingFormProps) {
     useMakeReservation(restaurantDomain);
 
   const {
+    control,
     register,
     handleSubmit,
     reset: resetForm,
     setValue,
     trigger,
-    watch,
     formState: { errors },
   } = useForm<BookingFormData>({
     defaultValues: defaultBookingFormValues,
     resolver: zodResolver(BookingSchema),
   });
 
-  const selectedDate = watch("date");
-  const selectedTime = watch("time");
-  const guestsCount = watch("guests");
-  const selectedTableId = watch("tableId");
+  const selectedDate = useWatch({ control, name: "date" });
+  const selectedTime = useWatch({ control, name: "time" });
+  const guestsCount = useWatch({ control, defaultValue: 2, name: "guests" });
+  const selectedTableId = useWatch({ control, name: "tableId" });
   const availabilityQuery = useReservationAvailability(
     restaurantDomain,
     selectedDate,
     selectedTime,
     guestsCount
   );
-
-  React.useEffect(() => {
-    setValue("tableId", "", {
-      shouldDirty: true,
-      shouldTouch: false,
-      shouldValidate: false,
-    });
-  }, [guestsCount, selectedDate, selectedTime, setValue]);
 
   const handleBookingReset = React.useCallback(() => {
     reset();

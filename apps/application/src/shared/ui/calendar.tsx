@@ -8,6 +8,20 @@ import { cn } from "@/shared/lib/utils";
 
 export type CalendarProps = React.ComponentProps<typeof DayPicker>;
 
+function CalendarChevron({
+  className: iconClassName,
+  orientation,
+}: {
+  className?: string;
+  orientation?: "down" | "left" | "right" | "up";
+}) {
+  return orientation === "left" ? (
+    <ChevronLeft className={cn("h-4 w-4", iconClassName)} />
+  ) : (
+    <ChevronRight className={cn("h-4 w-4", iconClassName)} />
+  );
+}
+
 export function Calendar({
   className,
   classNames,
@@ -53,7 +67,7 @@ export function Calendar({
         ),
         week: cn("mt-1 grid grid-cols-7", classNames?.week),
         weekday: cn(
-          "h-9 text-[0.7rem] font-medium uppercase tracking-[0.18em] text-white/35",
+          "h-9 text-[0.7rem] font-medium tracking-[0.18em] text-white/35 uppercase",
           classNames?.weekday
         ),
         weekdays: cn("grid grid-cols-7", classNames?.weekdays),
@@ -61,12 +75,7 @@ export function Calendar({
         ...classNames,
       }}
       components={{
-        Chevron: ({ orientation, className: iconClassName }) =>
-          orientation === "left" ? (
-            <ChevronLeft className={cn("h-4 w-4", iconClassName)} />
-          ) : (
-            <ChevronRight className={cn("h-4 w-4", iconClassName)} />
-          ),
+        Chevron: CalendarChevron,
       }}
       {...props}
     />

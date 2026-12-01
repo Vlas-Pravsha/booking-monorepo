@@ -81,6 +81,14 @@ export function setBookingFormValue<TField extends FieldPath<BookingFormData>>(
   value: FieldPathValue<BookingFormData, TField>
 ) {
   setValue(field, value, bookingFormValueOptions);
+
+  if (field === "date" || field === "guests" || field === "time") {
+    setValue("tableId", "", {
+      shouldDirty: true,
+      shouldTouch: false,
+      shouldValidate: false,
+    });
+  }
 }
 
 export function getNextGuestsCount(

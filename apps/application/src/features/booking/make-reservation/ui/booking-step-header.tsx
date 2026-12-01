@@ -40,7 +40,7 @@ export function BookingStepHeader({ step }: BookingStepHeaderProps) {
   return (
     <div className="flex flex-col gap-4 rounded-[1.5rem] border border-white/8 bg-white/[0.02] p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="space-y-1">
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-white/45">
+        <p className="text-sm font-semibold tracking-[0.24em] text-white/45 uppercase">
           Онлайн бронювання
         </p>
         <p className="text-sm text-white/60">
