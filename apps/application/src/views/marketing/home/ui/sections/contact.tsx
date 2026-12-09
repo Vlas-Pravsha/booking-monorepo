@@ -9,15 +9,15 @@ import { Container } from "@/shared/ui/container";
 function AnimatedBackground() {
   return (
     <>
-      <div className="absolute inset-0 bg-linear-to-b from-primary/5 via-transparent to-primary/5" />
-      <div className="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-80 h-80 bg-primary/8 rounded-full blur-3xl" />
+      <div className="from-primary/5 to-primary/5 absolute inset-0 bg-linear-to-b via-transparent" />
+      <div className="bg-primary/10 absolute top-0 right-0 h-96 w-96 rounded-full blur-3xl" />
+      <div className="bg-primary/8 absolute bottom-0 left-0 h-80 w-80 rounded-full blur-3xl" />
 
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-8 top-1/4 h-16 w-16 rotate-12 rounded-2xl border border-primary/10 bg-primary/20 backdrop-blur-sm" />
-        <div className="absolute -right-6 top-3/4 h-12 w-12 -rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
-        <div className="absolute bottom-1/4 left-1/4 h-20 w-20 rotate-45 rounded-2xl border border-primary/10 bg-primary/10 backdrop-blur-sm" />
-        <div className="absolute right-1/4 top-1/2 h-14 w-14 rotate-12 rounded-full border border-primary/10 bg-primary/15 backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/20 absolute top-1/4 -left-8 h-16 w-16 rotate-12 rounded-2xl border backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/15 absolute top-3/4 -right-6 h-12 w-12 -rotate-12 rounded-full border backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/10 absolute bottom-1/4 left-1/4 h-20 w-20 rotate-45 rounded-2xl border backdrop-blur-sm" />
+        <div className="border-primary/10 bg-primary/15 absolute top-1/2 right-1/4 h-14 w-14 rotate-12 rounded-full border backdrop-blur-sm" />
       </div>
 
       <svg
@@ -62,7 +62,7 @@ export function LandingContact() {
             <h2 className="mb-6 text-4xl font-bold sm:text-5xl lg:text-6xl">
               Маєте питання?
               <br />
-              <span className="bg-linear-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+              <span className="from-primary via-primary/80 to-primary/60 bg-linear-to-r bg-clip-text text-transparent">
                 Напишіть нам
               </span>
             </h2>

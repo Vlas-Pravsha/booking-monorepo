@@ -2,10 +2,22 @@
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
   "tasks": {
+    "prisma:generate": {
+      "inputs": ["prisma/schema.prisma", "prisma.config.ts"],
+      "outputs": ["src/generated/prisma/**"]
+    },
     "build": {
       "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
-      "outputs": [".next/**", "!.next/cache/**"]
+      "outputs": [".next/**", "dist/**", "!.next/cache/**"]
+    },
+    "@booking/backend#build": {
+      "dependsOn": ["^build", "prisma:generate"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**"]
+    },
+    "@booking/contracts#build": {
+      "outputs": []
     },
     "lint": {
       "dependsOn": ["^lint"]
@@ -13,8 +25,22 @@
     "check-types": {
       "dependsOn": ["^check-types"]
     },
+    "@booking/backend#check-types": {
+      "dependsOn": ["^check-types", "prisma:generate"]
+    },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "@booking/backend#test": {
+      "dependsOn": ["^build", "prisma:generate"]
+    },
     "dev": {
       "cache": false,
+      "persistent": true
+    },
+    "@booking/backend#dev": {
+      "cache": false,
+      "dependsOn": ["prisma:generate"],
       "persistent": true
     }
   }

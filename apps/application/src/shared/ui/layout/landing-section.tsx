@@ -30,7 +30,7 @@ export function LandingSection({
   return (
     <section
       id={id}
-      className={cn("relative py-32 overflow-hidden", className)}
+      className={cn("relative overflow-hidden py-32", className)}
     >
       <Container className={containerClassName}>
         {(badge || title || description) && (

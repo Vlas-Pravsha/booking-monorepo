@@ -25,7 +25,7 @@ export function LandingStats() {
       <FloatingElement className="bottom-10 left-[10%] h-8 w-8" delay={800}>
         <div className="h-8 w-8 rotate-12 rounded-full border border-white/20 bg-white/10 backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-15 right-[12%] h-14 w-14" delay={1200}>
+      <FloatingElement className="right-[12%] bottom-15 h-14 w-14" delay={1200}>
         <div className="h-14 w-14 -rotate-45 rounded-2xl border border-white/20 bg-white/10 backdrop-blur-sm" />
       </FloatingElement>
 

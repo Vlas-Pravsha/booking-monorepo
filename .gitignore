@@ -13,7 +13,11 @@ node_modules/
 
 # env
 .env
-.env.production
+.env.*
+!.env.example
+apps/**/.env
+apps/**/.env.*
+!apps/**/.env.example
 
 # logs
 logs/
@@ -29,4 +33,7 @@ lerna-debug.log*
 .vercel
 
 /src/generated/prisma
+apps/backend/uploads/
 .turbo
+/code_review.md
+/DEVELOPMENT_TASKS.md

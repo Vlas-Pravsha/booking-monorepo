@@ -6,12 +6,12 @@ import { cn } from "@/shared/lib/utils";
 
 export function AnimatedBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-primary/8 rounded-full blur-3xl animate-pulse delay-1000" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl animate-pulse delay-500" />
+    <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="bg-primary/10 absolute top-0 left-1/4 h-96 w-96 animate-pulse rounded-full blur-3xl" />
+      <div className="bg-primary/8 absolute right-1/4 bottom-0 h-96 w-96 animate-pulse rounded-full blur-3xl delay-1000" />
+      <div className="bg-primary/5 absolute top-1/2 left-1/2 h-[800px] w-[800px] -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full blur-3xl delay-500" />
       <svg
-        className="absolute inset-0 w-full h-full opacity-[0.03]"
+        className="absolute inset-0 h-full w-full opacity-[0.03]"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -48,7 +48,7 @@ export function FloatingElement({
 }: FloatingElementProps) {
   return (
     <div
-      className={cn("absolute animate-float opacity-60", className)}
+      className={cn("animate-float absolute opacity-60", className)}
       style={{
         animationDelay: `${delay}ms`,
       }}
@@ -61,17 +61,17 @@ export function FloatingElement({
 export function DefaultFloatingElements() {
   return (
     <>
-      <FloatingElement className="top-20 left-[5%] w-16 h-16" delay={0}>
-        <div className="w-16 h-16 rounded-2xl bg-primary/20 backdrop-blur-sm border border-primary/10 rotate-12" />
+      <FloatingElement className="top-20 left-[5%] h-16 w-16" delay={0}>
+        <div className="bg-primary/20 border-primary/10 h-16 w-16 rotate-12 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="top-40 right-[10%] w-12 h-12" delay={500}>
-        <div className="w-12 h-12 rounded-full bg-primary/15 backdrop-blur-sm border border-primary/10 -rotate-12" />
+      <FloatingElement className="top-40 right-[10%] h-12 w-12" delay={500}>
+        <div className="bg-primary/15 border-primary/10 h-12 w-12 -rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-40 left-[15%] w-20 h-20" delay={1000}>
-        <div className="w-20 h-20 rounded-2xl bg-primary/10 backdrop-blur-sm border border-primary/10 rotate-45" />
+      <FloatingElement className="bottom-40 left-[15%] h-20 w-20" delay={1000}>
+        <div className="bg-primary/10 border-primary/10 h-20 w-20 rotate-45 rounded-2xl border backdrop-blur-sm" />
       </FloatingElement>
-      <FloatingElement className="bottom-20 right-[5%] w-14 h-14" delay={1500}>
-        <div className="w-14 h-14 rounded-full bg-primary/15 backdrop-blur-sm border border-primary/10 rotate-12" />
+      <FloatingElement className="right-[5%] bottom-20 h-14 w-14" delay={1500}>
+        <div className="bg-primary/15 border-primary/10 h-14 w-14 rotate-12 rounded-full border backdrop-blur-sm" />
       </FloatingElement>
     </>
   );

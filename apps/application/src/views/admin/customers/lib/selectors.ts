@@ -1,4 +1,5 @@
 import type { Customer } from "@/entities/customer";
+import { getLocalMonthKey } from "@/shared/lib/formatters";
 
 import type { CustomerStats } from "../model/types";
 
@@ -17,29 +18,38 @@ export function getAllCustomerTags(customers: readonly Customer[]): string[] {
 export function filterCustomers(
   customers: readonly Customer[],
   searchQuery: string,
-  tagFilter: string
+  tagFilter: string,
+  vipOnly = false
 ): Customer[] {
-  const normalizedQuery = searchQuery.toLowerCase();
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   return customers.filter((customer) => {
     const matchesSearch =
+      normalizedQuery.length === 0 ||
       customer.name.toLowerCase().includes(normalizedQuery) ||
-      customer.phone.includes(searchQuery) ||
+      customer.phone.includes(searchQuery.trim()) ||
       customer.email.toLowerCase().includes(normalizedQuery);
 
     const matchesTag = tagFilter === "all" || customer.tags.includes(tagFilter);
+    const matchesVip = !vipOnly || customer.vip;
 
-    return matchesSearch && matchesTag;
+    return matchesSearch && matchesTag && matchesVip;
   });
 }
 
 export function getCustomerStats(
   customers: readonly Customer[]
 ): CustomerStats {
+  const currentMonthKey = getLocalMonthKey(new Date());
+
   return {
-    newThisMonth: 2,
-    thisMonth: customers.filter((customer) =>
-      customer.lastVisit.startsWith("28.02")
+    newThisMonth: customers.filter(
+      (customer) => getLocalMonthKey(customer.createdAt) === currentMonthKey
+    ).length,
+    thisMonth: customers.filter(
+      (customer) =>
+        customer.lastVisitAt &&
+        getLocalMonthKey(customer.lastVisitAt) === currentMonthKey
     ).length,
     total: customers.length,
     vip: customers.filter((customer) => customer.vip).length,

@@ -24,8 +24,8 @@ const LOGIN_BENEFITS = [
 export function Benefits() {
   return (
     <div className="w-full max-w-lg">
-      <div className="text-center mb-8">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-3">
+      <div className="mb-8 text-center">
+        <h2 className="mb-3 text-2xl font-bold sm:text-3xl">
           Все для вашого бізнесу
         </h2>
         <p className="text-muted-foreground">
@@ -37,12 +37,12 @@ export function Benefits() {
         {LOGIN_BENEFITS.map((benefit, i) => (
           <div
             key={benefit.title}
-            className="bg-card/60 backdrop-blur-sm border border-border/50 rounded-2xl p-6 hover:shadow-lg hover:shadow-primary/5 transition-all"
+            className="bg-card/60 border-border/50 hover:shadow-primary/5 rounded-2xl border p-6 backdrop-blur-sm transition-all hover:shadow-lg"
           >
-            <div className="h-12 w-12 rounded-2xl bg-primary/10 flex items-center justify-center mb-4">
-              <span className="text-2xl font-bold text-primary">{i + 1}</span>
+            <div className="bg-primary/10 mb-4 flex h-12 w-12 items-center justify-center rounded-2xl">
+              <span className="text-primary text-2xl font-bold">{i + 1}</span>
             </div>
-            <h3 className="text-lg font-semibold mb-2">{benefit.title}</h3>
+            <h3 className="mb-2 text-lg font-semibold">{benefit.title}</h3>
             <p className="text-muted-foreground text-sm">
               {benefit.description}
             </p>
@@ -50,14 +50,14 @@ export function Benefits() {
         ))}
       </div>
 
-      <div className="mt-8 p-6 rounded-2xl bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
-        <div className="flex items-center gap-3 mb-4">
+      <div className="from-primary to-primary/80 text-primary-foreground mt-8 rounded-2xl bg-gradient-to-br p-6">
+        <div className="mb-4 flex items-center gap-3">
           <Sparkles className="h-5 w-5" />
           <span className="font-semibold">
             Тариф &quot;Старт&quot; безкоштовно
           </span>
         </div>
-        <p className="text-sm opacity-90 mb-4">
+        <p className="mb-4 text-sm opacity-90">
           Отримайте повний функціонал для малого бізнесу без жодних витрат
         </p>
         <Button variant="secondary" className="w-full" asChild>

@@ -1,5 +1,11 @@
-import { AdminBookingsPage } from "@/views/admin/bookings";
+import { Suspense } from "react";
+
+import { AdminBookingsPage } from "@/views/admin";
 
 export default function Page() {
-  return <AdminBookingsPage />;
+  return (
+    <Suspense>
+      <AdminBookingsPage />
+    </Suspense>
+  );
 }

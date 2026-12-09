@@ -2,19 +2,45 @@
 
 import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
-import * as React from "react";
+import type { ReactNode } from "react";
 
+import { useAuthCurrentUser } from "@/features/auth/session";
+import { semanticToneStyles } from "@/shared/config";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 import { Container } from "@/shared/ui/container";
+
+const floatingBadges = [
+  {
+    className: "top-16 left-[8%] animate-[float_6s_ease-in-out_infinite]",
+    delay: 0,
+    text: "🚀 Безкоштовний старт",
+  },
+  {
+    className: "top-32 right-[10%] animate-[float_6s_ease-in-out_infinite]",
+    delay: 300,
+    text: "⚡ 15 хвилин налаштування",
+  },
+  {
+    className: "bottom-40 left-[12%] animate-[float_6s_ease-in-out_infinite]",
+    delay: 500,
+    text: "💬 Підтримка 24/7",
+  },
+] as const;
+
+const trustPoints = [
+  "Жодної кредитної картки",
+  "Відмова від підписки будь-коли",
+] as const;
 
 function AnimatedShapes() {
   return (
     <>
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-72 h-72 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-primary/8 rounded-full blur-3xl animate-pulse delay-1000" />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="bg-primary/10 absolute top-1/4 left-1/4 h-72 w-72 animate-pulse rounded-full blur-3xl" />
+        <div className="bg-primary/8 absolute right-1/4 bottom-1/4 h-96 w-96 animate-pulse rounded-full blur-3xl delay-1000" />
         <svg
-          className="absolute inset-0 w-full h-full opacity-[0.02]"
+          className="absolute inset-0 h-full w-full opacity-[0.02]"
           xmlns="http://www.w3.org/2000/svg"
         >
           <defs>
@@ -30,10 +56,10 @@ function AnimatedShapes() {
           <rect width="100%" height="100%" fill="url(#dots)" />
         </svg>
       </div>
-      <div className="absolute top-20 left-[5%] w-px h-32 bg-gradient-to-b from-primary/0 via-primary/30 to-primary/0 animate-pulse" />
-      <div className="absolute bottom-32 right-[8%] w-px h-48 bg-gradient-to-b from-primary/0 via-primary/20 to-primary/0 animate-pulse delay-500" />
-      <div className="absolute top-1/3 right-[20%] w-24 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
-      <div className="absolute bottom-1/4 left-[15%] w-16 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+      <div className="from-primary/0 via-primary/30 to-primary/0 absolute top-20 left-[5%] h-32 w-px animate-pulse bg-gradient-to-b" />
+      <div className="from-primary/0 via-primary/20 to-primary/0 absolute right-[8%] bottom-32 h-48 w-px animate-pulse bg-gradient-to-b delay-500" />
+      <div className="via-primary/20 absolute top-1/3 right-[20%] h-px w-24 bg-gradient-to-r from-transparent to-transparent" />
+      <div className="via-primary/30 absolute bottom-1/4 left-[15%] h-px w-16 bg-gradient-to-r from-transparent to-transparent" />
     </>
   );
 }
@@ -43,16 +69,14 @@ function FloatingBadge({
   className,
   delay = 0,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
   delay?: number;
 }) {
   return (
     <div
-      className={`absolute hidden lg:block ${className}`}
-      style={{
-        animationDelay: `${delay}ms`,
-      }}
+      className={cn("absolute hidden lg:block", className)}
+      style={{ animationDelay: `${delay}ms` }}
     >
       {children}
     </div>
@@ -60,50 +84,40 @@ function FloatingBadge({
 }
 
 export function LandingCTA() {
+  const currentUser = useAuthCurrentUser();
+  const primaryCta = currentUser
+    ? { href: "/admin", label: "Відкрити кабінет" }
+    : { href: "/register", label: "Спробувати безкоштовно" };
+
   return (
     <section className="relative overflow-hidden py-24 sm:py-36 lg:py-44">
       <AnimatedShapes />
 
-      <FloatingBadge
-        className="top-16 left-[8%] animate-[float_6s_ease-in-out_infinite]"
-        delay={0}
-      >
-        <div className="rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-medium shadow-lg backdrop-blur-md">
-          🚀 Безкоштовний старт
-        </div>
-      </FloatingBadge>
-
-      <FloatingBadge
-        className="top-32 right-[10%] animate-[float_6s_ease-in-out_infinite]"
-        delay={300}
-      >
-        <div className="rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-medium shadow-lg backdrop-blur-md">
-          ⚡ 15 хвилин налаштування
-        </div>
-      </FloatingBadge>
-
-      <FloatingBadge
-        className="bottom-40 left-[12%] animate-[float_6s_ease-in-out_infinite]"
-        delay={500}
-      >
-        <div className="rounded-full border border-primary/20 bg-card/80 px-4 py-2 text-sm font-medium shadow-lg backdrop-blur-md">
-          💬 Підтримка 24/7
-        </div>
-      </FloatingBadge>
+      {floatingBadges.map((badge) => (
+        <FloatingBadge
+          key={badge.text}
+          className={badge.className}
+          delay={badge.delay}
+        >
+          <div className="border-primary/20 bg-card/80 rounded-full border px-4 py-2 text-sm font-medium shadow-lg backdrop-blur-md">
+            {badge.text}
+          </div>
+        </FloatingBadge>
+      ))}
 
       <Container className="relative">
         <div className="mx-auto max-w-4xl text-center">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2 sm:mb-8">
-            <Sparkles className="h-4 w-4 text-primary animate-pulse" />
-            <span className="text-xs font-semibold text-primary uppercase tracking-wider sm:text-sm">
+          <div className="border-primary/30 bg-primary/10 mb-6 inline-flex items-center gap-2 rounded-full border px-5 py-2 sm:mb-8">
+            <Sparkles className="text-primary h-4 w-4 animate-pulse" />
+            <span className="text-primary text-xs font-semibold tracking-wider uppercase sm:text-sm">
               Почніть зараз
             </span>
           </div>
 
-          <h1 className="mb-6 text-4xl font-black leading-[1.1] tracking-tight sm:mb-8 sm:text-6xl lg:text-7xl">
+          <h1 className="mb-6 text-4xl leading-[1.1] font-black tracking-tight sm:mb-8 sm:text-6xl lg:text-7xl">
             Готові перевести
             <br className="hidden sm:block" />
-            <span className="bg-linear-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent">
+            <span className="from-primary via-primary/80 to-primary/60 bg-linear-to-r bg-clip-text text-transparent">
               {" "}
               свій ресторан{" "}
             </span>
@@ -111,19 +125,19 @@ export function LandingCTA() {
             на новий рівень?
           </h1>
 
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:mb-12 sm:text-xl">
-            Приєднуйтесь до сотень ресторанів, які вже автоматизували бронювання
+          <p className="text-muted-foreground mx-auto mb-10 max-w-2xl text-lg sm:mb-12 sm:text-xl">
+            Приєднуйтеся до сотень ресторанів, які вже автоматизували бронювання
             та заощаджують 10+ годин на тиждень.
           </p>
 
           <div className="flex flex-col items-stretch gap-4 sm:flex-row sm:justify-center sm:gap-5">
             <Button
               size="lg"
-              className="group h-14 px-10 text-lg font-bold shadow-2xl shadow-primary/25 transition-all hover:scale-105 hover:shadow-primary/40"
+              className="group shadow-primary/25 hover:shadow-primary/40 h-14 px-10 text-lg font-bold shadow-2xl transition-all hover:scale-105"
               asChild
             >
-              <Link href="/register">
-                Спробувати безкоштовно
+              <Link href={primaryCta.href}>
+                {primaryCta.label}
                 <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
               </Link>
             </Button>
@@ -137,15 +151,18 @@ export function LandingCTA() {
             </Button>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-center gap-4 text-sm text-muted-foreground sm:mt-16 sm:flex-row sm:gap-8">
-            <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-green-500" />
-              <span>Жодної кредитної картки</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <div className="h-2 w-2 rounded-full bg-green-500" />
-              <span>Відмова від підписки будь-коли</span>
-            </div>
+          <div className="text-muted-foreground mt-12 flex flex-col items-center justify-center gap-4 text-sm sm:mt-16 sm:flex-row sm:gap-8">
+            {trustPoints.map((point) => (
+              <div key={point} className="flex items-center gap-2">
+                <div
+                  className={cn(
+                    "h-2 w-2 rounded-full",
+                    semanticToneStyles.success.dot
+                  )}
+                />
+                <span>{point}</span>
+              </div>
+            ))}
           </div>
         </div>
       </Container>

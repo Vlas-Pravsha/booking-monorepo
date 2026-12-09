@@ -1,103 +1,146 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays } from "lucide-react";
-import * as React from "react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+import Link from "next/link";
 
-import { BOOKINGS } from "@/entities/booking";
+import { buildTenantSiteUrl } from "@/shared/lib/tenant";
+import {
+  AdminInlineEmptyState,
+  AdminPageLoadingState,
+  AdminRefreshButton,
+  MissingRestaurantState,
+  SampleDataNotice,
+} from "@/shared/ui/admin";
 import { Button } from "@/shared/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
+import { CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
 import { DashboardShell, PageHeader } from "@/shared/ui/layout";
+import { SurfaceCard } from "@/shared/ui/surface-card";
 
-import { DASHBOARD_STATS, OCCUPANCY_SLOTS } from "../model/constants";
+import { formatTodayLabel, getTimeGreeting } from "../lib/get-dashboard-data";
+import { useDashboardPage } from "../model/use-dashboard-page";
 import { OccupancySlotItem } from "./components/occupancy-slot-item";
+import { PendingBookingsBanner } from "./components/pending-bookings-banner";
+import { QuickActionsGrid } from "./components/quick-actions-grid";
 import { RecentBookingItem } from "./components/recent-booking-item";
 import { StatCard } from "./components/stat-card";
 
 export function AdminDashboardPage() {
-  const recentBookings = React.useMemo(() => BOOKINGS.slice(0, 5), []);
+  const dashboardPage = useDashboardPage();
+
+  if (dashboardPage.isLoading) {
+    return (
+      <DashboardShell>
+        <AdminPageLoadingState message="Завантажуємо огляд закладу..." />
+      </DashboardShell>
+    );
+  }
+
+  if (!dashboardPage.restaurant) {
+    return (
+      <DashboardShell>
+        <MissingRestaurantState />
+      </DashboardShell>
+    );
+  }
 
   return (
     <DashboardShell>
       <PageHeader
-        title="Дашборд"
-        subtitle="Огляд вашого закладу за сьогодні"
+        eyebrow={formatTodayLabel()}
+        title={`${getTimeGreeting()}, ${dashboardPage.restaurant.name}`}
+        subtitle="Ось головне на сьогодні: нові заявки, стан залу та найближчі гості."
         action={
-          <Button className="gap-2 shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:scale-105 hover:shadow-primary/30">
-            <CalendarDays className="h-4 w-4" />
-            Додати бронювання
-          </Button>
+          <>
+            {dashboardPage.restaurant.domain ? (
+              <Button
+                variant="outline"
+                size="sm"
+                asChild
+                className="h-10 gap-2 rounded-xl px-3.5"
+              >
+                <Link
+                  href={buildTenantSiteUrl(dashboardPage.restaurant.domain)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <ExternalLink className="h-4 w-4" />
+                  <span>Сторінка закладу</span>
+                </Link>
+              </Button>
+            ) : null}
+            <AdminRefreshButton
+              onClick={() => dashboardPage.refreshDashboard()}
+              disabled={dashboardPage.isRefreshing}
+            />
+          </>
         }
       />
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {DASHBOARD_STATS.map((item) => (
+      <PendingBookingsBanner count={dashboardPage.pendingBookings} />
+
+      {dashboardPage.hasSampleData ? <SampleDataNotice /> : null}
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {dashboardPage.statItems.map((item) => (
           <StatCard key={item.title} item={item} />
         ))}
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <Card className="group border-none bg-white/80 backdrop-blur-sm shadow-sm transition-all duration-500 hover:shadow-xl hover:shadow-primary/5">
-          <CardHeader className="relative">
-            <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-lg" />
-            <div className="flex items-center justify-between relative">
-              <div>
-                <CardTitle className="text-xl font-bold">
-                  Останні бронювання
-                </CardTitle>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Список останніх 5 бронювань
-                </p>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="gap-1 text-primary hover:text-primary/80"
-              >
-                ВСІ
-                <ArrowUpRight className="h-4 w-4" />
-              </Button>
+      <div className="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <SurfaceCard>
+          <CardHeader className="flex flex-row items-center justify-between gap-4 pb-4">
+            <div>
+              <CardTitle className="text-lg font-semibold">
+                Найближчі бронювання
+              </CardTitle>
+              <p className="text-muted-foreground mt-0.5 text-sm">
+                Підтверджуйте або саджайте гостей в один клік
+              </p>
             </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              asChild
+              className="shrink-0 gap-1 rounded-xl text-xs font-medium"
+            >
+              <Link href="/admin/bookings">
+                Усі
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-3">
-              {recentBookings.map((booking) => (
+          <CardContent className="space-y-2.5">
+            {dashboardPage.recentBookings.length > 0 ? (
+              dashboardPage.recentBookings.map((booking) => (
                 <RecentBookingItem key={booking.id} booking={booking} />
-              ))}
-            </div>
+              ))
+            ) : (
+              <AdminInlineEmptyState
+                message="Поки немає бронювань"
+                description="Коли гості забронюють столик на вашому сайті, заявки з'являться тут."
+              />
+            )}
           </CardContent>
-        </Card>
+        </SurfaceCard>
 
-        <Card className="group border-none bg-white/80 backdrop-blur-sm shadow-sm transition-all duration-500 hover:shadow-xl hover:shadow-primary/5">
-          <CardHeader className="relative">
-            <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-t-lg" />
-            <div className="flex items-center justify-between relative">
-              <div>
-                <CardTitle className="text-xl font-bold">
-                  Завантаженість столиків
-                </CardTitle>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Розподіл бронювань по часу
-                </p>
-              </div>
-              <Button
-                variant="ghost"
-                size="sm"
-                className="gap-1 text-primary hover:text-primary/80"
-              >
-                Детальніше
-                <ArrowUpRight className="h-4 w-4" />
-              </Button>
-            </div>
+        <SurfaceCard>
+          <CardHeader className="pb-4">
+            <CardTitle className="text-lg font-semibold">
+              Завантаженість сьогодні
+            </CardTitle>
+            <p className="text-muted-foreground mt-0.5 text-sm">
+              Скільки столиків зайнято за годинами
+            </p>
           </CardHeader>
-          <CardContent>
-            <div className="space-y-4">
-              {OCCUPANCY_SLOTS.map((slot) => (
-                <OccupancySlotItem key={slot.time} slot={slot} />
-              ))}
-            </div>
+          <CardContent className="space-y-4">
+            {dashboardPage.occupancySlots.map((slot) => (
+              <OccupancySlotItem key={slot.time} slot={slot} />
+            ))}
           </CardContent>
-        </Card>
+        </SurfaceCard>
       </div>
+
+      <QuickActionsGrid />
     </DashboardShell>
   );
 }

@@ -2,8 +2,8 @@
 
 import { Check, Sparkles, Zap } from "lucide-react";
 import Link from "next/link";
-import * as React from "react";
 
+import { semanticToneStyles } from "@/shared/config";
 import { cn } from "@/shared/lib/utils";
 import { Badge } from "@/shared/ui/badge";
 import { Button } from "@/shared/ui/button";
@@ -14,24 +14,24 @@ const aiFeatures = [
   "Автоматичні знижки",
   "Персоналізовані пропозиції",
   "Оптимізація цін",
-];
+] as const;
 
 const chartData = [65, 80, 45, 30, 25, 20, 55, 75, 90, 85, 70, 95];
 
 export function LandingAI() {
   return (
-    <section className="bg-linear-to-br from-primary/5 via-background to-primary/10 relative overflow-hidden py-32">
+    <section className="from-primary/5 via-background to-primary/10 relative overflow-hidden bg-linear-to-br py-32">
       <Container>
         <div className="flex flex-col items-center gap-16">
-          <div className="mx-auto flex-1 space-y-8 text-center max-w-3xl">
-            <div className="bg-primary/10 border border-primary/20 inline-flex items-center gap-2 rounded-full px-4 py-2">
+          <div className="mx-auto max-w-3xl flex-1 space-y-8 text-center">
+            <div className="border-primary/20 bg-primary/10 inline-flex items-center gap-2 rounded-full border px-4 py-2">
               <Sparkles className="text-primary h-4 w-4" />
               <span className="text-primary text-sm font-medium">
                 AI Powered
               </span>
             </div>
 
-            <h2 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+            <h2 className="text-4xl leading-tight font-bold sm:text-5xl lg:text-6xl">
               Штучний інтелект,
               <br />
               <span className="text-primary"> який заробляє</span>
@@ -87,7 +87,7 @@ export function LandingAI() {
                   </div>
                   <Badge
                     variant="secondary"
-                    className="bg-green-500/10 text-green-600"
+                    className={semanticToneStyles.success.badge}
                   >
                     Online
                   </Badge>
@@ -99,15 +99,15 @@ export function LandingAI() {
                       Аналіз завантаженості
                     </div>
                     <div className="flex h-20 items-end gap-1">
-                      {chartData.map((h, i) => (
+                      {chartData.map((height, index) => (
                         // eslint-disable-next-line react/no-array-index-key
                         <div
-                          key={`bar-${String(i)}`}
+                          key={`bar-${String(index)}`}
                           className={cn(
                             "flex-1 rounded-t-sm",
-                            i >= 10 ? "bg-primary" : "bg-primary/30"
+                            index >= 10 ? "bg-primary" : "bg-primary/30"
                           )}
-                          style={{ height: `${h}%` }}
+                          style={{ height: `${height}%` }}
                         />
                       ))}
                     </div>
@@ -119,7 +119,12 @@ export function LandingAI() {
 
                   <div className="border-primary/10 bg-primary/5 rounded-2xl border p-4">
                     <div className="flex items-start gap-3">
-                      <div className="bg-primary text-primary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full">
+                      <div
+                        className={cn(
+                          "flex h-8 w-8 shrink-0 items-center justify-center rounded-full",
+                          semanticToneStyles.primary.solidIcon
+                        )}
+                      >
                         <Zap className="h-4 w-4" />
                       </div>
                       <div className="space-y-2">

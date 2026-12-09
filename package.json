@@ -4,30 +4,32 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "check": "ultracite check",
-    "check-types": "turbo run check-types",
+    "test": "turbo run test",
     "fix": "ultracite fix",
     "up": "pnpm dlx taze major -I -r",
+    "check": "ultracite check",
+    "check-types": "turbo run check-types",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
     "react-doctor": "npx -y react-doctor@latest .",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "prepare": "husky"
   },
   "devDependencies": {
     "husky": "^9.1.7",
-    "lint-staged": "^16.3.2",
-    "oxfmt": "^0.36.0",
-    "oxlint": "^1.51.0",
-    "turbo": "^2.8.13",
-    "typescript": "5.9.2",
-    "ultracite": "7.2.4"
+    "lint-staged": "^17.6.2",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
+    "turbo": "^2.11.13",
+    "typescript": "^7.0.2",
+    "ultracite": "^8.3.1"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
-      "pnpm dlx ultracite fix"
+      "pnpm exec ultracite fix"
     ]
   },
   "engines": {
     "node": ">=20"
   },
-  "packageManager": "pnpm@10.30.3"
+  "packageManager": "pnpm@12.23.0"
 }

@@ -1,123 +1,221 @@
 "use client";
 
-import { ArrowLeft, ArrowRight, Plus, Search } from "lucide-react";
-import * as React from "react";
+import {
+  CalendarDays,
+  CheckCircle2,
+  Clock,
+  Search,
+  Utensils,
+  X,
+} from "lucide-react";
 
-import { BOOKINGS } from "@/entities/booking";
+import { surfaceClassNames } from "@/shared/config";
+import { cn } from "@/shared/lib/utils";
+import {
+  AdminInlineEmptyState,
+  AdminPageLoadingState,
+  AdminRefreshButton,
+  AdminTableEmptyState,
+  MissingRestaurantState,
+  SampleDataNotice,
+} from "@/shared/ui/admin";
 import { Button } from "@/shared/ui/button";
-import { Card, CardContent, CardHeader } from "@/shared/ui/card";
+import { CardContent, CardHeader } from "@/shared/ui/card";
 import { Input } from "@/shared/ui/input";
 import { DashboardShell, PageHeader } from "@/shared/ui/layout";
+import type { SummaryStatItem } from "@/shared/ui/stats";
+import { SummaryStatsGrid } from "@/shared/ui/stats";
+import { SurfaceCard } from "@/shared/ui/surface-card";
 
-import { filterBookings } from "../lib/filter-bookings";
-import type { BookingFilterValue } from "../model/constants";
+import { useBookingsPage } from "../model/use-bookings-page";
+import { BookingMobileCard } from "./components/booking-mobile-card";
 import { BookingStatusFilter } from "./components/booking-status-filter";
 import { BookingTableRow } from "./components/booking-table-row";
 
 export function AdminBookingsPage() {
-  const [searchQuery, setSearchQuery] = React.useState("");
-  const [statusFilter, setStatusFilter] =
-    React.useState<BookingFilterValue>("all");
+  const pageData = useBookingsPage();
 
-  const filteredBookings = React.useMemo(
-    () => filterBookings(BOOKINGS, searchQuery, statusFilter),
-    [searchQuery, statusFilter]
-  );
+  if (pageData.isLoading) {
+    return (
+      <DashboardShell>
+        <AdminPageLoadingState message="Завантажуємо бронювання..." />
+      </DashboardShell>
+    );
+  }
 
-  const handleSearchChange = React.useCallback(
-    (event: React.ChangeEvent<HTMLInputElement>) => {
-      setSearchQuery(event.target.value);
+  if (!pageData.restaurant) {
+    return (
+      <DashboardShell>
+        <MissingRestaurantState />
+      </DashboardShell>
+    );
+  }
+
+  const statItems: readonly SummaryStatItem[] = [
+    {
+      icon: CalendarDays,
+      label: "Усього заявок",
+      tone: "primary",
+      value: pageData.countsByStatus.all,
     },
-    []
-  );
+    {
+      icon: Clock,
+      label: "Очікують відповіді",
+      tone: pageData.countsByStatus.pending > 0 ? "warning" : "neutral",
+      value: pageData.countsByStatus.pending,
+    },
+    {
+      icon: CheckCircle2,
+      label: "Підтверджені",
+      tone: "success",
+      value: pageData.countsByStatus.confirmed,
+    },
+    {
+      icon: Utensils,
+      label: "Зараз за столом",
+      tone: "info",
+      value: pageData.countsByStatus.seated,
+    },
+  ];
+
+  const resetAction = pageData.hasActiveFilters ? (
+    <Button
+      type="button"
+      variant="outline"
+      size="sm"
+      className="rounded-xl"
+      onClick={() => pageData.resetFilters()}
+    >
+      Скинути фільтри
+    </Button>
+  ) : undefined;
 
   return (
     <DashboardShell>
       <PageHeader
         title="Бронювання"
-        subtitle="Управління бронюваннями столиків"
+        subtitle="Підтверджуйте нові заявки, відмічайте прихід гостей та керуйте розкладом залу."
         action={
-          <Button className="gap-2 shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:scale-105 hover:shadow-primary/30">
-            <Plus className="h-4 w-4" />
-            Нове бронювання
-          </Button>
+          <AdminRefreshButton
+            onClick={() => pageData.refreshBookings()}
+            disabled={pageData.isRefreshing}
+          />
         }
       />
 
-      <Card className="border-none bg-white/80 backdrop-blur-sm shadow-sm">
-        <CardHeader className="pb-4">
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      {pageData.bookingsQuery.data?.hasSampleData ? <SampleDataNotice /> : null}
+
+      <SummaryStatsGrid items={statItems} />
+
+      <SurfaceCard>
+        <CardHeader className="space-y-4 pb-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative flex-1 sm:max-w-md">
+              <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
               <Input
                 placeholder="Пошук за іменем, телефоном або столом..."
-                value={searchQuery}
-                onChange={handleSearchChange}
-                className="pl-10 bg-white/50"
+                value={pageData.searchQuery}
+                onChange={(event) =>
+                  pageData.setSearchQuery(event.target.value)
+                }
+                className={cn(surfaceClassNames.mutedInput, "pr-9 pl-9")}
               />
+              {pageData.searchQuery ? (
+                <button
+                  type="button"
+                  onClick={() => pageData.setSearchQuery("")}
+                  aria-label="Очистити пошук"
+                  className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-0.5 transition-colors"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              ) : null}
             </div>
-            <div className="flex gap-2">
-              <BookingStatusFilter
-                value={statusFilter}
-                onChange={setStatusFilter}
-              />
-            </div>
+
+            <p className="text-muted-foreground text-xs">
+              Показано{" "}
+              <span className="text-foreground font-medium tabular-nums">
+                {pageData.filteredBookings.length}
+              </span>{" "}
+              із{" "}
+              <span className="text-foreground font-medium tabular-nums">
+                {pageData.bookings.length}
+              </span>
+            </p>
           </div>
+
+          <BookingStatusFilter
+            counts={pageData.countsByStatus}
+            value={pageData.statusFilter}
+            onChange={(value) => pageData.setStatusFilter(value)}
+          />
         </CardHeader>
 
-        <CardContent>
-          <div className="rounded-xl border border-border/50 overflow-hidden">
-            <table className="w-full">
+        <CardContent className="pt-0">
+          <div className="hidden overflow-x-auto md:block">
+            <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-muted/50 text-left">
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
+                <tr className="border-border/70 border-b text-left">
+                  <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
                     Гість
                   </th>
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
+                  <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
                     Стіл
                   </th>
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
+                  <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
                     Дата та час
                   </th>
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
+                  <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
                     Гостей
                   </th>
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
-                    Джерело
-                  </th>
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
+                  <th className="text-muted-foreground px-4 py-3 text-xs font-medium">
                     Статус
                   </th>
-                  <th className="p-4 text-sm font-medium text-muted-foreground">
+                  <th className="text-muted-foreground px-4 py-3 text-right text-xs font-medium">
                     Дії
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {filteredBookings.map((booking) => (
-                  <BookingTableRow key={booking.id} booking={booking} />
-                ))}
+                {pageData.filteredBookings.length > 0 ? (
+                  pageData.filteredBookings.map((booking) => (
+                    <BookingTableRow key={booking.id} booking={booking} />
+                  ))
+                ) : (
+                  <AdminTableEmptyState
+                    colSpan={6}
+                    message="Бронювань не знайдено"
+                    description={
+                      pageData.hasActiveFilters
+                        ? "Спробуйте змінити пошуковий запит або обрати інший статус."
+                        : "Нові заявки від гостей з'являться тут автоматично."
+                    }
+                    action={resetAction}
+                  />
+                )}
               </tbody>
             </table>
           </div>
 
-          <div className="flex items-center justify-between mt-4">
-            <p className="text-sm text-muted-foreground">
-              Показано {filteredBookings.length} з {BOOKINGS.length} бронювань
-            </p>
-            <div className="flex gap-2">
-              <Button variant="outline" size="sm" disabled>
-                <ArrowLeft className="h-4 w-4 mr-2" />
-                Попередня
-              </Button>
-              <Button variant="outline" size="sm">
-                Наступна
-                <ArrowRight className="h-4 w-4 ml-2" />
-              </Button>
-            </div>
+          <div className="space-y-3 md:hidden">
+            {pageData.filteredBookings.length > 0 ? (
+              pageData.filteredBookings.map((booking) => (
+                <BookingMobileCard key={booking.id} booking={booking} />
+              ))
+            ) : (
+              <AdminInlineEmptyState
+                message="Бронювань не знайдено"
+                description={
+                  pageData.hasActiveFilters
+                    ? "Спробуйте змінити пошуковий запит або обрати інший статус."
+                    : "Нові заявки від гостей з'являться тут автоматично."
+                }
+                action={resetAction}
+              />
+            )}
           </div>
         </CardContent>
-      </Card>
+      </SurfaceCard>
     </DashboardShell>
   );
 }
