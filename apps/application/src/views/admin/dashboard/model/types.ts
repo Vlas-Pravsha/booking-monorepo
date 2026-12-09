@@ -1,12 +1,14 @@
 import type { ComponentType } from "react";
 
+import type { SemanticTone } from "@/shared/config";
+
 export interface StatCardItem {
-  title: string;
-  value: string;
   description: string;
+  href?: string;
   icon: ComponentType<{ className?: string }>;
-  trend?: "up" | "down" | "neutral";
-  trendValue?: string;
+  title: string;
+  tone?: SemanticTone;
+  value: string;
 }
 
 export interface OccupancySlot {

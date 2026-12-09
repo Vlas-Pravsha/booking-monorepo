@@ -1,5 +1,6 @@
 import { format, isAfter, isBefore, parseISO, set } from "date-fns";
-import { AlertCircle, CalendarDays, Clock, Users } from "lucide-react";
+import { uk } from "date-fns/locale";
+import { Armchair, CalendarDays, Clock, Star } from "lucide-react";
 
 import type { Booking } from "@/entities/booking";
 import type { Customer } from "@/entities/customer";
@@ -30,6 +31,26 @@ const isOverlappingSlot = (
   return isBefore(bookingStart, slotEnd) && isAfter(bookingEnd, slotStart);
 };
 
+export function getTimeGreeting(date = new Date()): string {
+  const hour = date.getHours();
+
+  if (hour >= 5 && hour < 12) {
+    return "Доброго ранку";
+  }
+
+  if (hour >= 12 && hour < 18) {
+    return "Добрий день";
+  }
+
+  return "Добрий вечір";
+}
+
+export function formatTodayLabel(date = new Date()): string {
+  const formatted = format(date, "EEEE, d MMMM", { locale: uk });
+
+  return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+}
+
 export const buildDashboardStatItems = (
   bookings: Booking[],
   customers: Customer[],
@@ -39,65 +60,61 @@ export const buildDashboardStatItems = (
   const todayBookings = bookings.filter((booking) =>
     isTodayBooking(booking, todayKey)
   );
-  const pendingBookings = todayBookings.filter(
+  const pendingBookings = bookings.filter(
     ({ status }) => status === "pending"
   ).length;
-  const seatedBookings = todayBookings.filter(
-    ({ status }) => status === "seated"
+  const activeTables = tables.filter(
+    ({ status }) => status === "occupied" || status === "reserved"
+  ).length;
+  const availableTables = tables.filter(
+    ({ status }) => status === "available"
   ).length;
   const vipCustomers = customers.filter(({ vip }) => vip).length;
-  const maintenanceTables = tables.filter(
-    ({ status }) => status === "maintenance"
-  ).length;
 
   return [
     {
-      description: "Реальні записи на поточний день",
+      description:
+        todayBookings.length > 0
+          ? "Заплановані візити на сьогодні"
+          : "Поки без записів на сьогодні",
+      href: "/admin/bookings",
       icon: CalendarDays,
       title: "Бронювань сьогодні",
-      trend: todayBookings.length > 0 ? "up" : "neutral",
-      trendValue:
-        todayBookings.length > 0
-          ? `${todayBookings.length} активних у календарі`
-          : "На сьогодні записів немає",
+      tone: "primary",
       value: String(todayBookings.length),
     },
     {
-      description: "Потребують реакції менеджера",
-      icon: Clock,
-      title: "Очікують підтвердження",
-      trend: "neutral",
-      trendValue:
+      description:
         pendingBookings > 0
-          ? `${pendingBookings} заявок без відповіді`
-          : "Черга чиста",
+          ? "Чекають на ваше підтвердження"
+          : "Усі заявки опрацьовано",
+      href: "/admin/bookings?status=pending",
+      icon: Clock,
+      title: "Очікують відповіді",
+      tone: pendingBookings > 0 ? "warning" : "success",
       value: String(pendingBookings),
     },
     {
-      description: "Гості з живої клієнтської бази",
-      icon: Users,
-      title: "VIP клієнтів",
-      trend: vipCustomers > 0 ? "up" : "neutral",
-      trendValue:
-        vipCustomers > 0
-          ? `${vipCustomers} позначено важливими`
-          : "VIP-сегмент ще не сформований",
-      value: String(vipCustomers),
+      description:
+        availableTables > 0
+          ? `Ще ${availableTables} вільних у залі`
+          : "Усі столи зараз зайняті",
+      href: "/admin/tables",
+      icon: Armchair,
+      title: "Зайнято столів",
+      tone: "info",
+      value: `${activeTables} / ${tables.length}`,
     },
     {
-      description: "Зал під контролем прямо зараз",
-      icon: AlertCircle,
-      title: "Стілів у роботі",
-      trend: maintenanceTables > 0 ? "down" : "up",
-      trendValue:
-        maintenanceTables > 0
-          ? `${maintenanceTables} на обслуговуванні`
-          : `${seatedBookings} гостей уже посаджено`,
-      value: String(
-        tables.filter(
-          ({ status }) => status === "occupied" || status === "reserved"
-        ).length
-      ),
+      description:
+        vipCustomers > 0
+          ? `Із ${customers.length} гостей у базі`
+          : "Позначайте постійних гостей",
+      href: "/admin/customers",
+      icon: Star,
+      title: "VIP-гості",
+      tone: "warning",
+      value: String(vipCustomers),
     },
   ];
 };
@@ -137,7 +154,7 @@ export const buildOccupancySlots = (
     return {
       bookings: matchingBookings.length,
       fill,
-      time: `${format(slotStart, "HH:mm")} - ${format(slotEnd, "HH:mm")}`,
+      time: `${format(slotStart, "HH:mm")} – ${format(slotEnd, "HH:mm")}`,
     };
   });
 };

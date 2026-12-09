@@ -6,10 +6,24 @@ export const BOOKING_STATUS_OPTIONS: readonly {
   label: string;
   value: BookingFilterValue;
 }[] = [
-  { label: "Всі статуси", value: "all" },
-  { label: "Очікує", value: "pending" },
-  { label: "Підтверджено", value: "confirmed" },
+  { label: "Усі", value: "all" },
+  { label: "Очікують", value: "pending" },
+  { label: "Підтверджені", value: "confirmed" },
   { label: "За столом", value: "seated" },
-  { label: "Завершено", value: "completed" },
-  { label: "Скасовано", value: "cancelled" },
+  { label: "Завершені", value: "completed" },
+  { label: "Скасовані", value: "cancelled" },
 ];
+
+const VALID_FILTERS = new Set<string>(
+  BOOKING_STATUS_OPTIONS.map((option) => option.value)
+);
+
+export function parseBookingFilterValue(
+  value: string | null
+): BookingFilterValue {
+  if (value && VALID_FILTERS.has(value)) {
+    return value as BookingFilterValue;
+  }
+
+  return "all";
+}

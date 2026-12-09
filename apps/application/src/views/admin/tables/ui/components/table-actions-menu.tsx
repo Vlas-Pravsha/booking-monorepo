@@ -1,20 +1,14 @@
 "use client";
 
-import { MoreHorizontal, Wrench } from "lucide-react";
+import { CheckCircle2, PauseCircle } from "lucide-react";
 import { toast } from "sonner";
 
 import type { Table } from "@/entities/table";
 import { useUpdateTableStatusMutation } from "@/entities/table";
 import { useAuthAccessToken } from "@/features/auth/session";
 import { isApiError } from "@/shared/api";
-import { semanticToneStyles } from "@/shared/config";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu";
 
 interface TableActionsMenuProps {
   table: Table;
@@ -23,8 +17,8 @@ interface TableActionsMenuProps {
 export function TableActionsMenu({ table }: TableActionsMenuProps) {
   const accessToken = useAuthAccessToken();
   const updateStatusMutation = useUpdateTableStatusMutation(accessToken);
-  const nextStatus =
-    table.status === "maintenance" ? "available" : "maintenance";
+  const isMaintenance = table.status === "maintenance";
+  const nextStatus = isMaintenance ? "available" : "maintenance";
 
   const handleToggleMaintenance = () => {
     updateStatusMutation.mutate(
@@ -37,14 +31,14 @@ export function TableActionsMenu({ table }: TableActionsMenuProps) {
           toast.error(
             isApiError(error)
               ? error.message
-              : "Не вдалося оновити технічний статус столу."
+              : "Не вдалося оновити статус столу."
           );
         },
         onSuccess: () => {
           toast.success(
             nextStatus === "maintenance"
-              ? "Стіл позначено як недоступний"
-              : "Стіл повернуто в роботу"
+              ? `Стіл «${table.name}» тимчасово закрито`
+              : `Стіл «${table.name}» знову відкрито для гостей`
           );
         },
       }
@@ -52,27 +46,30 @@ export function TableActionsMenu({ table }: TableActionsMenuProps) {
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-          <MoreHorizontal className="h-4 w-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem
-          className={
-            nextStatus === "maintenance"
-              ? semanticToneStyles.danger.text
-              : semanticToneStyles.success.text
-          }
-          onClick={handleToggleMaintenance}
-        >
-          <Wrench className="mr-2 h-4 w-4" />
-          {nextStatus === "maintenance"
-            ? "Позначити як на обслуговуванні"
-            : "Повернути в роботу"}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button
+      type="button"
+      size="sm"
+      variant="outline"
+      disabled={updateStatusMutation.isPending}
+      onClick={handleToggleMaintenance}
+      className={cn(
+        "h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium",
+        isMaintenance
+          ? "border-success/30 bg-success/10 text-success hover:bg-success/20 hover:text-success"
+          : "text-muted-foreground hover:text-foreground"
+      )}
+    >
+      {isMaintenance ? (
+        <>
+          <CheckCircle2 className="h-3.5 w-3.5" />
+          <span>Відкрити</span>
+        </>
+      ) : (
+        <>
+          <PauseCircle className="h-3.5 w-3.5" />
+          <span>Закрити</span>
+        </>
+      )}
+    </Button>
   );
 }

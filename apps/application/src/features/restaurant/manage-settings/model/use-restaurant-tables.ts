@@ -31,9 +31,16 @@ export function useRestaurantTablesController(
     [onTablesChange, tables]
   );
 
-  const addTable = React.useCallback(() => {
-    onTablesChange([...tables, createEmptyTable(tables.length)]);
-  }, [onTablesChange, tables]);
+  const addTable = React.useCallback(
+    (seats?: number) => {
+      const nextTable = createEmptyTable(tables.length);
+      onTablesChange([
+        ...tables,
+        seats === undefined ? nextTable : { ...nextTable, seats },
+      ]);
+    },
+    [onTablesChange, tables]
+  );
 
   return {
     addTable,

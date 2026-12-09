@@ -59,12 +59,13 @@ export type SemanticTone = keyof typeof semanticToneStyles;
 
 export const surfaceClassNames = {
   actionButton:
-    "h-10 gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90",
-  frostedCard: "relative overflow-hidden rounded-xl border bg-card shadow-sm",
+    "h-11 gap-2 rounded-xl bg-primary px-5 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary/90",
+  frostedCard:
+    "relative overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs",
   frostedInteractiveCard:
-    "group relative overflow-hidden rounded-xl border bg-card shadow-sm transition-colors hover:border-primary/20 hover:bg-muted/30",
+    "group relative overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs transition-all duration-200 hover:border-border hover:shadow-sm",
   frostedRow:
-    "group rounded-xl border bg-card p-4 shadow-sm transition-colors hover:border-primary/20 hover:bg-muted/30",
+    "group rounded-xl border border-border/60 bg-card p-5 transition-all duration-150 hover:border-border hover:bg-muted/35",
   mutedInput:
-    "flex h-10 w-full rounded-xl border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm",
+    "flex h-11 w-full rounded-xl border border-input bg-background px-3.5 py-2 text-sm shadow-2xs transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50",
 } as const;

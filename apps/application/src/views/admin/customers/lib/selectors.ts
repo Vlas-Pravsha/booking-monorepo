@@ -18,19 +18,22 @@ export function getAllCustomerTags(customers: readonly Customer[]): string[] {
 export function filterCustomers(
   customers: readonly Customer[],
   searchQuery: string,
-  tagFilter: string
+  tagFilter: string,
+  vipOnly = false
 ): Customer[] {
-  const normalizedQuery = searchQuery.toLowerCase();
+  const normalizedQuery = searchQuery.trim().toLowerCase();
 
   return customers.filter((customer) => {
     const matchesSearch =
+      normalizedQuery.length === 0 ||
       customer.name.toLowerCase().includes(normalizedQuery) ||
-      customer.phone.includes(searchQuery) ||
+      customer.phone.includes(searchQuery.trim()) ||
       customer.email.toLowerCase().includes(normalizedQuery);
 
     const matchesTag = tagFilter === "all" || customer.tags.includes(tagFilter);
+    const matchesVip = !vipOnly || customer.vip;
 
-    return matchesSearch && matchesTag;
+    return matchesSearch && matchesTag && matchesVip;
   });
 }
 

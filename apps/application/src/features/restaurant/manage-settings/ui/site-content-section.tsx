@@ -29,8 +29,8 @@ export function RestaurantSiteContentSection({
 
   return (
     <SettingsSectionCard
-      title="Контент доменного сайту"
-      description="Меню, галерея та відгуки тепер редагуються як окремі блоки з прев'ю, щоб ви відразу бачили, що саме потрапить на сторінку ресторану."
+      title="Оформлення сторінки закладу"
+      description="Оберіть, які розділи показувати гостям на вашому сайті, та наповніть їх фотографіями, стравами й відгуками."
     >
       <SectionValidationAlert
         errors={errors}

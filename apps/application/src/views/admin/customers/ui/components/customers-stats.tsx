@@ -1,4 +1,4 @@
-import { CalendarDays, Star, User } from "lucide-react";
+import { CalendarDays, Star, UserPlus, Users } from "lucide-react";
 
 import type { SummaryStatItem } from "@/shared/ui/stats";
 import { SummaryStatsGrid } from "@/shared/ui/stats";
@@ -11,17 +11,27 @@ interface CustomersStatsProps {
 
 export function CustomersStats({ stats }: CustomersStatsProps) {
   const items: readonly SummaryStatItem[] = [
-    { icon: User, label: "Всього клієнтів", value: stats.total },
-    { icon: Star, label: "VIP клієнтів", tone: "warning", value: stats.vip },
+    {
+      icon: Users,
+      label: "Усього гостей",
+      tone: "primary",
+      value: stats.total,
+    },
+    {
+      icon: Star,
+      label: "VIP-гості",
+      tone: "warning",
+      value: stats.vip,
+    },
     {
       icon: CalendarDays,
-      label: "Відвідали цього місяця",
+      label: "Були цього місяця",
       tone: "success",
       value: stats.thisMonth,
     },
     {
-      icon: User,
-      label: "Нових цього місяця",
+      icon: UserPlus,
+      label: "Нові за місяць",
       tone: "info",
       value: `+${stats.newThisMonth}`,
     },

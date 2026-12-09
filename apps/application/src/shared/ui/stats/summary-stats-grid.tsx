@@ -8,6 +8,7 @@ import { CardContent } from "../card";
 import { SurfaceCard } from "../surface-card";
 
 export interface SummaryStatItem {
+  hint?: string;
   icon: ComponentType<{ className?: string }>;
   label: string;
   tone?: SemanticTone;
@@ -23,36 +24,34 @@ interface SummaryStatsGridProps {
 export function SummaryStatsGrid({
   items,
   className,
-  columnsClassName = "md:grid-cols-4",
+  columnsClassName = "sm:grid-cols-2 xl:grid-cols-4",
 }: SummaryStatsGridProps) {
   return (
-    <div className={cn("grid gap-4", columnsClassName, className)}>
+    <div className={cn("grid gap-5", columnsClassName, className)}>
       {items.map((item) => {
-        const tone = semanticToneStyles[item.tone ?? "primary"];
+        const tone = semanticToneStyles[item.tone ?? "neutral"];
 
         return (
-          <SurfaceCard interactive key={item.label}>
-            <CardContent className="relative p-5">
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent"
-              />
+          <SurfaceCard key={item.label}>
+            <CardContent className="p-6">
               <div className="flex items-start justify-between gap-4">
-                <div className="space-y-4">
-                  <span className="border-border/70 bg-background/72 text-muted-foreground inline-flex rounded-full border px-3 py-1 text-[0.68rem] font-semibold tracking-[0.2em] uppercase">
+                <div className="min-w-0 space-y-1.5">
+                  <p className="text-muted-foreground truncate text-sm font-medium">
                     {item.label}
-                  </span>
-                  <p className="admin-display text-foreground text-3xl leading-none font-semibold">
+                  </p>
+                  <p className="text-foreground text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
                     {item.value}
                   </p>
-                  <div
-                    className={cn("h-1.5 w-16 rounded-full", tone.progress)}
-                  />
+                  {item.hint ? (
+                    <p className="text-muted-foreground pt-0.5 text-sm">
+                      {item.hint}
+                    </p>
+                  ) : null}
                 </div>
 
                 <div
                   className={cn(
-                    "flex h-14 w-14 items-center justify-center rounded-[20px]",
+                    "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl",
                     tone.icon
                   )}
                 >

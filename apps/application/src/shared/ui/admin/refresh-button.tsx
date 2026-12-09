@@ -1,27 +1,29 @@
 import { RefreshCw } from "lucide-react";
 
-import { surfaceClassNames } from "@/shared/config";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
 
 interface AdminRefreshButtonProps {
   disabled?: boolean;
-  label: string;
+  label?: string;
   onClick: () => unknown;
 }
 
 export function AdminRefreshButton({
   disabled = false,
-  label,
+  label = "Оновити",
   onClick,
 }: AdminRefreshButtonProps) {
   return (
     <Button
-      className={surfaceClassNames.actionButton}
+      type="button"
+      variant="outline"
+      className="h-11 gap-2 rounded-xl px-4 text-sm font-medium"
       onClick={onClick}
       disabled={disabled}
     >
-      <RefreshCw className="h-4 w-4" />
-      {label}
+      <RefreshCw className={cn("h-4 w-4", disabled && "animate-spin")} />
+      <span>{label}</span>
     </Button>
   );
 }

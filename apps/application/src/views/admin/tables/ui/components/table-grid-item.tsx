@@ -2,6 +2,7 @@ import { Users } from "lucide-react";
 
 import type { Table } from "@/entities/table";
 import {
+  getTableShapeLabel,
   getTableStatusBadgeClass,
   getTableStatusLabel,
 } from "@/entities/table";
@@ -19,43 +20,39 @@ export function TableGridItem({ table }: TableGridItemProps) {
   return (
     <div
       className={cn(
-        "group relative cursor-pointer overflow-hidden rounded-[24px] border p-5 shadow-[0_18px_44px_-34px_rgba(15,23,42,0.24)] transition-all duration-300 hover:-translate-y-1",
+        "flex flex-col justify-between gap-5 rounded-2xl border p-5 transition-colors",
         getTableCardClass(table.status)
       )}
     >
-      <div className="absolute top-0 right-0 h-24 w-24 rounded-full bg-white/30 blur-3xl" />
-
-      <div className="relative flex items-start justify-between gap-3">
-        <div>
-          <p className="text-muted-foreground text-[0.68rem] font-semibold tracking-[0.18em] uppercase">
-            Стіл
-          </p>
-          <span className="text-foreground mt-2 block text-2xl font-semibold">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-foreground truncate text-xl font-semibold">
             {table.name}
-          </span>
+          </p>
+          <p className="text-muted-foreground mt-1 text-sm">
+            {getTableShapeLabel(table.shape)}
+          </p>
         </div>
+
+        <Badge
+          variant="secondary"
+          className={cn(
+            "shrink-0 rounded-full px-3 py-1 text-xs font-medium",
+            getTableStatusBadgeClass(table.status)
+          )}
+        >
+          {getTableStatusLabel(table.status)}
+        </Badge>
+      </div>
+
+      <div className="border-border/50 flex items-center justify-between gap-3 border-t pt-4">
+        <div className="text-muted-foreground inline-flex items-center gap-2 text-sm font-medium">
+          <Users className="h-4 w-4" />
+          <span className="tabular-nums">{table.seats} місць</span>
+        </div>
+
         <TableActionsMenu table={table} />
       </div>
-
-      <div className="relative mt-6 flex items-end justify-between gap-3">
-        <div className="text-muted-foreground flex items-center gap-2 text-sm">
-          <Users className="h-4 w-4" />
-          <span>{table.seats} місць</span>
-        </div>
-        <div className="text-foreground flex h-14 w-14 items-center justify-center rounded-[20px] border border-white/35 bg-white/40 text-lg font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.35)]">
-          {table.seats}
-        </div>
-      </div>
-
-      <Badge
-        variant="secondary"
-        className={cn(
-          "relative mt-4 rounded-full px-3 py-1 text-xs font-medium",
-          getTableStatusBadgeClass(table.status)
-        )}
-      >
-        {getTableStatusLabel(table.status)}
-      </Badge>
     </div>
   );
 }

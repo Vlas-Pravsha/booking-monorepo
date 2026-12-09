@@ -1,20 +1,14 @@
 "use client";
 
-import { MoreHorizontal } from "lucide-react";
+import { Star } from "lucide-react";
 import { toast } from "sonner";
 
 import type { Customer } from "@/entities/customer";
 import { useUpdateCustomerVipMutation } from "@/entities/customer";
 import { useAuthAccessToken } from "@/features/auth/session";
 import { isApiError } from "@/shared/api";
-import { semanticToneStyles } from "@/shared/config";
+import { cn } from "@/shared/lib/utils";
 import { Button } from "@/shared/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/shared/ui/dropdown-menu";
 
 interface CustomerActionsMenuProps {
   customer: Customer;
@@ -35,12 +29,14 @@ export function CustomerActionsMenu({ customer }: CustomerActionsMenuProps) {
           toast.error(
             isApiError(error)
               ? error.message
-              : "Не вдалося оновити статус клієнта."
+              : "Не вдалося оновити статус гостя."
           );
         },
         onSuccess: () => {
           toast.success(
-            customer.vip ? "VIP статус знято" : "Клієнта додано до VIP"
+            customer.vip
+              ? `${customer.name} прибрано зі списку VIP`
+              : `${customer.name} додано до VIP-гостей`
           );
         },
       }
@@ -48,28 +44,22 @@ export function CustomerActionsMenu({ customer }: CustomerActionsMenuProps) {
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="h-8 w-8 p-0 opacity-0 transition-opacity group-hover:opacity-100"
-        >
-          <MoreHorizontal className="h-4 w-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem
-          className={
-            customer.vip
-              ? semanticToneStyles.warning.text
-              : semanticToneStyles.primary.text
-          }
-          onClick={handleToggleVip}
-        >
-          {customer.vip ? "Зняти VIP статус" : "Зробити VIP"}
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <Button
+      type="button"
+      size="sm"
+      variant="outline"
+      disabled={updateVipMutation.isPending}
+      onClick={handleToggleVip}
+      aria-pressed={customer.vip}
+      className={cn(
+        "h-8 shrink-0 gap-1.5 rounded-lg px-2.5 text-xs font-medium",
+        customer.vip
+          ? "border-warning/35 bg-warning/10 text-warning hover:bg-warning/20 hover:text-warning"
+          : "text-muted-foreground hover:text-foreground"
+      )}
+    >
+      <Star className={cn("h-3.5 w-3.5", customer.vip && "fill-current")} />
+      <span>{customer.vip ? "VIP" : "У VIP"}</span>
+    </Button>
   );
 }

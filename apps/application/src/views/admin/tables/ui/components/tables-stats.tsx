@@ -1,4 +1,4 @@
-import { Armchair, Grid3X3, Users } from "lucide-react";
+import { Armchair, CalendarClock, CheckCircle2, Users } from "lucide-react";
 
 import type { SummaryStatItem } from "@/shared/ui/stats";
 import { SummaryStatsGrid } from "@/shared/ui/stats";
@@ -11,31 +11,35 @@ interface TablesStatsProps {
 
 export function TablesStats({ stats }: TablesStatsProps) {
   const items: readonly SummaryStatItem[] = [
-    { icon: Armchair, label: "Всього столів", value: stats.total },
     {
-      icon: Grid3X3,
-      label: "Вільних",
+      hint: `Загалом ${stats.totalSeats} місць`,
+      icon: Armchair,
+      label: "Усього столів",
+      tone: "primary",
+      value: stats.total,
+    },
+    {
+      hint: "Готові до посадки",
+      icon: CheckCircle2,
+      label: "Вільні",
       tone: "success",
       value: stats.available,
     },
     {
+      hint: "Гості вже в залі",
       icon: Users,
-      label: "Зайнятих",
+      label: "Зайняті",
       tone: "warning",
       value: stats.occupied,
     },
     {
-      icon: Grid3X3,
-      label: "Зарезервовано",
+      hint: "Очікують гостей",
+      icon: CalendarClock,
+      label: "Зарезервовані",
       tone: "info",
       value: stats.reserved,
     },
-    {
-      icon: Users,
-      label: "Всього місць",
-      value: stats.totalSeats,
-    },
   ];
 
-  return <SummaryStatsGrid items={items} columnsClassName="md:grid-cols-5" />;
+  return <SummaryStatsGrid items={items} />;
 }

@@ -1,38 +1,54 @@
-import { Grid3X3, Users } from "lucide-react";
+import { LayoutGrid, List } from "lucide-react";
 
-import { Button } from "@/shared/ui/button";
+import { cn } from "@/shared/lib/utils";
 
 import type { ViewMode } from "../../model/types";
 
 interface TableViewModeToggleProps {
-  viewMode: ViewMode;
   onSetGrid: () => void;
   onSetList: () => void;
+  viewMode: ViewMode;
 }
 
 export function TableViewModeToggle({
-  viewMode,
   onSetGrid,
   onSetList,
+  viewMode,
 }: TableViewModeToggleProps) {
   return (
-    <div className="border-border/70 bg-background/72 flex gap-2 rounded-full border p-1">
-      <Button
-        variant={viewMode === "grid" ? "default" : "outline"}
-        size="sm"
-        className="rounded-full"
+    <fieldset
+      aria-label="Вигляд списку столів"
+      className="bg-muted/60 inline-flex shrink-0 items-center rounded-xl border-0 p-1"
+    >
+      <button
+        type="button"
+        aria-pressed={viewMode === "grid"}
         onClick={onSetGrid}
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+          viewMode === "grid"
+            ? "bg-card text-foreground shadow-2xs"
+            : "text-muted-foreground hover:text-foreground"
+        )}
       >
-        <Grid3X3 className="h-4 w-4" />
-      </Button>
-      <Button
-        variant={viewMode === "list" ? "default" : "outline"}
-        size="sm"
-        className="rounded-full"
+        <LayoutGrid className="h-3.5 w-3.5" />
+        <span>Картки</span>
+      </button>
+
+      <button
+        type="button"
+        aria-pressed={viewMode === "list"}
         onClick={onSetList}
+        className={cn(
+          "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-colors",
+          viewMode === "list"
+            ? "bg-card text-foreground shadow-2xs"
+            : "text-muted-foreground hover:text-foreground"
+        )}
       >
-        <Users className="h-4 w-4" />
-      </Button>
-    </div>
+        <List className="h-3.5 w-3.5" />
+        <span>Список</span>
+      </button>
+    </fieldset>
   );
 }

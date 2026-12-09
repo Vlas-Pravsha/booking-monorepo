@@ -20,12 +20,12 @@ export function SettingsSectionCard({
   title,
 }: SettingsSectionCardProps) {
   return (
-    <Card className="border-border/60 bg-card/80">
-      <CardHeader>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{description}</CardDescription>
+    <Card className="border-border/70 bg-card rounded-2xl shadow-xs">
+      <CardHeader className="pb-5">
+        <CardTitle className="text-lg font-semibold">{title}</CardTitle>
+        <CardDescription className="text-sm">{description}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-5">{children}</CardContent>
+      <CardContent className="space-y-6">{children}</CardContent>
     </Card>
   );
 }

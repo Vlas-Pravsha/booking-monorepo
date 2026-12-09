@@ -1,6 +1,13 @@
 "use client";
 
-import { Check, MoreHorizontal, X } from "lucide-react";
+import {
+  Check,
+  CheckCheck,
+  MoreHorizontal,
+  RotateCcw,
+  Utensils,
+  X,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import type { Booking } from "@/entities/booking";
@@ -28,7 +35,10 @@ export function BookingActionsMenu({
   const accessToken = useAuthAccessToken();
   const updateStatusMutation = useUpdateBookingStatusMutation(accessToken);
 
-  const handleStatusChange = (nextStatus: Booking["status"]) => {
+  const handleStatusChange = (
+    nextStatus: Booking["status"],
+    successMessage: string
+  ) => {
     updateStatusMutation.mutate(
       {
         bookingId,
@@ -43,66 +53,105 @@ export function BookingActionsMenu({
           );
         },
         onSuccess: () => {
-          toast.success("Статус бронювання оновлено");
+          toast.success(successMessage);
         },
       }
     );
   };
 
+  const { isPending } = updateStatusMutation;
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-          <MoreHorizontal className="h-4 w-4" />
+    <div className="flex items-center justify-end gap-1.5">
+      {status === "pending" ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={isPending}
+          onClick={() =>
+            handleStatusChange("confirmed", "Бронювання підтверджено")
+          }
+          className="border-success/30 bg-success/10 text-success hover:bg-success/20 hover:text-success h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium"
+        >
+          <Check className="h-3.5 w-3.5" />
+          Підтвердити
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        {status === "pending" ? (
-          <>
-            <DropdownMenuItem
-              className={semanticToneStyles.success.text}
-              onClick={() => handleStatusChange("confirmed")}
+      ) : null}
+
+      {status === "confirmed" ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={isPending}
+          onClick={() =>
+            handleStatusChange("seated", "Гостей позначено за столом")
+          }
+          className="border-info/30 bg-info/10 text-info hover:bg-info/20 hover:text-info h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium"
+        >
+          <Utensils className="h-3.5 w-3.5" />
+          За столом
+        </Button>
+      ) : null}
+
+      {status === "seated" ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={isPending}
+          onClick={() => handleStatusChange("completed", "Візит завершено")}
+          className="h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium"
+        >
+          <CheckCheck className="h-3.5 w-3.5" />
+          Завершити
+        </Button>
+      ) : null}
+
+      {status === "cancelled" || status === "completed" ? (
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          disabled={isPending}
+          onClick={() =>
+            handleStatusChange("confirmed", "Бронювання відновлено")
+          }
+          className="text-muted-foreground hover:text-foreground h-8 gap-1.5 rounded-lg px-2.5 text-xs font-medium"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          Відновити
+        </Button>
+      ) : null}
+
+      {status === "pending" || status === "confirmed" ? (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              disabled={isPending}
+              aria-label="Додаткові дії"
+              className="h-8 w-8 rounded-lg"
             >
-              <Check className="mr-2 h-4 w-4" />
-              Підтвердити
-            </DropdownMenuItem>
+              <MoreHorizontal className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
             <DropdownMenuItem
               className={semanticToneStyles.danger.text}
-              onClick={() => handleStatusChange("cancelled")}
+              onClick={() =>
+                handleStatusChange("cancelled", "Бронювання скасовано")
+              }
             >
               <X className="mr-2 h-4 w-4" />
-              Скасувати
+              Скасувати бронювання
             </DropdownMenuItem>
-          </>
-        ) : null}
-        {status === "confirmed" ? (
-          <>
-            <DropdownMenuItem onClick={() => handleStatusChange("seated")}>
-              <Check className="mr-2 h-4 w-4" />
-              Позначити як за столом
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className={semanticToneStyles.danger.text}
-              onClick={() => handleStatusChange("cancelled")}
-            >
-              <X className="mr-2 h-4 w-4" />
-              Скасувати
-            </DropdownMenuItem>
-          </>
-        ) : null}
-        {status === "seated" ? (
-          <DropdownMenuItem onClick={() => handleStatusChange("completed")}>
-            <Check className="mr-2 h-4 w-4" />
-            Завершити візит
-          </DropdownMenuItem>
-        ) : null}
-        {(status === "cancelled" || status === "completed") && (
-          <DropdownMenuItem onClick={() => handleStatusChange("confirmed")}>
-            <Check className="mr-2 h-4 w-4" />
-            Повернути в активні
-          </DropdownMenuItem>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      ) : null}
+    </div>
   );
 }

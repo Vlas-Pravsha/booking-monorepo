@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import * as React from "react";
 import { toast } from "sonner";
 
@@ -8,6 +9,7 @@ import {
   createRestaurantDraft,
   getRestaurantSaveErrorMessage,
   normalizeRestaurantUpsertPayload,
+  restaurantValidationSectionSchema,
   toRestaurantUpsertPayload,
   useMyRestaurantQuery,
   useUpsertMyRestaurantMutation,
@@ -66,9 +68,10 @@ function useRestaurantDraftState(accessToken: string | null) {
     [restaurant]
   );
   const draft = draftOverride ?? baseDraft;
+  const hasUnsavedChanges = draftOverride !== null;
 
   const replaceDraft = React.useCallback(
-    (nextDraft: RestaurantUpsertPayload) => {
+    (nextDraft: RestaurantUpsertPayload | null) => {
       setDraftOverride(nextDraft);
     },
     []
@@ -83,18 +86,29 @@ function useRestaurantDraftState(accessToken: string | null) {
     [baseDraft]
   );
 
+  const resetDraft = React.useCallback(() => {
+    setDraftOverride(null);
+  }, []);
+
   return {
     draft,
+    hasUnsavedChanges,
     isReady,
     patchDraft,
     replaceDraft,
+    resetDraft,
   };
 }
 
 export function useAdminSettingsPage() {
   const accessToken = useAuthAccessToken();
-  const [activeTab, setActiveTab] =
-    React.useState<RestaurantValidationSection>("identity");
+  const searchParams = useSearchParams();
+  const initialTabParsed = restaurantValidationSectionSchema.safeParse(
+    searchParams.get("tab")
+  );
+  const [activeTab, setActiveTab] = React.useState<RestaurantValidationSection>(
+    initialTabParsed.success ? initialTabParsed.data : "identity"
+  );
   const [touchedFields, setTouchedFields] = React.useState<Set<string>>(
     () => new Set()
   );
@@ -161,6 +175,13 @@ export function useAdminSettingsPage() {
     restaurantDraftState.draft
   );
 
+  const discardChanges = React.useCallback(() => {
+    restaurantDraftState.resetDraft();
+    setHasAttemptedSave(false);
+    setTouchedFields(new Set());
+    toast.info("Зміни скасовано");
+  }, [restaurantDraftState]);
+
   const saveDraft = React.useCallback(() => {
     setHasAttemptedSave(true);
 
@@ -179,7 +200,7 @@ export function useAdminSettingsPage() {
 
       toast.error(
         validationBeforeSave.all.firstMessage ??
-          "Виправте помилки у налаштуваннях перед збереженням."
+          "Перевірте виділені поля перед збереженням."
       );
       return;
     }
@@ -199,12 +220,10 @@ export function useAdminSettingsPage() {
           )
         );
       },
-      onSuccess: (savedRestaurant) => {
+      onSuccess: () => {
         setHasAttemptedSave(false);
         setTouchedFields(new Set());
-        restaurantDraftState.replaceDraft(
-          toRestaurantUpsertPayload(savedRestaurant)
-        );
+        restaurantDraftState.resetDraft();
         toast.success("Налаштування збережено");
       },
     });
@@ -212,10 +231,12 @@ export function useAdminSettingsPage() {
 
   return {
     activeTab,
+    discardChanges,
     draft: restaurantDraftState.draft,
     enabledSiteSectionCount,
     errorsBySection: visibleErrorsBySection,
     hasAttemptedSave,
+    hasUnsavedChanges: restaurantDraftState.hasUnsavedChanges,
     isReady: restaurantDraftState.isReady,
     isSaving: saveDraftMutation.isPending,
     onFieldTouch: markFieldTouched,

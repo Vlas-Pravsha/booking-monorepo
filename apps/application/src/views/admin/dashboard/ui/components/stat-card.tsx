@@ -1,79 +1,66 @@
-import { TrendingUp } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
 import { semanticToneStyles } from "@/shared/config";
 import { cn } from "@/shared/lib/utils";
-import { CardContent, CardHeader, CardTitle } from "@/shared/ui/card";
+import { CardContent } from "@/shared/ui/card";
 import { SurfaceCard } from "@/shared/ui/surface-card";
 
 import type { StatCardItem } from "../../model/types";
 
 interface StatCardProps {
-  item: StatCardItem;
   className?: string;
+  item: StatCardItem;
 }
 
-const getTrendTone = (trend: StatCardItem["trend"]) => {
-  if (trend === "up") {
-    return semanticToneStyles.success;
-  }
-
-  if (trend === "down") {
-    return semanticToneStyles.danger;
-  }
-
-  return semanticToneStyles.neutral;
-};
-
 export function StatCard({ item, className }: StatCardProps) {
-  const trendTone = getTrendTone(item.trend);
-  let iconTone = "bg-primary/10 text-primary";
+  const tone = semanticToneStyles[item.tone ?? "neutral"];
 
-  if (item.trend === "up") {
-    iconTone = "bg-success/10 text-success";
-  }
+  const cardBody = (
+    <SurfaceCard
+      interactive={Boolean(item.href)}
+      className={cn("h-full", className)}
+    >
+      <CardContent className="p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0 space-y-1.5">
+            <p className="text-muted-foreground text-sm font-medium">
+              {item.title}
+            </p>
+            <p className="text-foreground text-3xl font-semibold tracking-tight tabular-nums sm:text-4xl">
+              {item.value}
+            </p>
+          </div>
 
-  if (item.trend === "down") {
-    iconTone = "bg-danger/10 text-danger";
-  }
-
-  return (
-    <SurfaceCard interactive className={className}>
-      <CardHeader className="flex flex-row items-start justify-between pb-2">
-        <div className="space-y-1">
-          <CardTitle className="text-muted-foreground text-xs font-semibold tracking-wider uppercase">
-            {item.title}
-          </CardTitle>
-          <p className="text-muted-foreground text-xs">{item.description}</p>
-        </div>
-        <div
-          className={cn(
-            "flex h-10 w-10 items-center justify-center rounded-lg transition-transform group-hover:scale-105",
-            iconTone
-          )}
-        >
-          <item.icon className="h-4 w-4" />
-        </div>
-      </CardHeader>
-
-      <CardContent>
-        <div className="text-foreground text-2xl font-bold">{item.value}</div>
-        {item.trend && item.trendValue && (
           <div
             className={cn(
-              "mt-3 inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium",
-              trendTone.badge
+              "flex h-12 w-12 shrink-0 items-center justify-center rounded-xl",
+              tone.icon
             )}
           >
-            <TrendingUp
-              className={cn(
-                "h-3.5 w-3.5",
-                item.trend === "down" && "rotate-180"
-              )}
-            />
-            <span>{item.trendValue}</span>
+            <item.icon className="h-5 w-5" />
           </div>
-        )}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between gap-2">
+          <p className="text-muted-foreground truncate text-sm">
+            {item.description}
+          </p>
+          {item.href ? (
+            <ArrowUpRight className="text-muted-foreground h-4 w-4 shrink-0 opacity-0 transition-opacity group-hover:opacity-100" />
+          ) : null}
+        </div>
       </CardContent>
     </SurfaceCard>
   );
+
+  if (item.href) {
+    return (
+      <Link href={item.href} className="block h-full">
+        {cardBody}
+      </Link>
+    );
+  }
+
+  return cardBody;
 }

@@ -11,7 +11,7 @@ export interface DashboardShellProps {
 
 export function DashboardShell({ children, className }: DashboardShellProps) {
   return (
-    <div className={cn("relative min-h-full space-y-8", className)}>
+    <div className={cn("relative min-h-full space-y-7", className)}>
       {children}
     </div>
   );
