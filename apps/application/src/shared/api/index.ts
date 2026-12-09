@@ -16,3 +16,8 @@ export type {
   ApiResult,
   PaginatedResult,
 } from "./types";
+export {
+  IMAGE_INPUT_ACCEPT,
+  uploadImageFile,
+  validateImageFile,
+} from "./uploads";

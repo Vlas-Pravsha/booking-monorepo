@@ -1,11 +1,12 @@
 "use client";
 
+import { loginInputSchema } from "@booking/contracts/auth";
+import type { LoginInput } from "@booking/contracts/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { z } from "zod";
 
 import { isApiError } from "@/shared/api";
 import { Button } from "@/shared/ui/button";
@@ -21,15 +22,8 @@ import {
   AuthTextField,
 } from "./auth-form-parts";
 
-const loginSchema = z.object({
-  email: z.email("Вкажіть коректний email"),
-  password: z
-    .string()
-    .min(8, "Пароль має містити щонайменше 8 символів")
-    .max(128, "Пароль надто довгий"),
-});
-
-type LoginFormValues = z.infer<typeof loginSchema>;
+const loginSchema = loginInputSchema;
+type LoginFormValues = LoginInput;
 
 interface LoginFormProps {
   onAuthenticated?: (session: AuthSession) => void;

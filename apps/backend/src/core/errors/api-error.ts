@@ -1,10 +1,12 @@
+import type { ContentfulStatusCode } from "hono/utils/http-status";
+
 export class ApiError extends Error {
-  public readonly statusCode: number;
+  public readonly statusCode: ContentfulStatusCode;
   public readonly code: string;
   public readonly details?: unknown;
 
   public constructor(
-    statusCode: number,
+    statusCode: ContentfulStatusCode,
     code: string,
     message: string,
     details?: unknown

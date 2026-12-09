@@ -1,5 +1,6 @@
 "use client";
 
+import { authEmailSchema, authPasswordSchema } from "@booking/contracts/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Link from "next/link";
@@ -26,13 +27,10 @@ import { RegisterBenefitsList } from "./register-benefits-list";
 const registerSchema = z
   .object({
     confirmPassword: z.string().min(8, "Підтвердіть пароль"),
-    email: z.email("Вкажіть коректний email"),
+    email: authEmailSchema,
     firstName: z.string().trim().min(1, "Вкажіть ім'я").max(64),
     lastName: z.string().trim().max(64).optional(),
-    password: z
-      .string()
-      .min(8, "Пароль має містити щонайменше 8 символів")
-      .max(128, "Пароль надто довгий"),
+    password: authPasswordSchema,
   })
   .refine((values) => values.password === values.confirmPassword, {
     message: "Паролі не співпадають",

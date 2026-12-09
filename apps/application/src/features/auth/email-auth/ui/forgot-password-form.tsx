@@ -1,9 +1,10 @@
 "use client";
 
+import { forgotPasswordInputSchema } from "@booking/contracts/auth";
+import type { ForgotPasswordInput } from "@booking/contracts/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, KeyRound, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 
 import { isApiError } from "@/shared/api";
 import { Button } from "@/shared/ui/button";
@@ -18,11 +19,8 @@ import {
   AuthTextField,
 } from "./auth-form-parts";
 
-const forgotPasswordSchema = z.object({
-  email: z.email("Вкажіть коректний email"),
-});
-
-type ForgotPasswordFormValues = z.infer<typeof forgotPasswordSchema>;
+const forgotPasswordSchema = forgotPasswordInputSchema;
+type ForgotPasswordFormValues = ForgotPasswordInput;
 
 export function ForgotPasswordForm() {
   const { isPending, isSuccess, mutate } = useForgotPassword();

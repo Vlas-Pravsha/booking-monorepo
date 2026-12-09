@@ -1,10 +1,17 @@
+import type {
+  Booking,
+  BookingSource,
+  BookingStatus,
+  Customer,
+  Table,
+} from "@booking/contracts/admin";
 import { formatISO } from "date-fns";
 
 import { durationMinutes, formatDate, formatTime } from "./date-time";
 import type { BookingRecord, CustomerRecord, TableRecord } from "./queries";
 import { tableNumber, tableShape, tableStatus } from "./table-status";
 
-export const toBooking = (booking: BookingRecord) => ({
+export const toBooking = (booking: BookingRecord): Booking => ({
   customerEmail: booking.customerEmail ?? booking.customer?.email ?? undefined,
   customerId: booking.customerId ?? undefined,
   customerName: booking.customerName,
@@ -16,21 +23,16 @@ export const toBooking = (booking: BookingRecord) => ({
   id: booking.id,
   isSample: booking.isSample,
   note: booking.note,
-  source: booking.source as "phone" | "walk-in" | "website",
+  source: booking.source as BookingSource,
   startAt: formatISO(booking.startAt),
-  status: booking.status as
-    | "cancelled"
-    | "completed"
-    | "confirmed"
-    | "pending"
-    | "seated",
+  status: booking.status as BookingStatus,
   table: booking.table?.name ?? "Unassigned table",
   tableId: booking.table?.id,
   time: formatTime(booking.startAt),
   totalAmount: booking.totalAmount,
 });
 
-export const toCustomer = (customer: CustomerRecord) => {
+export const toCustomer = (customer: CustomerRecord): Customer => {
   const completedVisits = customer.bookings.filter(
     (booking) => booking.status === "seated" || booking.status === "completed"
   );
@@ -58,7 +60,11 @@ export const toCustomer = (customer: CustomerRecord) => {
   };
 };
 
-export const toTable = (table: TableRecord, index: number, now: Date) => ({
+export const toTable = (
+  table: TableRecord,
+  index: number,
+  now: Date
+): Table => ({
   id: table.id,
   isSample: false,
   name: table.name,

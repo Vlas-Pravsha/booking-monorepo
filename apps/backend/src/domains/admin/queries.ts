@@ -66,7 +66,7 @@ export const tableSelect = {
   statusOverride: true,
 } satisfies Prisma.RestaurantTableSelect;
 
-export type RestaurantSummary = Prisma.RestaurantGetPayload<{
+export type RestaurantSummaryRecord = Prisma.RestaurantGetPayload<{
   select: typeof restaurantSummarySelect;
 }>;
 

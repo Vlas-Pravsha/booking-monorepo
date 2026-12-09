@@ -1,12 +1,7 @@
+import type { TableShape, TableStatus } from "@booking/contracts/admin";
 import { isAfter, isBefore } from "date-fns";
 
 import type { TableRecord } from "./queries";
-
-export type AdminTableStatus =
-  | "available"
-  | "maintenance"
-  | "occupied"
-  | "reserved";
 
 type Booking = TableRecord["bookings"][number];
 
@@ -18,7 +13,7 @@ const isSeated = (booking: Booking): boolean => booking.status === "seated";
 const isUpcoming = (booking: Booking, now: Date): boolean =>
   booking.status !== "seated" && !isAfter(now, booking.endAt);
 
-export const tableShape = (seats: number): "rectangle" | "round" | "square" => {
+export const tableShape = (seats: number): TableShape => {
   if (seats <= 2) {
     return "round";
   }
@@ -37,7 +32,7 @@ export const tableStatus = (
   bookings: TableRecord["bookings"],
   statusOverride: string | null,
   now: Date
-): AdminTableStatus => {
+): TableStatus => {
   if (statusOverride === "maintenance") {
     return "maintenance";
   }

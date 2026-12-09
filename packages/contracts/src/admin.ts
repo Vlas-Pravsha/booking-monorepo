@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { restaurantSummarySchema, successResponseSchema } from "./shared";
 
-const bookingStatusValues = [
+export const BOOKING_STATUS_VALUES = [
   "pending",
   "confirmed",
   "cancelled",
@@ -10,21 +10,24 @@ const bookingStatusValues = [
   "completed",
 ] as const;
 
-const bookingSourceValues = ["website", "phone", "walk-in"] as const;
+export const BOOKING_SOURCE_VALUES = ["website", "phone", "walk-in"] as const;
 
-const tableStatusValues = [
+export const TABLE_STATUS_VALUES = [
   "available",
   "occupied",
   "reserved",
   "maintenance",
 ] as const;
 
-const tableShapeValues = ["round", "square", "rectangle"] as const;
+export const TABLE_SHAPE_VALUES = ["round", "square", "rectangle"] as const;
 
-const tableStatusOverrideValues = ["available", "maintenance"] as const;
+export const TABLE_STATUS_OVERRIDE_VALUES = [
+  "available",
+  "maintenance",
+] as const;
 
 export const bookingStatusUpdateInputSchema = z.object({
-  status: z.enum(bookingStatusValues),
+  status: z.enum(BOOKING_STATUS_VALUES),
 });
 
 export const customerUpdateInputSchema = z.object({
@@ -32,7 +35,7 @@ export const customerUpdateInputSchema = z.object({
 });
 
 export const tableStatusOverrideUpdateInputSchema = z.object({
-  status: z.enum(tableStatusOverrideValues),
+  status: z.enum(TABLE_STATUS_OVERRIDE_VALUES),
 });
 
 export const bookingSchema = z.object({
@@ -47,9 +50,9 @@ export const bookingSchema = z.object({
   id: z.string().trim().min(1),
   isSample: z.boolean(),
   note: z.string(),
-  source: z.enum(bookingSourceValues),
+  source: z.enum(BOOKING_SOURCE_VALUES),
   startAt: z.string().min(1),
-  status: z.enum(bookingStatusValues),
+  status: z.enum(BOOKING_STATUS_VALUES),
   table: z.string().min(1),
   tableId: z.string().trim().min(1).optional(),
   time: z.string().min(1),
@@ -94,8 +97,8 @@ export const tableSchema = z.object({
     y: z.number().int().min(0),
   }),
   seats: z.number().int().min(1),
-  shape: z.enum(tableShapeValues),
-  status: z.enum(tableStatusValues),
+  shape: z.enum(TABLE_SHAPE_VALUES),
+  status: z.enum(TABLE_STATUS_VALUES),
 });
 
 export const tableListResponseSchema = z.object({
@@ -108,11 +111,11 @@ export const bookingStatusUpdateResultSchema = successResponseSchema;
 export const customerUpdateResultSchema = successResponseSchema;
 export const tableStatusOverrideUpdateResultSchema = successResponseSchema;
 
-export type BookingStatus = (typeof bookingStatusValues)[number];
-export type BookingSource = (typeof bookingSourceValues)[number];
-export type TableStatus = (typeof tableStatusValues)[number];
-export type TableShape = (typeof tableShapeValues)[number];
-export type TableStatusOverride = (typeof tableStatusOverrideValues)[number];
+export type BookingStatus = (typeof BOOKING_STATUS_VALUES)[number];
+export type BookingSource = (typeof BOOKING_SOURCE_VALUES)[number];
+export type TableStatus = (typeof TABLE_STATUS_VALUES)[number];
+export type TableShape = (typeof TABLE_SHAPE_VALUES)[number];
+export type TableStatusOverride = (typeof TABLE_STATUS_OVERRIDE_VALUES)[number];
 
 export type BookingStatusUpdateInput = z.infer<
   typeof bookingStatusUpdateInputSchema

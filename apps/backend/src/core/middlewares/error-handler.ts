@@ -1,4 +1,3 @@
-// oxlint-disable typescript/no-explicit-any
 import type { ErrorHandler } from "hono";
 
 import { ApiError, isApiError } from "../errors/api-error";
@@ -30,7 +29,7 @@ export const errorHandler: ErrorHandler<{
           requestId,
         },
       },
-      error.statusCode as any
+      error.statusCode
     );
   }
 
@@ -52,6 +51,6 @@ export const errorHandler: ErrorHandler<{
         requestId,
       },
     },
-    fallbackError.statusCode as any
+    fallbackError.statusCode
   );
 };

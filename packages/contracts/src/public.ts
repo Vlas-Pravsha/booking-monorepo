@@ -9,7 +9,7 @@ const optionalContactStringSchema = z
   .optional()
   .or(z.literal(""));
 
-const reservationContactSchema = z
+export const reservationContactSchema = z
   .object({
     email: optionalContactStringSchema.refine(
       (value) => !value || z.email().safeParse(value).success,
@@ -26,20 +26,49 @@ const reservationContactSchema = z
   });
 
 export const contactRequestInputSchema = z.object({
-  email: z.email(),
-  message: z.string().trim().min(10).max(2000),
-  name: z.string().trim().min(2).max(128),
-  phone: z.string().trim().min(7).max(32),
+  email: z.email("Вкажіть коректний email"),
+  message: z
+    .string()
+    .trim()
+    .min(10, "Повідомлення має містити щонайменше 10 символів")
+    .max(2000, "Повідомлення надто довге"),
+  name: z
+    .string()
+    .trim()
+    .min(2, "Вкажіть ім'я (мін. 2 символи)")
+    .max(128, "Ім'я надто довге"),
+  phone: z
+    .string()
+    .trim()
+    .min(7, "Введіть коректний номер телефону")
+    .max(32, "Номер телефону надто довгий"),
 });
 
 export const publicRestaurantDomainParamsSchema = z.object({
-  domain: z.string().trim().min(1).max(63),
+  domain: z.string().trim().min(2).max(63),
 });
 
 export const reservationAvailabilityQuerySchema = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
   guests: z.coerce.number().int().min(1).max(20),
   time: z.string().regex(/^\d{2}:\d{2}$/u),
+});
+
+export const reservationSlotsQuerySchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+  guests: z.coerce.number().int().min(1).max(20),
+});
+
+export const reservationSlotSchema = z.object({
+  available: z.boolean(),
+  tablesCount: z.number().int().min(0),
+  time: z.string().regex(/^\d{2}:\d{2}$/u),
+});
+
+export const reservationSlotsResponseSchema = z.object({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/u),
+  isClosed: z.boolean(),
+  slots: z.array(reservationSlotSchema),
 });
 
 export const reservationAvailableTableSchema = z.object({
@@ -74,6 +103,11 @@ export type ContactRequestPayload = ContactRequestInput;
 export type ContactRequestResult = z.infer<typeof contactRequestResultSchema>;
 export type ReservationAvailabilityQuery = z.infer<
   typeof reservationAvailabilityQuerySchema
+>;
+export type ReservationSlotsQuery = z.infer<typeof reservationSlotsQuerySchema>;
+export type ReservationSlot = z.infer<typeof reservationSlotSchema>;
+export type ReservationSlotsResponse = z.infer<
+  typeof reservationSlotsResponseSchema
 >;
 export type ReservationAvailableTable = z.infer<
   typeof reservationAvailableTableSchema

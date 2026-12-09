@@ -3,6 +3,7 @@ import { randomBytes } from "node:crypto";
 import { addMinutes, formatISO, isPast } from "date-fns";
 
 import type {
+  AuthUser,
   ForgotPasswordInput,
   LoginInput,
   RegisterInput,
@@ -34,7 +35,7 @@ import {
   updatePasswordHash,
 } from "./write";
 
-const toPublicUser = (user: UserRecord) => ({
+const toPublicUser = (user: UserRecord): AuthUser => ({
   createdAt: formatISO(user.createdAt),
   email: user.email,
   firstName: user.firstName,

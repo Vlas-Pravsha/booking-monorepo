@@ -2,16 +2,23 @@ import { z } from "zod";
 
 import { successResponseSchema } from "./shared";
 
+export const authEmailSchema = z.email("Вкажіть коректний email");
+
+export const authPasswordSchema = z
+  .string()
+  .min(8, "Пароль має містити щонайменше 8 символів")
+  .max(128, "Пароль надто довгий");
+
 export const registerInputSchema = z.object({
-  email: z.email(),
-  firstName: z.string().min(1).max(64).optional(),
-  lastName: z.string().min(1).max(64).optional(),
-  password: z.string().min(8).max(128),
+  email: authEmailSchema,
+  firstName: z.string().trim().min(1, "Вкажіть ім'я").max(64).optional(),
+  lastName: z.string().trim().min(1).max(64).optional(),
+  password: authPasswordSchema,
 });
 
 export const loginInputSchema = z.object({
-  email: z.email(),
-  password: z.string().min(8).max(128),
+  email: authEmailSchema,
+  password: authPasswordSchema,
 });
 
 export const refreshTokenInputSchema = z.object({
@@ -19,11 +26,11 @@ export const refreshTokenInputSchema = z.object({
 });
 
 export const forgotPasswordInputSchema = z.object({
-  email: z.email(),
+  email: authEmailSchema,
 });
 
 export const resetPasswordInputSchema = z.object({
-  password: z.string().min(8).max(128),
+  password: authPasswordSchema,
   token: z.string().trim().min(32),
 });
 

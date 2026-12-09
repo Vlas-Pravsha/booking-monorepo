@@ -1,5 +1,6 @@
 "use client";
 
+import { authPasswordSchema } from "@booking/contracts/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowRight, CheckCircle2, KeyRound } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -20,10 +21,7 @@ import {
 
 const resetPasswordBaseSchema = z.object({
   confirmPassword: z.string().min(8, "Підтвердіть пароль"),
-  password: z
-    .string()
-    .min(8, "Пароль має містити щонайменше 8 символів")
-    .max(128, "Пароль надто довгий"),
+  password: authPasswordSchema,
 });
 
 type ResetPasswordBaseValues = z.infer<typeof resetPasswordBaseSchema>;

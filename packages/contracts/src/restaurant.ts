@@ -179,8 +179,8 @@ export const restaurantIdentityInputSchema = z.object({
         .max(64, "Кожна перевага має містити не більше ніж 64 символи")
     )
     .max(12, "Можна додати не більше ніж 12 переваг закладу"),
-  heroImage: optionalHttpUrlField("URL hero-зображення"),
-  logo: optionalHttpUrlField("URL логотипа"),
+  heroImage: optionalHttpUrlField("Посилання на головне фото"),
+  logo: optionalHttpUrlField("Посилання на логотип"),
   name: z
     .string()
     .trim()

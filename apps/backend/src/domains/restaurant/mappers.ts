@@ -1,3 +1,4 @@
+import type { Restaurant } from "@booking/contracts/restaurant";
 import { formatISO } from "date-fns";
 
 import type { RestaurantRecord } from "./queries";
@@ -15,7 +16,9 @@ const reviewStats = (reviews: RestaurantRecord["reviews"]) => {
   };
 };
 
-export const toPublicRestaurant = (restaurant: RestaurantRecord) => {
+export const toPublicRestaurant = (
+  restaurant: RestaurantRecord
+): Restaurant => {
   const { rating, reviewCount } = reviewStats(restaurant.reviews);
 
   return {

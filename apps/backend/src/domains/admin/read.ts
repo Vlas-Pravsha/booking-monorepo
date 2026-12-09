@@ -7,9 +7,9 @@ import {
 } from "./queries";
 
 export type {
-  RestaurantSummary,
   BookingRecord,
   CustomerRecord,
+  RestaurantSummaryRecord,
   TableRecord,
 } from "./queries";
 
