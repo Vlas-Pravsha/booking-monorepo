@@ -1,4 +1,4 @@
-import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
+import { PrismaPg } from "@prisma/adapter-pg";
 import type { MiddlewareHandler } from "hono";
 
 import type { RequestContextVariables } from "../core/types";
@@ -9,11 +9,10 @@ const globalForPrisma = globalThis as {
   prisma?: PrismaClient;
 };
 
-const createPrismaClient = (): PrismaClient => {
-  const adapter = new PrismaBetterSqlite3(
-    { url: env.DATABASE_URL },
-    { timestampFormat: "unixepoch-ms" }
-  );
+export const createPrismaClient = (
+  connectionString: string = env.DATABASE_URL
+): PrismaClient => {
+  const adapter = new PrismaPg({ connectionString });
 
   return new PrismaClient({ adapter });
 };

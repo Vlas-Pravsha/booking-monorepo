@@ -4,6 +4,7 @@ import {
   reservationAvailabilityResponseSchema,
   reservationCreateInputSchema,
   reservationCreateResultSchema,
+  reservationSlotsResponseSchema,
 } from "@booking/contracts/public";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
@@ -28,6 +29,39 @@ const toReservationPayload = (data: BookingFormData) =>
     tableId: data.tableId,
     time: data.time,
   });
+
+export function useReservationSlots(
+  domain: string,
+  date: Date | undefined,
+  guests: number | undefined
+) {
+  return useQuery({
+    enabled: Boolean(domain && date && guests),
+    queryFn: async () => {
+      if (!(date && guests)) {
+        throw new Error("Reservation slots query is missing data");
+      }
+
+      const searchParams = new URLSearchParams({
+        date: format(date, "yyyy-MM-dd"),
+        guests: String(guests),
+      });
+      const response = await apiRequest<ApiResult<unknown>>(
+        `/api/public/restaurants/${encodeURIComponent(domain)}/reservations/slots?${searchParams.toString()}`,
+        {
+          method: "GET",
+        }
+      );
+
+      return reservationSlotsResponseSchema.parse(response.data);
+    },
+    queryKey: bookingQueryKeys.slots(
+      domain,
+      toReservationDateKey(date),
+      guests ?? null
+    ),
+  });
+}
 
 export function useReservationAvailability(
   domain: string,
@@ -81,14 +115,25 @@ export function useMakeReservation(domain: string) {
       return reservationCreateResultSchema.parse(response.data);
     },
     onSuccess: async (_result, variables) => {
-      await queryClient.invalidateQueries({
-        queryKey: bookingQueryKeys.availability(
-          domain,
-          toReservationDateKey(variables.date),
-          variables.time ?? null,
-          variables.guests ?? null
-        ),
-      });
+      const dateKey = toReservationDateKey(variables.date);
+
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: bookingQueryKeys.slots(
+            domain,
+            dateKey,
+            variables.guests ?? null
+          ),
+        }),
+        queryClient.invalidateQueries({
+          queryKey: bookingQueryKeys.availability(
+            domain,
+            dateKey,
+            variables.time ?? null,
+            variables.guests ?? null
+          ),
+        }),
+      ]);
     },
   });
 }

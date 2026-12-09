@@ -5,12 +5,14 @@ import {
   publicRestaurantDomainParamsSchema,
   reservationAvailabilityQuerySchema,
   reservationCreateInputSchema,
+  reservationSlotsQuerySchema,
 } from "../contracts/zod/public";
 import { validateRequest } from "../core/middlewares/validate";
 import type { RequestContextVariables } from "../core/types";
 import {
   createPublicReservation,
   getPublicReservationAvailability,
+  getPublicReservationSlots,
 } from "../domains/booking/functions";
 import { createMarketingContactRequest } from "../domains/contact/functions";
 import { readRequestMeta } from "../lib/http/request-meta";
@@ -29,6 +31,20 @@ publicRoutes.post(
     const result = await createMarketingContactRequest(prisma, payload, meta);
 
     return c.json({ data: result }, 201);
+  }
+);
+
+publicRoutes.get(
+  "/restaurants/:domain/reservations/slots",
+  validateRequest("param", publicRestaurantDomainParamsSchema),
+  validateRequest("query", reservationSlotsQuerySchema),
+  async (c) => {
+    const prisma = c.get("prisma");
+    const { domain } = c.req.valid("param");
+    const payload = c.req.valid("query");
+    const result = await getPublicReservationSlots(prisma, domain, payload);
+
+    return c.json({ data: result });
   }
 );
 

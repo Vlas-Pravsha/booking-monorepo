@@ -22,19 +22,19 @@ A multi-tenant SaaS application designed to reduce restaurant no-shows and strea
 
 ## 📐 Architecture
 
-```
+```text
 ┌─────────────────────────────────────────────────────────────┐
-│                       CLIENT (Next.js)                      │
-│  React 19 + Redux Toolkit + TanStack Query                  │
-│  Tailwind CSS 4 + shadcn/ui + Framer Motion                 │
+│                CLIENT (apps/application)                    │
+│  Next.js 16 + React 19 + Redux Toolkit + TanStack Query     │
+│  Tailwind CSS 4 + shadcn/ui + @booking/contracts            │
 └─────────────────────────────────────────────────────────────┘
                               │
-                              │ REST API / JSON
+                              │ REST API / JSON ({ data: ... })
                               ▼
 ┌─────────────────────────────────────────────────────────────┐
-│                   BACKEND (External API)                    │
-│  Node.js / Express / NestJS (External Service)              │
-│  Data persistence, Business Logic, Auth                     │
+│                 BACKEND (apps/backend)                      │
+│  Hono + Zod + Prisma 7 + PostgreSQL 16                      │
+│  Auth, Tenant Profiles, Public Reservations, Admin Ops      │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -44,11 +44,11 @@ A multi-tenant SaaS application designed to reduce restaurant no-shows and strea
 
 1. **FSD ADHERENCE**: Strictly follow Feature-Sliced Design. Do not cross-import between slices in the same layer.
 2. **UKRAINIAN UI**: All user-facing text **MUST** be in Ukrainian.
-3. **STRICT TYPING**: `any` is forbidden. Use `import type` for type-only imports.
+3. **STRICT TYPING**: `any` is forbidden. Use `import type` for type-only imports and consume shared schemas/types from `@booking/contracts`.
 4. **NO SERVER ACTIONS**: Use the centralized API client and TanStack Query for all mutations.
-5. **NAMED EXPORTS**: Avoid default exports for components. Use function declarations.
-6. **CODE STYLE**: No semicolons, single quotes, 2-space indentation.
-7. **TENANT ISOLATION**: Ensure `[domain]` routing correctly identifies the current tenant for API calls.
+5. **NAMED EXPORTS**: Avoid default exports for components (except Next.js App Router pages/layouts). Use function declarations.
+6. **CODE STYLE**: Follow Ultracite (`oxlint` + `oxfmt`) formatting rules enforced across the monorepo.
+7. **TENANT ISOLATION**: Ensure `[domain]` routing and `proxy.ts` correctly identify the current tenant for API calls.
 
 ## 📁 Project Structure
 
@@ -101,15 +101,12 @@ All communication with the backend must happen through the shared API client usi
 ## ⚡ Quick Reference Commands
 
 ```bash
-# Development
-pnpm dev          # Start dev server with Turbopack
-pnpm build        # Build for production
-pnpm check        # Lint + Typecheck (MANDATORY before completion)
-
-# Code Quality
-pnpm lint:fix     # Auto-fix linting errors
-pnpm format:write # Format with Prettier
-pnpm typecheck    # Run TS compiler check
+# From monorepo root
+pnpm --filter booking-system dev          # Start Next.js dev server
+pnpm --filter booking-system build        # Build for production
+pnpm --filter booking-system check-types  # Run TS compiler check
+pnpm check                                # Ultracite lint + format check (MANDATORY)
+pnpm fix                                  # Auto-fix lint and formatting issues
 ```
 
 ---

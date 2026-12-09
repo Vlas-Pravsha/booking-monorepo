@@ -8,28 +8,6 @@ import { cn } from "@/shared/lib/utils";
 
 import type { BookingFormData } from "../model/schema";
 
-export const BOOKING_TIME_SLOTS = [
-  "12:00",
-  "12:30",
-  "13:00",
-  "13:30",
-  "14:00",
-  "14:30",
-  "15:00",
-  "15:30",
-  "16:00",
-  "16:30",
-  "17:00",
-  "17:30",
-  "18:00",
-  "18:30",
-  "19:00",
-  "19:30",
-  "20:00",
-  "20:30",
-  "21:00",
-] as const;
-
 export const bookingLabelClass =
   "ml-1 text-[0.72rem] font-medium uppercase tracking-[0.22em] text-white/48";
 
@@ -46,6 +24,12 @@ const bookingFormValueOptions = {
   shouldDirty: true,
   shouldTouch: true,
   shouldValidate: true,
+} as const;
+
+const silentResetOptions = {
+  shouldDirty: true,
+  shouldTouch: false,
+  shouldValidate: false,
 } as const;
 
 const guestCountLimits = {
@@ -82,12 +66,14 @@ export function setBookingFormValue<TField extends FieldPath<BookingFormData>>(
 ) {
   setValue(field, value, bookingFormValueOptions);
 
-  if (field === "date" || field === "guests" || field === "time") {
-    setValue("tableId", "", {
-      shouldDirty: true,
-      shouldTouch: false,
-      shouldValidate: false,
-    });
+  if (field === "date" || field === "guests") {
+    setValue("time", "", silentResetOptions);
+    setValue("tableId", "", silentResetOptions);
+    return;
+  }
+
+  if (field === "time") {
+    setValue("tableId", "", silentResetOptions);
   }
 }
 

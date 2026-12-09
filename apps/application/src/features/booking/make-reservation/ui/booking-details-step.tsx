@@ -1,4 +1,7 @@
-import type { ReservationAvailableTable } from "@booking/contracts/public";
+import type {
+  ReservationAvailableTable,
+  ReservationSlot,
+} from "@booking/contracts/public";
 import { format, isBefore, startOfToday } from "date-fns";
 import { uk } from "date-fns/locale";
 import { CalendarDays, Minus, Plus } from "lucide-react";
@@ -11,7 +14,6 @@ import { Label } from "@/shared/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/shared/ui/popover";
 
 import {
-  BOOKING_TIME_SLOTS,
   bookingControlClass,
   bookingLabelClass,
   bookingPrimaryButtonClass,
@@ -20,19 +22,25 @@ import {
 } from "../lib/booking-form";
 import type { BookingFormData } from "../model/schema";
 import { BookingFieldError } from "./booking-field-error";
+import { BookingTablesSection } from "./booking-tables-section";
+import { BookingTimeSlotsSection } from "./booking-time-slots-section";
 
 interface BookingDetailsStepProps {
   availableTables: ReservationAvailableTable[];
   errors: FieldErrors<BookingFormData>;
   guestsCount: number;
   isCalendarOpen: boolean;
+  isClosedDay: boolean;
+  isLoadingSlots: boolean;
   isLoadingTables: boolean;
+  isSlotsError: boolean;
   onCalendarOpenChange: (isOpen: boolean) => void;
   onContinue: () => void;
   selectedDate?: Date;
   selectedTableId?: string;
   selectedTime?: string;
   setValue: UseFormSetValue<BookingFormData>;
+  timeSlots: ReservationSlot[];
 }
 
 export function BookingDetailsStep({
@@ -40,16 +48,18 @@ export function BookingDetailsStep({
   errors,
   guestsCount,
   isCalendarOpen,
+  isClosedDay,
+  isLoadingSlots,
   isLoadingTables,
+  isSlotsError,
   onCalendarOpenChange,
   onContinue,
   selectedDate,
   selectedTableId,
   selectedTime,
   setValue,
+  timeSlots,
 }: BookingDetailsStepProps) {
-  const shouldShowTables = Boolean(selectedDate && selectedTime);
-
   return (
     <div className="space-y-6">
       <div className="grid gap-4 md:grid-cols-2">
@@ -155,89 +165,29 @@ export function BookingDetailsStep({
         </fieldset>
       </div>
 
-      <fieldset className="space-y-3">
-        <legend className={bookingLabelClass}>Час</legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
-          {BOOKING_TIME_SLOTS.map((timeSlot) => {
-            const isSelected = selectedTime === timeSlot;
+      <BookingTimeSlotsSection
+        errorMessage={errors.time?.message}
+        guestsCount={guestsCount}
+        isClosedDay={isClosedDay}
+        isLoadingSlots={isLoadingSlots}
+        isSlotsError={isSlotsError}
+        onSelectTime={(time) => setBookingFormValue(setValue, "time", time)}
+        selectedDate={selectedDate}
+        selectedTime={selectedTime}
+        timeSlots={timeSlots}
+      />
 
-            return (
-              <button
-                key={timeSlot}
-                type="button"
-                onClick={() => setBookingFormValue(setValue, "time", timeSlot)}
-                className={cn(
-                  "h-13 rounded-[1.15rem] border px-4 text-sm font-semibold transition-all duration-200",
-                  isSelected
-                    ? "border-[#f4e3cb]/50 bg-[#f4e3cb] text-[#15110d] shadow-[0_18px_40px_-30px_rgba(244,227,203,0.85)]"
-                    : "border-white/10 bg-white/[0.04] text-white/72 hover:border-white/18 hover:bg-white/[0.08] hover:text-white"
-                )}
-              >
-                {timeSlot}
-              </button>
-            );
-          })}
-        </div>
-        <BookingFieldError message={errors.time?.message} />
-      </fieldset>
-
-      <fieldset className="space-y-3">
-        <legend className={bookingLabelClass}>Столик</legend>
-        {shouldShowTables ? (
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {isLoadingTables ? (
-              <div className="col-span-full rounded-[1.15rem] border border-white/10 bg-white/[0.04] px-4 py-4 text-sm text-white/55">
-                Перевіряємо вільні столики...
-              </div>
-            ) : null}
-
-            {!isLoadingTables && availableTables.length === 0 ? (
-              <div className="col-span-full rounded-[1.15rem] border border-white/10 bg-white/[0.04] px-4 py-4 text-sm text-white/55">
-                На цей час немає вільних столиків для {guestsCount} гостей.
-              </div>
-            ) : null}
-
-            {isLoadingTables
-              ? null
-              : availableTables.map((table) => {
-                  const isSelected = selectedTableId === table.id;
-
-                  return (
-                    <button
-                      key={table.id}
-                      type="button"
-                      onClick={() =>
-                        setBookingFormValue(setValue, "tableId", table.id)
-                      }
-                      className={cn(
-                        "min-h-16 rounded-[1.15rem] border px-4 py-3 text-left transition-all duration-200",
-                        isSelected
-                          ? "border-[#f4e3cb]/50 bg-[#f4e3cb] text-[#15110d] shadow-[0_18px_40px_-30px_rgba(244,227,203,0.85)]"
-                          : "border-white/10 bg-white/[0.04] text-white/72 hover:border-white/18 hover:bg-white/[0.08] hover:text-white"
-                      )}
-                    >
-                      <span className="block text-sm font-semibold">
-                        {table.name}
-                      </span>
-                      <span
-                        className={cn(
-                          "mt-1 block text-xs",
-                          isSelected ? "text-[#15110d]/62" : "text-white/40"
-                        )}
-                      >
-                        до {table.seats} гостей
-                      </span>
-                    </button>
-                  );
-                })}
-          </div>
-        ) : (
-          <div className="rounded-[1.15rem] border border-white/10 bg-white/[0.04] px-4 py-4 text-sm text-white/45">
-            Спершу оберіть дату та час, щоб побачити доступні столики.
-          </div>
-        )}
-        <BookingFieldError message={errors.tableId?.message} />
-      </fieldset>
+      <BookingTablesSection
+        availableTables={availableTables}
+        errorMessage={errors.tableId?.message}
+        guestsCount={guestsCount}
+        isLoadingTables={isLoadingTables}
+        onSelectTable={(tableId) =>
+          setBookingFormValue(setValue, "tableId", tableId)
+        }
+        selectedTableId={selectedTableId}
+        shouldShowTables={Boolean(selectedDate && selectedTime)}
+      />
 
       <Button
         type="button"

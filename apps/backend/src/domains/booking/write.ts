@@ -1,5 +1,10 @@
 import type { ReservationCreateInput } from "../../contracts/zod/public";
-import type { AppPrismaClient } from "../../core/types";
+import { ApiError } from "../../core/errors/api-error";
+import type { AppPrismaClient, PrismaExecutor } from "../../core/types";
+import { Prisma } from "../../generated/prisma/client.js";
+import { findOrUpsertBookingCustomer } from "./customer";
+import { findAvailableTableById } from "./read";
+import { normalizeCustomerEmail, normalizeOptionalString } from "./utils";
 
 interface CreatePublicBookingInput {
   endAt: Date;
@@ -8,9 +13,15 @@ interface CreatePublicBookingInput {
   startAt: Date;
 }
 
-const normalizeOptionalString = (value: string | undefined): string | null => {
-  const normalizedValue = value?.trim();
-  return normalizedValue || null;
+const acquireTableBookingLock = async (
+  tx: PrismaExecutor,
+  restaurantId: string,
+  tableId: string
+): Promise<void> => {
+  const lockKey = `booking:${restaurantId}:${tableId}`;
+  await tx.$executeRaw(
+    Prisma.sql`SELECT pg_advisory_xact_lock(hashtext(${lockKey}))`
+  );
 };
 
 export const createPublicBookingRecord = (
@@ -18,26 +29,29 @@ export const createPublicBookingRecord = (
   { endAt, input, restaurantId, startAt }: CreatePublicBookingInput
 ) =>
   prisma.$transaction(async (tx) => {
-    const phone = normalizeOptionalString(input.phone);
-    const email = normalizeOptionalString(input.email)?.toLowerCase() ?? null;
-    const customer = await tx.customer.create({
-      data: {
-        email,
-        name: input.name.trim(),
-        phone,
-        restaurantId,
-      },
-      select: {
-        id: true,
-      },
-    });
+    await acquireTableBookingLock(tx, restaurantId, input.tableId);
+
+    const availableTable = await findAvailableTableById(
+      tx,
+      restaurantId,
+      input.tableId,
+      input.guests,
+      startAt,
+      endAt
+    );
+
+    if (!availableTable) {
+      throw ApiError.conflict("Обраний столик уже недоступний на цей час");
+    }
+
+    const customer = await findOrUpsertBookingCustomer(tx, restaurantId, input);
 
     return tx.booking.create({
       data: {
-        customerEmail: email,
+        customerEmail: normalizeCustomerEmail(input.email),
         customerId: customer.id,
         customerName: input.name.trim(),
-        customerPhone: phone,
+        customerPhone: normalizeOptionalString(input.phone),
         endAt,
         guestCount: input.guests,
         note: input.comment?.trim() ?? "",
@@ -45,10 +59,8 @@ export const createPublicBookingRecord = (
         source: "website",
         startAt,
         status: "pending",
-        tableId: input.tableId,
+        tableId: availableTable.id,
       },
-      select: {
-        id: true,
-      },
+      select: { id: true },
     });
   });

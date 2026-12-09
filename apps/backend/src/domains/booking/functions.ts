@@ -1,44 +1,87 @@
-import type { ReservationCreateInput } from "../../contracts/zod/public";
+import type {
+  ReservationAvailabilityQuery,
+  ReservationCreateInput,
+  ReservationSlotsQuery,
+} from "../../contracts/zod/public";
 import { ApiError } from "../../core/errors/api-error";
 import type { AppPrismaClient } from "../../core/types";
 import { normalizeDomain } from "../restaurant/utils";
 import {
-  findAvailableTableById,
   findOverlappingBookingsByRestaurant,
   findRestaurantForPublicBooking,
 } from "./read";
-import { addMinutes, buildReservationDateTime } from "./utils";
+import {
+  generateAvailableTimeSlots,
+  resolveReservationWindowOrNull,
+  validateReservationWindow,
+} from "./schedule";
+import { buildReservationDayRange } from "./utils";
 import { createPublicBookingRecord } from "./write";
 
-const ensureValidReservationDate = (date: Date) => {
-  if (Number.isNaN(date.getTime())) {
-    throw ApiError.badRequest("Некоректна дата бронювання");
-  }
-};
-
-export const getPublicReservationAvailability = async (
+const requirePublicBookingRestaurant = async (
   prisma: AppPrismaClient,
-  domain: string,
-  input: { date: string; guests: number; time: string }
+  domain: string
 ) => {
-  const normalizedDomain = normalizeDomain(domain);
   const restaurant = await findRestaurantForPublicBooking(
     prisma,
-    normalizedDomain
+    normalizeDomain(domain)
   );
 
   if (!restaurant) {
     throw ApiError.notFound("Ресторан не знайдено");
   }
 
-  const startAt = buildReservationDateTime(input.date, input.time);
-  ensureValidReservationDate(startAt);
-  const endAt = addMinutes(startAt, restaurant.averageDuration);
+  return restaurant;
+};
+
+export const getPublicReservationSlots = async (
+  prisma: AppPrismaClient,
+  domain: string,
+  input: ReservationSlotsQuery
+) => {
+  const restaurant = await requirePublicBookingRestaurant(prisma, domain);
+  const { dayEnd, dayStart } = buildReservationDayRange(input.date);
+
+  if (Number.isNaN(dayStart.getTime())) {
+    throw ApiError.badRequest("Некоректна дата бронювання");
+  }
+
+  const dayBookings = await findOverlappingBookingsByRestaurant(
+    prisma,
+    restaurant.id,
+    dayStart,
+    dayEnd
+  );
+
+  return generateAvailableTimeSlots(
+    restaurant,
+    input.date,
+    input.guests,
+    dayBookings
+  );
+};
+
+export const getPublicReservationAvailability = async (
+  prisma: AppPrismaClient,
+  domain: string,
+  input: ReservationAvailabilityQuery
+) => {
+  const restaurant = await requirePublicBookingRestaurant(prisma, domain);
+  const window = resolveReservationWindowOrNull(
+    restaurant,
+    input.date,
+    input.time
+  );
+
+  if (!window) {
+    return { tables: [] };
+  }
+
   const overlappingBookings = await findOverlappingBookingsByRestaurant(
     prisma,
     restaurant.id,
-    startAt,
-    endAt
+    window.startAt,
+    window.endAt
   );
   const unavailableTableIds = new Set(
     overlappingBookings.flatMap((booking) =>
@@ -63,31 +106,12 @@ export const createPublicReservation = async (
   domain: string,
   input: ReservationCreateInput
 ) => {
-  const normalizedDomain = normalizeDomain(domain);
-  const restaurant = await findRestaurantForPublicBooking(
-    prisma,
-    normalizedDomain
+  const restaurant = await requirePublicBookingRestaurant(prisma, domain);
+  const { endAt, startAt } = validateReservationWindow(
+    restaurant,
+    input.date,
+    input.time
   );
-
-  if (!restaurant) {
-    throw ApiError.notFound("Ресторан не знайдено");
-  }
-
-  const startAt = buildReservationDateTime(input.date, input.time);
-  ensureValidReservationDate(startAt);
-  const endAt = addMinutes(startAt, restaurant.averageDuration);
-  const table = await findAvailableTableById(
-    prisma,
-    restaurant.id,
-    input.tableId,
-    input.guests,
-    startAt,
-    endAt
-  );
-
-  if (!table) {
-    throw ApiError.conflict("Обраний столик уже недоступний на цей час");
-  }
 
   const booking = await createPublicBookingRecord(prisma, {
     endAt,

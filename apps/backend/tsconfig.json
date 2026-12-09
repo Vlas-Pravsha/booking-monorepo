@@ -10,6 +10,12 @@
     "outDir": "./dist",
     "verbatimModuleSyntax": true
   },
-  "include": ["src/**/*.ts", "prisma.config.ts", "prisma/**/*.ts"],
+  "include": [
+    "src/**/*.ts",
+    "tests/**/*.ts",
+    "prisma.config.ts",
+    "vitest.config.ts",
+    "prisma/**/*.ts"
+  ],
   "exclude": ["node_modules", "dist"]
 }

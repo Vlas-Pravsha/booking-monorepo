@@ -28,6 +28,12 @@
     "@booking/backend#check-types": {
       "dependsOn": ["^check-types", "prisma:generate"]
     },
+    "test": {
+      "dependsOn": ["^build"]
+    },
+    "@booking/backend#test": {
+      "dependsOn": ["^build", "prisma:generate"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

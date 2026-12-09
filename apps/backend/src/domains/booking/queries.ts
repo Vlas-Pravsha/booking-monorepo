@@ -2,7 +2,9 @@ import type { Prisma } from "../../generated/prisma/client.js";
 
 export const publicBookingRestaurantSelect = {
   averageDuration: true,
+  closingTime: true,
   id: true,
+  openingTime: true,
   tables: {
     orderBy: {
       position: "asc",
@@ -14,9 +16,22 @@ export const publicBookingRestaurantSelect = {
       statusOverride: true,
     },
   },
+  workSchedules: {
+    orderBy: {
+      dayOfWeek: "asc",
+    },
+    select: {
+      closeTime: true,
+      dayOfWeek: true,
+      isOpen: true,
+      openTime: true,
+    },
+  },
 } satisfies Prisma.RestaurantSelect;
 
 export const overlappingBookingSelect = {
+  endAt: true,
+  startAt: true,
   tableId: true,
 } satisfies Prisma.BookingSelect;
 

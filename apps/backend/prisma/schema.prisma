@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model User {
@@ -72,8 +72,22 @@ model Restaurant {
   reviews          RestaurantReview[]
   gallery          RestaurantGalleryImage[]
   tables           RestaurantTable[]
+  workSchedules    WorkSchedule[]
 
   @@index([ownerId])
+}
+
+model WorkSchedule {
+  id           String     @id @default(cuid())
+  restaurantId String
+  dayOfWeek    Int
+  isOpen       Boolean    @default(true)
+  openTime     String
+  closeTime    String
+  restaurant   Restaurant @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+
+  @@unique([restaurantId, dayOfWeek])
+  @@index([restaurantId, isOpen])
 }
 
 model RestaurantFeature {
@@ -139,22 +153,26 @@ model RestaurantTable {
 }
 
 model Customer {
-  id           String        @id @default(cuid())
-  restaurantId String
-  name         String
-  phone        String?
-  email        String?
-  notes        String        @default("")
-  vip          Boolean       @default(false)
-  isSample     Boolean       @default(false)
-  createdAt    DateTime      @default(now())
-  updatedAt    DateTime      @updatedAt
-  restaurant   Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
-  tags         CustomerTag[]
-  bookings     Booking[]
+  id              String        @id @default(cuid())
+  restaurantId    String
+  name            String
+  phone           String?
+  email           String?
+  normalizedPhone String?
+  normalizedEmail String?
+  notes           String        @default("")
+  vip             Boolean       @default(false)
+  isSample        Boolean       @default(false)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  restaurant      Restaurant    @relation(fields: [restaurantId], references: [id], onDelete: Cascade)
+  tags            CustomerTag[]
+  bookings        Booking[]
 
   @@index([restaurantId, createdAt])
   @@index([restaurantId, vip])
+  @@index([restaurantId, normalizedEmail])
+  @@index([restaurantId, normalizedPhone])
 }
 
 model CustomerTag {

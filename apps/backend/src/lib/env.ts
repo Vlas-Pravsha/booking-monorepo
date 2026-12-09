@@ -1,10 +1,19 @@
 import "dotenv/config";
 import { z } from "zod";
 
-const environmentSchema = z.object({
+const postgresUrlSchema = z
+  .string()
+  .min(1)
+  .refine(
+    (value) =>
+      value.startsWith("postgresql://") || value.startsWith("postgres://"),
+    "Must be a valid PostgreSQL connection URL (postgresql:// or postgres://)"
+  );
+
+export const environmentSchema = z.object({
   ACCESS_TOKEN_TTL_MINUTES: z.coerce.number().int().positive().default(15),
   APP_BASE_URL: z.url().default("http://localhost:3000"),
-  DATABASE_URL: z.string().min(1),
+  DATABASE_URL: postgresUrlSchema,
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_REFRESH_SECRET: z.string().min(32),
   LOG_LEVEL: z
@@ -18,18 +27,26 @@ const environmentSchema = z.object({
     .int()
     .positive()
     .default(60),
-  PORT: z.coerce.number().int().positive().default(3001),
+  PORT: z.coerce.number().int().positive().default(4000),
   REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
 });
 
-const parsedEnvironment = environmentSchema.safeParse(process.env);
+export type AppEnvironment = z.infer<typeof environmentSchema>;
 
-if (!parsedEnvironment.success) {
-  const formattedErrors = parsedEnvironment.error.issues
-    .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-    .join("; ");
+export const parseEnvironment = (
+  rawEnv: Record<string, string | undefined>
+): AppEnvironment => {
+  const parsedEnvironment = environmentSchema.safeParse(rawEnv);
 
-  throw new Error(`Invalid environment variables: ${formattedErrors}`);
-}
+  if (!parsedEnvironment.success) {
+    const formattedErrors = parsedEnvironment.error.issues
+      .map((issue) => `${issue.path.join(".")}: ${issue.message}`)
+      .join("; ");
 
-export const env = parsedEnvironment.data;
+    throw new Error(`Invalid environment variables: ${formattedErrors}`);
+  }
+
+  return parsedEnvironment.data;
+};
+
+export const env = parseEnvironment(process.env);

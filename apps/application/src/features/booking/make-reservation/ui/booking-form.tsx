@@ -10,6 +10,7 @@ import { isApiError } from "@/shared/api";
 import {
   useMakeReservation,
   useReservationAvailability,
+  useReservationSlots,
 } from "../api/use-make-reservation";
 import { BookingSchema } from "../model/schema";
 import type { BookingFormData } from "../model/schema";
@@ -24,6 +25,7 @@ const defaultBookingFormValues = {
   guests: 2,
   phone: "",
   tableId: "",
+  time: "",
 } satisfies Partial<BookingFormData>;
 
 interface BookingFormProps {
@@ -53,6 +55,11 @@ export function BookingForm({ restaurantDomain }: BookingFormProps) {
   const selectedTime = useWatch({ control, name: "time" });
   const guestsCount = useWatch({ control, defaultValue: 2, name: "guests" });
   const selectedTableId = useWatch({ control, name: "tableId" });
+  const slotsQuery = useReservationSlots(
+    restaurantDomain,
+    selectedDate,
+    guestsCount
+  );
   const availabilityQuery = useReservationAvailability(
     restaurantDomain,
     selectedDate,
@@ -101,6 +108,9 @@ export function BookingForm({ restaurantDomain }: BookingFormProps) {
           errors={errors}
           guestsCount={guestsCount}
           isCalendarOpen={isCalendarOpen}
+          isClosedDay={slotsQuery.data?.isClosed ?? false}
+          isLoadingSlots={slotsQuery.isFetching}
+          isSlotsError={slotsQuery.isError}
           onCalendarOpenChange={setIsCalendarOpen}
           onContinue={handleContinue}
           availableTables={availabilityQuery.data?.tables ?? []}
@@ -109,6 +119,7 @@ export function BookingForm({ restaurantDomain }: BookingFormProps) {
           selectedTableId={selectedTableId}
           selectedTime={selectedTime}
           setValue={setValue}
+          timeSlots={slotsQuery.data?.slots ?? []}
         />
       ) : (
         <BookingContactsStep

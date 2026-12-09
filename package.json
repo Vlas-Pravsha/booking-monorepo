@@ -4,10 +4,13 @@
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
+    "test": "turbo run test",
     "fix": "ultracite fix",
     "up": "pnpm dlx taze major -I -r",
     "check": "ultracite check",
     "check-types": "turbo run check-types",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
     "react-doctor": "npx -y react-doctor@latest .",
     "prepare": "husky"
   },

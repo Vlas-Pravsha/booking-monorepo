@@ -1,28 +1,39 @@
-Prerequisites:
+# @booking/backend
 
-- [Vercel CLI](https://vercel.com/docs/cli) installed globally
+Hono + Prisma 7 + PostgreSQL 16 REST API for the multi-tenant restaurant booking platform.
 
-To develop locally:
+## Local Development
 
-```
-npm install
-vc dev
-```
+1. Copy environment variables if `.env` does not exist:
 
-```
-open http://localhost:3000
+```bash
+cp .env.example .env
 ```
 
-To build locally:
+2. Start PostgreSQL and Redis from the monorepo root:
 
-```
-npm install
-vc build
+```bash
+pnpm db:up
 ```
 
-To deploy:
+3. Generate Prisma client, apply migrations, and seed demo data:
 
+```bash
+pnpm --filter @booking/backend prisma:generate
+pnpm --filter @booking/backend prisma:migrate
+pnpm --filter @booking/backend prisma:seed
 ```
-npm install
-vc deploy
+
+4. Start the development server (runs on `http://localhost:4000` by default):
+
+```bash
+pnpm --filter @booking/backend dev
+```
+
+## Testing & Validation
+
+```bash
+pnpm --filter @booking/backend test
+pnpm --filter @booking/backend check-types
+pnpm --filter @booking/backend build
 ```

@@ -32,6 +32,9 @@ export const bookingQueryKeys = {
   list: (accessToken: string | null) =>
     [...bookingQueryKeys.listAll(), accessToken] as const,
   listAll: () => [...bookingQueryKeys.all, "list"] as const,
+  slots: (domain: string, date: string | null, guests: number | null) =>
+    [...bookingQueryKeys.slotsAll(), domain, date, guests] as const,
+  slotsAll: () => [...bookingQueryKeys.all, "slots"] as const,
 };
 
 export const bookingApi = {
